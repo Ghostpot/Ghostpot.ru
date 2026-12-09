@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-CnaRjQiO.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-SlwkP0lE.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -399,7 +399,7 @@ var guides = [
 		cover: "/brand/guides/kenshi.webp",
 		title: "Kenshi: первые дни, кандалы, туманники и арбалет",
 		description: "Гайд по старту Kenshi с прохождения Люси на 100 дней. Кандалы, тренировка за воротами, арбалеты MK1, туманные земли и Хэн. Без сказок про лёгкий старт.",
-		h1: "Kenshi: как прожить первые недели и дойти до сотого дня",
+		h1: "Kenshi: Как прожить первые недели и дойти до сотого дня",
 		lead: "Сила здесь качается побоями, не кнопкой уровня. Люси начала с кандалов и ящика камней, а к сотому дню ушла умирать уже как кошка, у которой хотя бы был свой путь. Вот порядок, в котором это вообще возможно.",
 		sections: [
 			{
