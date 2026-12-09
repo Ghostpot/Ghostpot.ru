@@ -147,7 +147,7 @@ export const lucySongs: Playable[] = [
     src: "/chronicle/music/sdelay.mp3",
     cover: "/chronicle/music/sleeves/lucy.jpg",
     length: "2:24",
-    note: "Не жди, пока дадут. Возьми судьбу в кулак и не отдавай богам.",
+    note: "Не жди подарков от судьбы и богов — бери всё в свои руки и пробивайся сама.",
   },
 ];
 

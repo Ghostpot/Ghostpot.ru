@@ -2137,7 +2137,8 @@ button.video {
   bottom: calc(100% + 0.45rem);
   max-height: min(52vh, 24rem);
   overflow: auto;
-  padding: 0.35rem;
+  padding: 0.45rem 0.35rem 1.6rem;
+  scroll-padding-bottom: 1.2rem;
   border-radius: 0.8rem;
   background: #120e0c;
   border: 1px solid var(--color-line);
