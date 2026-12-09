@@ -8,7 +8,7 @@ import { BookProse } from "@/components/book-prose";
 import { PlayerBar } from "@/components/player-bar";
 import { Shot, markHot } from "@/components/ui";
 import { catalog, channels, chapterIndex, hatShots, links, lucySongs, passport, skills, videoCount, volumes, worlds } from "@/data/content";
-import { guideForWorld, guides } from "@/data/guides";
+import { guideCardTitle, guideForWorld, guides } from "@/data/guides";
 import { loadChapters, loadVideos, platesOf } from "@/data/load";
 import { useBookAudio } from "@/lib/book-audio";
 import { LedHints } from "@/components/led-hints";
@@ -181,9 +181,8 @@ function WorldCard({
   return <button className={`world-card ${featured ? "feature" : ""}`} type="button" onClick={() => go({
     name: "world",
     id: world.name
-  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p className={featured ? "" : "clamp"}>{world.game}</p><p className="clamp">{world.lived}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {videoCount(world.name)} записей</div></div></button>;
+  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p className={featured ? "" : "clamp"}>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {videoCount(world.name)} записей</div></div></button>;
 }
-var ARRIVALS = ["В зал вошли двое и сели ближе к проходу.", "Кто-то встал и вышел за попкорном.", "В третьем ряду освободилось место.", "Ещё один зритель сел на этот сеанс.", "Из фойе вернулись. Свет уже гаснет."];
 var SLIDES = [{
   src: "/brand/slides/nito3.webp",
   video: "/brand/slides/nito3.mp4",
@@ -222,14 +221,9 @@ export function HomeView() {
   const play = usePlayer(s => s.play);
   const featured = worlds.filter(world => world.live);
   const rest = worlds.filter(world => !world.live);
-  const [beat, setBeat] = useState(0);
   const [slide, setSlide] = useState(0);
   const [clipOn, setClipOn] = useState(false);
   const clipRef = useRef(null);
-  useEffect(() => {
-    const timer = window.setInterval(() => setBeat(value => (value + 1) % ARRIVALS.length), 4600);
-    return () => window.clearInterval(timer);
-  }, []);
   useEffect(() => {
     if (clipOn) return undefined;
     const timer = window.setInterval(() => setSlide(value => (value + 1) % SLIDES.length), 6500);
@@ -243,7 +237,6 @@ export function HomeView() {
     const pending = node.play();
     if (pending) pending.catch(() => {});
   }, [clipOn]);
-  const frame = SLIDES[slide];
   return <><section className="hall" aria-label="Кинозал Ghostpot"><div className="theater"><img className="theater-bg" src="/brand/slides/hall.webp" alt="" fetchPriority="high" decoding="async" /><div className="theater-screen" data-led="screen" aria-roledescription="карусель" aria-label="Эпизоды Люси">{SLIDES.map((item, index) => {
             const last = (slide + SLIDES.length - 1) % SLIDES.length;
             const next = (slide + 1) % SLIDES.length;
@@ -268,16 +261,16 @@ export function HomeView() {
               setClipOn(false);
               setSlide(value => (value + 1) % SLIDES.length);
             }} /> : <img src={item.src} alt="" decoding="async" fetchPriority={index === slide ? "high" : "low"} /> : null}{item.video && index === slide && !clipOn ? <span className="clip-play">Смотреть</span> : null}</button>;
-          })}<div className="screen-card"><p className="screen-kicker">Сейчас на экране</p><p className="screen-film">{frame.world}</p><p className="screen-line">{frame.line}</p></div><div className="theater-dots">{SLIDES.map((item, index) => <button key={item.world} type="button" data-on={index === slide} aria-label={item.world} onClick={() => {
+          })}<div className="screen-card"><p className="screen-kicker">Сейчас в эфире</p><p className="screen-film">Space Rangers HD: A War Apart</p><p className="screen-line">Путь среди звёзд</p></div><div className="theater-dots">{SLIDES.map((item, index) => <button key={item.world} type="button" data-on={index === slide} aria-label={item.world} onClick={() => {
             setClipOn(false);
             setSlide(index);
-          }} />)}</div></div><p className="arrival" aria-live="polite">{ARRIVALS[beat]}</p><a className="popcorn" data-led="popcorn" href={links.boosty}><span className="bucket" aria-hidden="true" /><span>Купить попкорн<small>донат на сеанс</small></span></a></div><aside className="bill"><p className="bill-side">14 игр · одна героиня</p><div><p className="kicker">Кино и игра</p><h2><em>Игра</em> стала сеансом</h2><p className="below">Ниже: миры, книга, музыка</p><p className="lead">Люси живёт внутри игр. Фэнтези, техника и магия для неё не партия, а дом: ест, поёт, снимает блог, убивает, любит. Мир отпускает, только когда миссия закрыта. В следующем она начинает с нуля. У неё одно лицо, рысьи уши и рост 172.</p><p className="lead">Ты сидишь на этом стриме. Ghostpot — эфиры Николая Чичкань.</p><div className="roles"><article><b>Играет</b><span>миры, в которых она жила</span></article><article><b>Читает</b><span>книгу пути между играми</span></article><article><b>В зале</b><span>стрим, пока сеанс идёт</span></article></div><div className="actions"><a className="solid" href={links.twitch}>Смотреть стрим</a><button className="ghost" type="button" onClick={() => go({
+          }} />)}</div></div><p className="arrival">Ночной кинозал открыт. На экране — новая глава путешествий Люси.</p><a className="popcorn" data-led="popcorn" href={links.boosty}><span className="bucket" aria-hidden="true" /><span>Купить попкорн<small>донат на сеанс</small></span></a></div><aside className="bill"><p className="bill-side">14 игр · одна героиня</p><div><p className="kicker">Кино и игра</p><h2>Когда игра становится <em>книгой</em></h2><p className="below">Ниже: миры, книга, музыка</p><p className="lead">Люси — девушка с рысьими ушами и ростом 172 сантиметра, которая переходит из одной игровой вселенной в другую. Для неё это не просто сюжетные кампании, а настоящая жизнь: в каждом новом мире она просыпается без снаряжения и памяти, учится выживать заново, заводит друзей, поёт у костра и закрывает главную цель, чтобы открыть дорогу дальше. На ночных стримах Николая Чичканя эти прохождения превращаются в большую художественную книгу, песни и гайды.</p><div className="roles"><article><b>Эфиры</b><span>Прохождения игр в режиме одного окна</span></article><article><b>Книга</b><span>Роман о путешествиях Люси между мирами</span></article><article><b>Саундтрек</b><span>Песни, написанные по мотивам пройденных историй</span></article></div><div className="actions"><a className="solid" href={links.twitch}>Смотреть стрим</a><button className="ghost" type="button" onClick={() => go({
               name: "worlds"
             })}>Миры</button><button className="ghost" type="button" onClick={() => go({
               name: "book"
             })} onPointerEnter={() => void loadChapters()}>Читать книгу</button><a className="ghost" href={links.alerts}>Ещё на чай</a><LiveBadge /></div><p className="kicker" style={{
             marginTop: "0.9rem"
-          }}>Подписаться</p><div className="subs">{channels.map(channel => <a key={channel.href} href={channel.href} rel="noreferrer">{channel.name}</a>)}</div></div></aside></section><section className="section"><header><div><h2>Миры Люси</h2><p className="sub">Картины одного героя. Карточка — дом. Значок в углу — осколок, который она оттуда унесла.</p></div><button className="ghost" type="button" onClick={() => go({
+          }}>Подписаться</p><div className="subs">{channels.map(channel => <a key={channel.href} href={channel.href} rel="noreferrer">{channel.name}</a>)}</div></div></aside></section><section className="section"><header><div><h2>Миры Люси</h2><p className="sub">Вселенные, в которых она успела пожить: от суровых фэнтези-колоний до далёкого космоса. В углу каждой карточки — артефакт, который героиня забрала с собой на память.</p></div><button className="ghost" type="button" onClick={() => go({
           name: "worlds"
         })}>Все миры</button></header><div className="grid-2" style={{
         marginTop: "1rem"
@@ -289,9 +282,9 @@ export function HomeView() {
       })} /><ShardVault onOpen={id => go({
         name: "world",
         id
-      })} /><section className="section"><header><div><h2>Гайды по пройденным мирам</h2><p className="sub">Картинки миров и шорты с эфира. Электроника пустоши, Кентукки, колония.</p></div><Link className="ghost" to="/guides">Все гайды</Link></header><div className="guide-list">{guides.map(guide => <Link key={guide.slug} className="guide-card" to="/guides/$slug" params={{
+      })} /><section className="section"><header><div><h2>Гайды по пройденным мирам</h2><p className="sub">Практические заметки, разборы механик и советы по выживанию, собранные во время хардкорных прохождений Gothic, Fallout, Kenshi, World of Warcraft и других игр.</p></div><Link className="ghost" to="/guides">Все гайды</Link></header><div className="guide-list">{guides.map(guide => <Link key={guide.slug} className="guide-card" to="/guides/$slug" params={{
           slug: guide.slug
-        }}><img src={guide.cover} alt="" /><span className="guide-copy"><span className="meta">{guide.game}</span><b>{guide.h1}</b></span></Link>)}</div></section><section className="section grid-2"><article className="panel"><p className="kicker">Музыка</p><h2>Песни, плейлисты, атмосфера.</h2><div className="cover" style={{
+        }}><img src={guide.cover} alt="" /><span className="guide-copy"><span className="meta">{guide.game}</span><b>{guideCardTitle(guide)}</b></span></Link>)}</div></section><section className="section grid-2"><article className="panel"><p className="kicker">Музыка</p><h2>Песни, плейлисты, атмосфера.</h2><div className="cover" style={{
           margin: "1rem 0",
           maxWidth: 280
         }}><Shot src="/chronicle/music/gothic.jpg" alt="Обложка колонии" /></div>{catalog.slice(0, 5).map((track, index) => <button key={track.src} className="track" type="button" onClick={() => play(track, catalog)}><span className="idx">{index + 1}</span><span><b>{track.title}</b><em>{track.world}</em></span><span className="time">{track.length}</span></button>)}<button className="ghost" type="button" onClick={() => go({
@@ -299,14 +292,14 @@ export function HomeView() {
         })}>Слушать песни</button></article><article className="panel"><p className="kicker">Книга</p><h2>Моя история. От первого мира до сейчас.</h2><div className="cover" style={{
           margin: "1rem 0",
           maxWidth: 220
-        }}><Shot src="/brand/book.webp" alt="Люси. Обложка тома." /></div><p>Это не просто книга. Это моя жизнь. Мои миры. Мои ошибки и победы.</p><p className="meta">{chapterIndex.length} глав · два тома, от холода на камнях до Штормграда.</p><button className="solid" type="button" onClick={() => go({
+        }}><Shot src="/brand/book.webp" alt="Люси. Обложка тома." /></div><p>Художественный роман о девушке с рысьими ушами, написанный по мотивам ночных стримов. {chapterIndex.length} глав в двух томах: от первого пробуждения у костра в колонии до приключений в Азероте.</p><button className="solid" type="button" onClick={() => go({
           name: "read",
           id: "prolog"
         })} onPointerEnter={() => void loadChapters()}>Читать книгу</button></article></section><section className="section"><header><div><h2>Последние ночи</h2></div><button className="quiet" type="button" onClick={() => go({
           name: "streams"
         })}>Все записи</button></header><AirFeed /></section><section className="section"><article className="panel"><div className="row"><div className="disc"><Shot src="/brand/nikolay.webp" alt="Николай, Ghostpot." /></div><div><h2>Николай</h2><p className="script" style={{
               fontSize: "1.4rem"
-            }}>40 уровень</p></div></div><p>Класс: ночной эфир. Люси на экране, он за клавиатурой.</p>{skills.map(skill => <div key={skill.name} className="skill" style={{
+            }}>40 уровень</p></div></div><p>Автор проекта Ghostpot, стример и писатель. Люси проживает истории на экране, а Николай переносит их в книгу и собирает этот сайт.</p>{skills.map(skill => <div key={skill.name} className="skill" style={{
           marginBottom: "0.4rem"
         }}><b>{skill.name}</b><div className="meta">{skill.note}</div></div>)}<div className="actions"><button className="ghost" type="button" onClick={() => go({
             name: "about"

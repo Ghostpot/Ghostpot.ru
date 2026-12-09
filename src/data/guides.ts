@@ -1,4 +1,14 @@
 export type Lesson = { title: string; href: string; text: string };
+
+export function guideCardTitle(guide: { game: string; h1: string }) {
+  const game = guide.game.trim();
+  const title = guide.h1.trim();
+  if (title.toLowerCase().startsWith(game.toLowerCase())) {
+    const rest = title.slice(game.length).replace(/^[\s:—–-]+/, "");
+    return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : title;
+  }
+  return title;
+}
 export type GuideSection = { heading: string; paragraphs: string[] };
 
 export type Guide = {

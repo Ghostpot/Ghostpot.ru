@@ -7,7 +7,7 @@ export function FigureShelf({ onOpen }: { onOpen: (world: string) => void }) {
         <div>
           <p className="kicker">После миссии</p>
           <h2>Полка фигурок</h2>
-          <p className="sub">Мир закрыт — на полке появляется она. Пока одна. Места ждут следующие.</p>
+          <p className="sub">Коллекция образов Люси из пройденных игр. Когда сюжетная арка мира завершена, на полке появляется фигурка героини в том снаряжении, в котором она прошла это испытание.</p>
         </div>
       </header>
       <div className="figure-case">

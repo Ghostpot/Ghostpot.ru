@@ -1,4 +1,13 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-CWX7-Seh.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-DeRAQjA9.js
+function guideCardTitle(guide) {
+	const game = guide.game.trim();
+	const title = guide.h1.trim();
+	if (title.toLowerCase().startsWith(game.toLowerCase())) {
+		const rest = title.slice(game.length).replace(/^[\s:—–-]+/, "");
+		return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : title;
+	}
+	return title;
+}
 var GUIDE_PUBLISHED = "2026-10-26";
 var guides = [
 	{
@@ -731,4 +740,4 @@ function lessonThumb(href) {
 	}
 }
 //#endregion
-export { lessonThumb as a, guides as i, guideBySlug as n, guideForWorld as r, GUIDE_PUBLISHED as t };
+export { guides as a, guideForWorld as i, guideBySlug as n, lessonThumb as o, guideCardTitle as r, GUIDE_PUBLISHED as t };

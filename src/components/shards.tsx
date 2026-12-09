@@ -40,7 +40,7 @@ export function ShardVault({ onOpen }: { onOpen: (world: string) => void }) {
         <div>
           <p className="kicker">Межселенная</p>
           <h2>Осколки памяти</h2>
-          <p className="sub">Из каждого Мира она унесла одну вещь.</p>
+          <p className="sub">Память о прошлых мирах стирается при переходе, но из каждого приключения Люси забирает один реальный предмет — единственное доказательство того, что всё это было с ней на самом деле.</p>
         </div>
       </header>
       <div className="shard-grid" data-led="shards">

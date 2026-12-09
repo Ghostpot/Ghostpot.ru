@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { guides, GUIDE_PUBLISHED, lessonThumb, type Guide } from "@/data/guides";
+import { guides, GUIDE_PUBLISHED, guideCardTitle, lessonThumb, type Guide } from "@/data/guides";
 import { openSite } from "@/components/chronicle";
 
 export function GuideCard({ guide, compact = false }: { guide: Guide; compact?: boolean }) {
@@ -8,7 +8,7 @@ export function GuideCard({ guide, compact = false }: { guide: Guide; compact?: 
       <img src={guide.cover} alt="" />
       <span className="guide-copy">
         <span className="meta">{guide.game}</span>
-        <b>{guide.h1}</b>
+        <b>{guideCardTitle(guide)}</b>
         {compact ? null : <span>{guide.description}</span>}
       </span>
     </Link>
