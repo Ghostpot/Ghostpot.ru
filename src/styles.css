@@ -1709,9 +1709,74 @@ a.live { text-decoration: none; }
 
 .guide-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.85rem;
   margin-top: 1rem;
+}
+
+.guide-index .chips { margin-top: 0.9rem; }
+.guide-index .chips button {
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 0.8rem;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.guide-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.guide-flags em,
+.guide-flags span {
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent);
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+}
+.guide-dek {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.guide-cheats { margin-top: 1.6rem; }
+.guide-cheats h2 { margin-bottom: 0.35rem; }
+.guide-tips {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+.guide-tips article {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+}
+.guide-tips h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.guide-tips p { margin: 0; }
+@media (min-width: 760px) {
+  .guide-index .guide-list,
+  .guide-tips { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1080px) {
+  .guide-index .guide-list { grid-template-columns: 1fr 1fr 1fr; }
 }
 
 .guide-card {

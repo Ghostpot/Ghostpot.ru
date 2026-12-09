@@ -1,33 +1,107 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { guides, GUIDE_PUBLISHED, guideCardTitle, lessonThumb, type Guide } from "@/data/guides";
 import { openSite } from "@/components/chronicle";
+
+const shelves = ["Gothic", "Fallout", "WoW 3.3.5", "Kenshi", "Bannerlord", "Project Zomboid", "Другие"] as const;
+
+function shelfOf(guide: Guide) {
+  const blob = `${guide.game} ${guide.world}`.toLowerCase();
+  if (blob.includes("gothic") || blob.includes("готик")) return "Gothic";
+  if (blob.includes("fallout")) return "Fallout";
+  if (blob.includes("warcraft") || blob.includes("wow")) return "WoW 3.3.5";
+  if (blob.includes("kenshi")) return "Kenshi";
+  if (blob.includes("bannerlord")) return "Bannerlord";
+  if (blob.includes("zomboid")) return "Project Zomboid";
+  return "Другие";
+}
+
+function genreOf(guide: Guide) {
+  const shelf = shelfOf(guide);
+  if (shelf === "Kenshi" || shelf === "Project Zomboid") return "Выживание";
+  if (/borderlands|quake|forever/i.test(guide.game)) return "Шутер";
+  if (/tomb/i.test(guide.game)) return "Экшен";
+  return "RPG";
+}
+
+function minutesOf(guide: Guide) {
+  const text = [guide.lead, guide.description, ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs])].join(" ");
+  return Math.max(4, Math.round(text.length / 900));
+}
+
+const tips = [
+  {
+    title: "Не лезь в драку на 1 уровне",
+    text: "Первый уровень почти в любой игре — это проверка, умеешь ли ты не геройствовать. Зверь, бандит или зомби не подстроятся под тебя. Сначала еда, укрытие и понимание, от чего здесь умирают.",
+  },
+  {
+    title: "Спички и отмычки важнее крутого меча",
+    text: "Закрытый сундук, костёр и рабочий инструмент кормят дольше легендарного клинка, который ты всё равно не унесёшь. Люси сначала берёт то, чем открывают двери и переживают ночь.",
+  },
+  {
+    title: "Если напарник ноет — оставь его на базе",
+    text: "Чужая драма в лагере не обязана стать твоим квестом. Пока спутник требует спасать его сюжет, ты теряешь припасы и темп. Соло-маршрут часто короче и честнее.",
+  },
+  {
+    title: "Если страшно — шути и отходи",
+    text: "Паника в узком коридоре стоит персонажа. Шаг назад, глоток лечения и сухая шутка полезнее, чем доказывать миру, что ты герой. На хардкоре второй попытки нет.",
+  },
+];
 
 export function GuideCard({ guide, compact = false }: { guide: Guide; compact?: boolean }) {
   return (
     <Link className="guide-card" to="/guides/$slug" params={{ slug: guide.slug }}>
       <img src={guide.cover} alt="" />
       <span className="guide-copy">
+        <span className="guide-flags">
+          <em>{genreOf(guide)}</em>
+          <span>~{minutesOf(guide)} мин чтения</span>
+        </span>
         <span className="meta">{guide.game}</span>
         <b>{guideCardTitle(guide)}</b>
-        {compact ? null : <span>{guide.description}</span>}
+        {compact ? null : <span className="guide-dek">{guide.description}</span>}
       </span>
     </Link>
   );
 }
 
 export function GuideIndex() {
+  const [shelf, setShelf] = useState<(typeof shelves)[number] | "all">("all");
+  const shown = shelf === "all" ? guides : guides.filter((guide) => shelfOf(guide) === shelf);
   return (
-    <article className="guide">
+    <article className="guide guide-index">
       <p className="kicker">Ghostpot</p>
       <h1>Гайды по мирам Люси</h1>
       <p className="lead">
-        Пройденные заезды и короткие уроки с канала. Электроника пустоши, Кентукки без сейва, колония, Азерот. Картинка — тема, ссылка ведёт на шорт.
+        Рабочие маршруты выживания, советы по прокачке и разборы механик по играм, которые прошла Люси. Проверенные тактики прохождения, пересказанные без занудства и с комментариями самой героини.
       </p>
+      <div className="chips" role="tablist" aria-label="Фильтр гайдов">
+        <button type="button" data-on={shelf === "all"} onClick={() => setShelf("all")}>
+          Все гайды ({guides.length})
+        </button>
+        {shelves.map((name) => (
+          <button key={name} type="button" data-on={shelf === name} onClick={() => setShelf(name)}>
+            {name}
+          </button>
+        ))}
+      </div>
       <div className="guide-list">
-        {guides.map((guide) => (
+        {shown.map((guide) => (
           <GuideCard key={guide.slug} guide={guide} />
         ))}
       </div>
+      <section className="guide-cheats">
+        <h2>Шпаргалка выживания от Люси</h2>
+        <p>Общие правила для любой игры. Их она таскает с собой из мира в мир.</p>
+        <div className="guide-tips">
+          {tips.map((tip) => (
+            <article key={tip.title}>
+              <h3>{tip.title}</h3>
+              <p>{tip.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }

@@ -1,8 +1,62 @@
-import { a as guides, r as guideCardTitle, s as lessonThumb, t as GUIDE_PUBLISHED } from "./guides-A5CY4jQS.mjs";
-import { x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { _ as openSite } from "./chronicle-DM08NPqb.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-view-azeLLTGq.js
+import { i as __toESM } from "../_runtime.mjs";
+import { a as guides, r as guideCardTitle, s as lessonThumb, t as GUIDE_PUBLISHED } from "./guides-doS97IGw.mjs";
+import { Y as require_react, x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { _ as openSite } from "./chronicle-DKfkOsjv.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-view-DBSPWCXH.js
+var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
+var shelves = [
+	"Gothic",
+	"Fallout",
+	"WoW 3.3.5",
+	"Kenshi",
+	"Bannerlord",
+	"Project Zomboid",
+	"Другие"
+];
+function shelfOf(guide) {
+	const blob = `${guide.game} ${guide.world}`.toLowerCase();
+	if (blob.includes("gothic") || blob.includes("готик")) return "Gothic";
+	if (blob.includes("fallout")) return "Fallout";
+	if (blob.includes("warcraft") || blob.includes("wow")) return "WoW 3.3.5";
+	if (blob.includes("kenshi")) return "Kenshi";
+	if (blob.includes("bannerlord")) return "Bannerlord";
+	if (blob.includes("zomboid")) return "Project Zomboid";
+	return "Другие";
+}
+function genreOf(guide) {
+	const shelf = shelfOf(guide);
+	if (shelf === "Kenshi" || shelf === "Project Zomboid") return "Выживание";
+	if (/borderlands|quake|forever/i.test(guide.game)) return "Шутер";
+	if (/tomb/i.test(guide.game)) return "Экшен";
+	return "RPG";
+}
+function minutesOf(guide) {
+	const text = [
+		guide.lead,
+		guide.description,
+		...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs])
+	].join(" ");
+	return Math.max(4, Math.round(text.length / 900));
+}
+var tips = [
+	{
+		title: "Не лезь в драку на 1 уровне",
+		text: "Первый уровень почти в любой игре — это проверка, умеешь ли ты не геройствовать. Зверь, бандит или зомби не подстроятся под тебя. Сначала еда, укрытие и понимание, от чего здесь умирают."
+	},
+	{
+		title: "Спички и отмычки важнее крутого меча",
+		text: "Закрытый сундук, костёр и рабочий инструмент кормят дольше легендарного клинка, который ты всё равно не унесёшь. Люси сначала берёт то, чем открывают двери и переживают ночь."
+	},
+	{
+		title: "Если напарник ноет — оставь его на базе",
+		text: "Чужая драма в лагере не обязана стать твоим квестом. Пока спутник требует спасать его сюжет, ты теряешь припасы и темп. Соло-маршрут часто короче и честнее."
+	},
+	{
+		title: "Если страшно — шути и отходи",
+		text: "Паника в узком коридоре стоит персонажа. Шаг назад, глоток лечения и сухая шутка полезнее, чем доказывать миру, что ты герой. На хардкоре второй попытки нет."
+	}
+];
 function GuideCard({ guide, compact = false }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 		className: "guide-card",
@@ -14,19 +68,32 @@ function GuideCard({ guide, compact = false }) {
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 			className: "guide-copy",
 			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "guide-flags",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: genreOf(guide) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+						"~",
+						minutesOf(guide),
+						" мин чтения"
+					] })]
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "meta",
 					children: guide.game
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: guideCardTitle(guide) }),
-				compact ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: guide.description })
+				compact ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "guide-dek",
+					children: guide.description
+				})
 			]
 		})]
 	});
 }
 function GuideIndex() {
+	const [shelf, setShelf] = (0, import_react.useState)("all");
+	const shown = shelf === "all" ? guides : guides.filter((guide) => shelfOf(guide) === shelf);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-		className: "guide",
+		className: "guide guide-index",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "kicker",
@@ -35,11 +102,42 @@ function GuideIndex() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", { children: "Гайды по мирам Люси" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "lead",
-				children: "Пройденные заезды и короткие уроки с канала. Электроника пустоши, Кентукки без сейва, колония, Азерот. Картинка — тема, ссылка ведёт на шорт."
+				children: "Рабочие маршруты выживания, советы по прокачке и разборы механик по играм, которые прошла Люси. Проверенные тактики прохождения, пересказанные без занудства и с комментариями самой героини."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "chips",
+				role: "tablist",
+				"aria-label": "Фильтр гайдов",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					"data-on": shelf === "all",
+					onClick: () => setShelf("all"),
+					children: [
+						"Все гайды (",
+						guides.length,
+						")"
+					]
+				}), shelves.map((name) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					"data-on": shelf === name,
+					onClick: () => setShelf(name),
+					children: name
+				}, name))]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "guide-list",
-				children: guides.map((guide) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GuideCard, { guide }, guide.slug))
+				children: shown.map((guide) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GuideCard, { guide }, guide.slug))
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "guide-cheats",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: "Шпаргалка выживания от Люси" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Общие правила для любой игры. Их она таскает с собой из мира в мир." }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "guide-tips",
+						children: tips.map((tip) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: tip.title }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tip.text })] }, tip.title))
+					})
+				]
 			})
 		]
 	});

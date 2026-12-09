@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-A5CY4jQS.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-doS97IGw.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -169,7 +169,7 @@ var guides = [
 		game: "Path of Exile",
 		cover: "/brand/guides/poe.webp",
 		title: "Path of Exile: один день изгнанницы, что успеть до собора",
-		description: "Один день Люси в Path of Exile: проснулась дворянкой, к вечеру имя уже не нужно. Собор, посох и что не делать в первую сессию на Рэглфолле.",
+		description: "Пошаговый старт за монаха с боевым посохом в Path of Exile: какие камни умений брать с первых минут, как не сдохнуть на берегу Рэкласта и быстро собрать рабочий билд без сложных таблиц.",
 		h1: "Path of Exile: один день, в котором тебя уже изгнали",
 		lead: "Мир не объясняет правила. Он показывает их трупом. У нас на это ушёл один день: утро дворянки, вечер без этого имени, посох, от которого немеют пальцы.",
 		sections: [{
@@ -526,7 +526,7 @@ var guides = [
 		game: "No One Lives Forever",
 		cover: "/brand/guides/nolf.webp",
 		title: "No One Lives Forever: порядок миссий и где не умереть",
-		description: "Прохождение The Operative: No One Lives Forever по миссиям Люси. Марокко, Гамбург, барон, сейф Волкова, тропики, Альпы и орбита. Лайфхаки шпионки, которая не пьёт мартини.",
+		description: "Полный разбор шпионских миссий The Operative: No One Lives Forever: как проходить уровни по стелсу с дамскими гаджетами, где прячутся сейфы и как выжить на орбитальной станции.",
 		h1: "NOLF: в каком порядке жить и где миссия длиннее патронов",
 		lead: "Шестидесятые, платье, глушитель и мартини, который она не пьёт. Улыбка здесь заканчивает цель быстрее монолога. Ниже порядок наших записей и места, где заезд реально застревал.",
 		sections: [
@@ -618,7 +618,7 @@ var guides = [
 		game: "Project Zomboid",
 		cover: "/brand/guides/zomboid.webp",
 		title: "Project Zomboid без сейва: лес, кролик и дом лесника",
-		description: "Как Люси живёт в Project Zomboid без сейвов: The Great Spiffo's Rat Race, копьё, кролик, тихий дом и дом лесника. Ошибка стоит персонажа.",
+		description: "Гайд по выживанию в Project Zomboid с одной жизнью: как уйти из города в первый день, построить базу у озера, наладить рыбалку и отбиваться от орд обычной заточенной палкой.",
 		h1: "Project Zomboid: Без сейва: не ори на пустой дом",
 		lead: "Кентукки после конца. Зомби, бандиты, голод и ни одной кнопки «загрузить». Этот заезд уже закрыт. Ниже то, что успело стать правилом.",
 		sections: [
