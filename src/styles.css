@@ -747,6 +747,17 @@
   border-radius: 0;
 }
 
+.nav button.nav-read,
+.nav button.nav-read:hover,
+.nav button.nav-read[data-on="true"] {
+  color: #1a0d07;
+  background: var(--color-ember);
+  border-radius: 999px;
+  box-shadow: none;
+  font-weight: 700;
+  margin-left: 0.35rem;
+}
+
 .stage {
   position: relative;
   z-index: 1;
@@ -1013,7 +1024,9 @@ h1, h2, h3 {
 
 .world-notes { display: grid; gap: 0.9rem; }
 .section.world-notes h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 0.7rem; }
-.diary p { margin: 0; line-height: 1.65; }
+.diary p, .cycle p { margin: 0; line-height: 1.65; }
+.cycle .kicker { margin: 0 0 0.45rem; }
+.cycle .solid { margin-top: 0.9rem; }
 .tricks ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
 .tricks li { display: grid; gap: 0.2rem; }
 .tricks b { color: var(--color-gold); }
@@ -1032,6 +1045,7 @@ h1, h2, h3 {
 .world-pager button { color: var(--color-gold); padding: 0.15rem 0; }
 @media (min-width: 780px) {
   .world-notes { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+  .world-notes:has(.cycle) { grid-template-columns: 1fr; }
 }
 
 .section header, .split {
