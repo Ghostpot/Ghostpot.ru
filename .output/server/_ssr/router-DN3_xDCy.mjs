@@ -3,7 +3,7 @@ import { n as guideBySlug } from "./guides-doS97IGw.mjs";
 import { J as notFound, Y as require_react, _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-CLObIFnC.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-DN3_xDCy.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -341,7 +341,7 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-DS7NjSAd.css";
+var styles_default = "/assets/styles-F0PLTlys.css";
 var Route$3 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -445,7 +445,7 @@ var Route$1 = createFileRoute("/guides/")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("../_slug-C9fUs6fM.mjs");
+var $$splitComponentImporter = () => import("../_slug-CLQl6pD0.mjs");
 var $$splitNotFoundComponentImporter = () => import("../_slug-DsKghd40.mjs");
 var Route = createFileRoute("/guides/$slug")({
 	loader: ({ params }) => {
