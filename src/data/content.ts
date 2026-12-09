@@ -13,6 +13,8 @@ const LOCAL = new Set([
   "/brand/hungry.webp",
   "/brand/nikolay.webp",
   "/brand/worlds/new-york.webp",
+  "/brand/worlds/new-york-kick.webp",
+  "/brand/worlds/new-york-metro.webp",
 ]);
 
 export function media(src: string) {
@@ -47,6 +49,7 @@ export type World = {
   lived: string;
   diary?: string;
   tricks?: { title: string; text: string }[];
+  frames?: { src: string; alt: string }[];
   youtube?: string;
   rutube?: string;
   lists: Playlist[];

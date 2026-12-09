@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as notFound, Y as require_react, _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { c as pageFromSplat, n as guideBySlug } from "./pages-nexrPbcQ.mjs";
+import { c as pageFromSplat, n as guideBySlug } from "./pages-lS9hSJJu.mjs";
 import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-PFWZCBTC.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CnuVE9Lo.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -429,7 +429,7 @@ var Route$4 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$3 = () => import("./routes-gUj8nmRv.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-BewDj-2W.mjs");
 var Route$3 = createFileRoute("/")({
 	head: () => ({
 		meta: [{ title: "Ghostpot — эфиры, Люси и книга" }, {
@@ -443,8 +443,8 @@ var Route$3 = createFileRoute("/")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("../_-DD7ifUJM.mjs");
-var $$splitNotFoundComponentImporter$1 = () => import("../_-CkGQrxcw.mjs");
+var $$splitComponentImporter$2 = () => import("../_-CLLXQzCn.mjs");
+var $$splitNotFoundComponentImporter$1 = () => import("../_-B_-B25dF.mjs");
 var Route$2 = createFileRoute("/$")({
 	loader: ({ params }) => {
 		const page = pageFromSplat(params._splat ?? "");
@@ -464,7 +464,7 @@ var Route$2 = createFileRoute("/$")({
 	notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter$1, "notFoundComponent"),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./guides-DR5tfAit.mjs");
+var $$splitComponentImporter$1 = () => import("./guides-D31QPH3u.mjs");
 var Route$1 = createFileRoute("/guides/")({
 	head: () => ({
 		meta: [{ title: "Гайды по играм Люси — Ghostpot" }, {
@@ -478,8 +478,8 @@ var Route$1 = createFileRoute("/guides/")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("../_slug-Bh-fEkXp.mjs");
-var $$splitNotFoundComponentImporter = () => import("../_slug-B9tN6Il4.mjs");
+var $$splitComponentImporter = () => import("../_slug-WugQ-kiG.mjs");
+var $$splitNotFoundComponentImporter = () => import("../_slug-Cg7jZlAx.mjs");
 var Route = createFileRoute("/guides/$slug")({
 	loader: ({ params }) => {
 		const guide = guideBySlug(params.slug);

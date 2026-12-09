@@ -203,6 +203,9 @@ function worldIntro(world) {
   if (!text || text === glued || text === String(world.game || "").trim() || text === String(world.lived || "").trim()) return "";
   return text;
 }
+function worldTitle(name) {
+  return name === "PROJECT ZOMBOID" ? "Project Zomboid" : name;
+}
 function tapes(count) {
   const mod10 = count % 10;
   const mod100 = count % 100;
@@ -471,6 +474,8 @@ export function WorldView({
   const [limit, setLimit] = useState(3);
   const [host, setHost] = useState("youtube");
   const [clip, setClip] = useState(null);
+  const [frame, setFrame] = useState(null);
+  const stills = world.frames || [];
   const play = usePlayer(s => s.play);
   const songs = world.tracks.filter(track => track.src).map(track => ({
     title: track.title,
@@ -515,7 +520,7 @@ export function WorldView({
           fontSize: "clamp(3rem, 7vw, 5.2rem)"
         }}>{world.name}</h1>{worldIntro(world) ? <p className="lead">{worldIntro(world)}</p> : null}<ShardPlate world={world.name} /><div className="actions">{songs[0] ? <button className="solid" type="button" onClick={() => play(songs[0], songs)}>Слушать альбом</button> : null}{guideForWorld(world.name) ? <Link className="ghost" to="/guides/$slug" params={{
             slug: guideForWorld(world.name).slug
-          }}>Гайд по миру</Link> : null}<a className="ghost" href={links.twitch}>Смотреть стрим</a></div></div></div><section className="section grid-2"><article className="panel"><h2>Какой это мир</h2><p>{world.game}</p></article><article className="panel"><h2>Как там жила Люси</h2><p>{world.lived}</p></article></section>{world.diary || world.cycle || world.tricks?.length ? <section className="section world-notes">{world.diary ? <article className="panel diary"><h2>Дневник Люси: как всё было на самом деле</h2><p>{world.diary}</p></article> : null}{world.cycle ? <article className="panel cycle"><h2>Книжный цикл по этому миру</h2><p className="kicker">{world.cycle.title}</p><p>{world.cycle.text}</p><button className="solid" type="button" onClick={() => go({ name: "book" })}>Читать цикл книг →</button></article> : null}{world.tricks?.length ? <article className="panel tricks"><h2>Спорные решения и трюки заезда</h2><ul>{world.tricks.map(item => <li key={item.title}><b>{item.title}</b><span>{item.text}</span></li>)}</ul></article> : null}</section> : null}{songs.length ? <section className="section album-compact"><header><h2>Альбом «{world.album}»</h2><span className="meta">{songs.length} {songs.length === 1 ? "песня" : songs.length < 5 ? "песни" : "песен"}</span></header><div className="track-list">{songs.map((track, index) => <button key={track.src} className="track slim" type="button" onClick={() => play(track, songs)}><span className="idx">{index + 1}</span><b>{track.title}</b><span className="time">{track.length}</span></button>)}</div></section> : <p className="section meta">Песни этого заезда ещё не выложены. Записи эфиров — ниже.</p>}{worldGuides.length ? <section className="section"><header><h2>Гайды по этому миру</h2></header><div className="guide-list">{worldGuides.map(guide => <Link key={guide.slug} className="guide-card" to="/guides/$slug" params={{ slug: guide.slug }}><img src={guide.cover} alt="" /><span className="guide-copy"><span className="meta">{guide.game}</span><b>{guide.h1}</b></span></Link>)}</div></section> : null}<section className="section"><header><h2>Записи</h2><div className="actions" data-led="host"><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => choose("youtube")}>YouTube</button><button className="ghost" type="button" data-on={host === "rutube"} onClick={() => choose("rutube")}>RuTube</button><button className="ghost" type="button" data-on={host === "vk"} onClick={() => choose("vk")}>VK Видео</button></div></header><p className="meta">Та же полка на странице. RuTube и VK Видео — зеркала, если YouTube не открывается.</p>{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta">Записи открываются.</p> : null}{videos && shelf.length === 0 ? <p className="meta">На этой площадке записей мира на странице пока нет. Кнопка никуда не уводит.</p> : null}{shown.map(list => <div key={list.name} style={{
+          }}>Гайд по миру</Link> : null}<a className="ghost" href={links.twitch}>Смотреть стрим</a></div></div></div>{stills.length ? <section className="section"><header><h2>Кадры заезда</h2></header><div className="shot-grid">{stills.map(item => <button key={item.src} className="shot wide" type="button" onClick={() => setFrame(item)}><Shot src={item.src} alt={item.alt} /><span className="caption">{item.alt}</span></button>)}</div></section> : null}<section className="section grid-2"><article className="panel"><h2>Какой это мир</h2><p>{world.game}</p></article><article className="panel"><h2>Как там жила Люси</h2><p>{world.lived}</p></article></section>{world.diary || world.cycle || world.tricks?.length ? <section className="section world-notes">{world.diary ? <article className="panel diary"><h2>Дневник Люси: как всё было на самом деле</h2><p>{world.diary}</p></article> : null}{world.cycle ? <article className="panel cycle"><h2>Книжный цикл по этому миру</h2><p className="kicker">{world.cycle.title}</p><p>{world.cycle.text}</p><button className="solid" type="button" onClick={() => go({ name: "book" })}>Читать цикл книг →</button></article> : null}{world.tricks?.length ? <article className="panel tricks"><h2>Спорные решения и трюки заезда</h2><ul>{world.tricks.map(item => <li key={item.title}><b>{item.title}</b><span>{item.text}</span></li>)}</ul></article> : null}</section> : null}{songs.length ? <section className="section album-compact"><header><h2>Альбом «{world.album}»</h2><span className="meta">{songs.length} {songs.length === 1 ? "песня" : songs.length < 5 ? "песни" : "песен"}</span></header><div className="track-list">{songs.map((track, index) => <button key={track.src} className="track slim" type="button" onClick={() => play(track, songs)}><span className="idx">{index + 1}</span><b>{track.title}</b><span className="time">{track.length}</span></button>)}</div></section> : <p className="section meta">Песни этого заезда ещё не выложены. Записи эфиров — ниже.</p>}{worldGuides.length ? <section className="section"><header><h2>Гайды по этому миру</h2></header><div className="guide-list">{worldGuides.map(guide => <Link key={guide.slug} className="guide-card" to="/guides/$slug" params={{ slug: guide.slug }}><img src={guide.cover} alt="" /><span className="guide-copy"><span className="meta">{guide.game}</span><b>{guide.h1}</b></span></Link>)}</div></section> : null}<section className="section"><header><h2>Записи</h2><div className="actions" data-led="host"><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => choose("youtube")}>YouTube</button><button className="ghost" type="button" data-on={host === "rutube"} onClick={() => choose("rutube")}>RuTube</button><button className="ghost" type="button" data-on={host === "vk"} onClick={() => choose("vk")}>VK Видео</button></div></header><p className="meta">Та же полка на странице. RuTube и VK Видео — зеркала, если YouTube не открывается.</p>{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta">Записи открываются.</p> : null}{videos && shelf.length === 0 ? <p className="meta">На этой площадке записей мира на странице пока нет. Кнопка никуда не уводит.</p> : null}{shown.map(list => <div key={list.name} style={{
         marginTop: "1rem"
       }}><h3>{list.name.replace(/^(?:YouTube|Rutube|RuTube|VK Видео) · /, "")}</h3><div className="video-grid" style={{
           marginTop: "0.6rem"
@@ -523,7 +528,7 @@ export function WorldView({
         marginTop: "0.8rem"
       }} onClick={() => setLimit(value => value + 12)}>Ещё {Math.min(12, hidden)}</button> : limit > 3 ? <button className="ghost" type="button" style={{
         marginTop: "0.8rem"
-      }} onClick={() => setLimit(3)}>Свернуть</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← Предыдущий мир: {prevWorld.name}</button> : <button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>}{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {nextWorld.name} →</button> : <button type="button" onClick={() => go({ name: "worlds" })}>Все миры Люси →</button>}</nav></article>;
+      }} onClick={() => setLimit(3)}>Свернуть</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← Предыдущий мир: {worldTitle(prevWorld.name)}</button> : <button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>}{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {worldTitle(nextWorld.name)} →</button> : <button type="button" onClick={() => go({ name: "worlds" })}>Все миры Люси →</button>}</nav>{frame ? <div className="lightbox" role="dialog" aria-label={frame.alt} onClick={() => setFrame(null)}><div onClick={event => event.stopPropagation()}><Shot src={frame.src} alt={frame.alt} /><p>{frame.alt}</p></div></div> : null}</article>;
 }
 export function MusicView() {
   const play = usePlayer(s => s.play);
@@ -697,12 +702,17 @@ export function GalleryView() {
     src: "/brand/nikolay.webp",
     alt: "Николай, Ghostpot."
   }];
-  const items = filter === "миры" ? worlds.map(world => ({
+  const items = filter === "миры" ? worlds.flatMap(world => [{
     src: world.cover,
     alt: world.album ? `${world.name}. ${world.album}` : world.name,
     text: world.album ? `${world.name}. ${world.album}` : world.name,
     wide: true
-  })) : filter === "шапка" ? hatShots : filter === "лица" ? faces : plates;
+  }, ...(world.frames || []).map(frame => ({
+    src: frame.src,
+    alt: frame.alt,
+    text: frame.alt,
+    wide: true
+  }))]) : filter === "шапка" ? hatShots : filter === "лица" ? faces : plates;
   const filters = [{
     id: "миры",
     label: `Миры · ${worlds.length}`
