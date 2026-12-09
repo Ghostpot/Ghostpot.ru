@@ -186,8 +186,8 @@ function WorldCard({
 var SLIDES = [{
   src: "/brand/slides/nito3.webp",
   video: "/brand/slides/nito3.mp4",
-  world: "Ни то",
-  line: "Клип. Нажми, если хочешь смотреть."
+  world: "Клип",
+  line: "Нажми, если хочешь смотреть."
 }, {
   src: "/brand/slides/rangers.webp",
   world: "Space Rangers",

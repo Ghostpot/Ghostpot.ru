@@ -1,7 +1,7 @@
 import { x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { d as Shell } from "./chronicle-B1yDTXTT.mjs";
-import { n as GuideIndex } from "./guides-view-CdjactQv.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-ChN3bVpn.js
+import { d as Shell } from "./chronicle-DszfZ8ZO.mjs";
+import { n as GuideIndex } from "./guides-view-_KAcnUhN.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-Cg2rNEvi.js
 var import_jsx_runtime = require_jsx_runtime();
 var SplitComponent = function GuidesPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shell, {
