@@ -1,1 +1,0 @@
-import{d as e}from"./chronicle-BjEXQ8g_.js";import{c as t,u as n}from"./index-_N2jD4S9.js";var r=n(),i=()=>(0,r.jsx)(e,{view:{name:`law`},guides:!0,children:(0,r.jsxs)(`article`,{className:`guide`,children:[(0,r.jsx)(`h1`,{children:`Такого гайда нет`}),(0,r.jsx)(`p`,{children:(0,r.jsx)(t,{to:`/guides`,children:`Все гайды`})})]})});export{i as notFoundComponent};
