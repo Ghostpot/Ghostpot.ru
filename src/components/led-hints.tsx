@@ -32,7 +32,7 @@ const COPY: Record<HintId, { kicker: string; text: string }> = {
   },
   shards: {
     kicker: "Осколок",
-    text: "Вещь из мира. Жми — откроется дом, откуда она её унесла.",
+    text: "Нажми на любой артефакт, чтобы открыть страницу мира, из которого Люси его принесла.",
   },
   pin: {
     kicker: "Значок",
@@ -176,6 +176,21 @@ function layout(node: HTMLElement): { dir: Dir; left: number; top: number } {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const clamp = (value: number, max: number) => Math.min(Math.max(value, pad), Math.max(pad, max));
+  const shardBox = node.closest("[data-led='shards']");
+  if (shardBox) {
+    const title = shardBox.closest("section")?.querySelector("h2");
+    const anchor = title?.getBoundingClientRect();
+    if (anchor && anchor.top > plateH + arrow + pad) {
+      return {
+        dir: "down",
+        left: clamp(anchor.left, vw - plateW - pad),
+        top: anchor.top - plateH - arrow - 10,
+      };
+    }
+    const card = shardBox.querySelector(".shard");
+    const cardRect = card?.getBoundingClientRect() ?? rect;
+    return { dir: "up", left: clamp(cardRect.left, vw - plateW - pad), top: cardRect.bottom + 10 };
+  }
   if (node.closest(".reader")) {
     const reader = node.closest(".reader")?.getBoundingClientRect();
     if (reader && vw - reader.right > plateW + 36) {

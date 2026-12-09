@@ -173,6 +173,12 @@ export function Shell({
           name: "law"
         })}>Политика, соглашение, cookie</button> · <Link to="/guides">Гайды</Link> · <a href={links.mail}>{links.email}</a> · <a href={links.telegram}>Telegram</a> · <a href={links.max}>MAX</a></p><p>Персональные данные россиян на сайт не собираются. Место в книге и громкость остаются в браузере.</p></footer></div>;
 }
+function tapes(count) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  const word = mod10 === 1 && mod100 !== 11 ? "запись" : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? "записи" : "записей";
+  return `${count} ${word}`;
+}
 function WorldCard({
   world,
   featured = false
@@ -181,7 +187,7 @@ function WorldCard({
   return <button className={`world-card ${featured ? "feature" : ""}`} type="button" onClick={() => go({
     name: "world",
     id: world.name
-  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p className={featured ? "" : "clamp"}>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {videoCount(world.name)} записей</div></div></button>;
+  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(videoCount(world.name))}</div></div></button>;
 }
 var SLIDES = [{
   src: "/brand/slides/nito3.webp",
@@ -317,7 +323,7 @@ export function WorldsView() {
   return <section><p className="kicker">Репертуар зала</p><h1 className="script" style={{
       fontSize: "clamp(3rem, 8vw, 5.5rem)",
       color: "var(--color-parchment)"
-    }}>Все миры</h1><p className="lead">Она входит в хардкорный мир с миссией. Мир принимает её как свою: не гостья — будто она всегда тут жила. То же лицо. Те же уши. Новое тело. Когда миссия закрыта или тело больше не держит — душа уходит. Следующий мир. Снова «своя с рождения».</p><ShardVault onOpen={id => go({
+    }}>Все миры</h1><p className="lead">Архив всех игровых вселенных, через которые прошла Люси. В каждом новом мире она получает новое тело, но сохраняет своё лицо, рысьи уши и упрямый характер — и живёт там по местным законам, пока главная история не будет завершена.</p><ShardVault onOpen={id => go({
       name: "world",
       id
     })} /><div className="world-grid" style={{

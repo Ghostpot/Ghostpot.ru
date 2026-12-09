@@ -1325,7 +1325,6 @@ a.live { text-decoration: none; }
 
 .album-face.is-on { box-shadow: 0 0 0 2px var(--color-ember); }
 .card-body p { margin: 0; font-size: 0.95rem; }
-.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .meta { color: var(--color-muted); font-size: 0.8rem; }
 
 .feature {
