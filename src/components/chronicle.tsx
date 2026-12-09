@@ -667,14 +667,36 @@ export function LucyView() {
           fontSize: "clamp(3.4rem, 8vw, 6rem)"
         }}>Люси</h1><p className="lead">Одна героиня на десятки игровых вселенных. Каждый новый мир меняет правила, эпоху, снаряжение и даже тело, но лицо, упрямый характер и привычка комментировать происходящее с сухим сарказмом остаются прежними.</p><p className="quote">«Я не знаю, куда откроется следующий мир. Но уши и сарказм всегда со мной.»</p></div></div><dl className="passport">{passport.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><div className="grid-3"><article className="panel"><h2>Кто она</h2><p>Двадцатипятилетняя путешественница между мирами со шрамом на скуле и рысьими ушами. Несмотря на внешность, характер у неё далёк от сказочной героини: Люси цинична, остра на язык, не любит нытьё спутников и редко помогает кому-то бесплатно. Пройдя через десятки смертей, рабство, радиацию и осады, она давно перестала впечатляться местными пророчествами — и если вокруг становится по-настоящему жарко, просто шутит ещё суше.</p></article><article className="panel"><h2>Как живёт в игре</h2><p>В каждом новом мире она очухивается с пустыми карманами и дальше действует по обстоятельствам — часто вопреки тому, что задумали разработчики. В «Готике» вскрывает замки в обход гринда, в «Кальрадии» выходит замуж ради захвата престола и рожает между штурмами, в «Кенши» сбегает из рабства и в одиночку разносит роботов, а в хардкорном «Азероте» сама обшивает себя на швейной машинке и тащит подземелья на одной жизни.</p></article><article className="panel"><h2>Зачем она на эфире</h2><p>Ночной стрим — это и есть её настоящая жизнь в очередном мире. Любая случайная фраза, глупая смерть или спорное решение на эфире становятся основой для новых глав книги или строчками песен. Николай за клавиатурой не переписывает историю задним числом: если на хардкоре Люси погибла — история этого мира обрывается, и портал открывает следующую вселенную.</p></article></div><section className="section"><header><h2>Альбом Люси</h2><span className="meta">её песни</span></header><article className="album-row" data-on={on}><Shot className={`album-face ${on && playing ? "is-on" : ""}`} src="/chronicle/music/sleeves/lucy.jpg" alt="Люси" /><div>{lucySongs.map((track, songIndex) => <button key={track.src} className="track" type="button" data-on={current?.src === track.src} onClick={() => play(track, lucySongs)}><span className="idx">{songIndex + 1}</span><span><b>{track.title}</b><em>{track.note}</em></span><span className="time">{track.length}</span></button>)}</div></article></section><nav className="world-pager" aria-label="Дальше по Люси"><button type="button" onClick={() => go({ name: "worlds" })}>Все миры Люси →</button><button type="button" onClick={() => go({ name: "book" })}>Читать книгу о Люси →</button></nav></section>;
 }
+function ChannelMark({ name }) {
+  const glyph = {
+    YouTube: <path d="M4 8.2A2.2 2.2 0 0 1 6.2 6h11.6A2.2 2.2 0 0 1 20 8.2v7.6a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 15.8V8.2zm6.1 1.1v5.4l4.6-2.7-4.6-2.7z" />,
+    Twitch: <path d="M6 4h12v9.2l-3.2 3.2H10.4L8.2 18.6V16.4H6V4zm3 3.1v5.2h1.5V7.1H9zm4.2 0v5.2H15V7.1h-1.8z" />,
+    Boosty: <path d="M12 18.4s-6.2-3.8-6.2-8.1A3.5 3.5 0 0 1 12 7.6a3.5 3.5 0 0 1 6.2 2.7c0 4.3-6.2 8.1-6.2 8.1z" />,
+    "VK Видео": <path d="M4 7.2h2.3l2.4 4.6L11.4 7.2H14l-3.6 5.3L14.2 17h-2.4l-2.6-4.4L6.5 17H4.2l3.8-4.6L4 7.2zm10.2 0H20v1.7h-3.6V11H20v1.6h-3.6v2.7H20V17h-5.8V7.2z" />,
+    Rutube: <path d="M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zm-1.3 4.4 4.4 3.1-4.4 3.1V8.9z" />,
+    GoodGame: <path d="M7 9.2h10a2 2 0 0 1 2 2v2.2a2 2 0 0 1-1.2 1.8l-1.3 2.1h-2.1l-.8-1.6H10.4l-.8 1.6H7.5l-1.3-2.1A2 2 0 0 1 5 13.4v-2.2a2 2 0 0 1 2-2zm1.3 2.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm7.4 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z" />,
+    Trovo: <path d="M13 3.5 6.2 13H11l-1 7.5L17.8 11H13l0-7.5z" />,
+    Kick: <path d="M6 5h3.2l2.8 5.2L14.8 5H18v14h-3.1v-7.2L12 16.2 9.1 11.8V19H6V5z" />,
+    DLive: <>
+      <circle cx="12" cy="12" r="3.1" />
+      <path d="M6.4 8.4a6.6 6.6 0 0 0 0 7.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M17.6 8.4a6.6 6.6 0 0 1 0 7.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </>,
+    Steam: <path d="M12 4.2a7.8 7.8 0 1 0 1.2 15.5l-1.6-3.2a2.2 2.2 0 1 1 2.6-2.8l3.1-1.2A7.8 7.8 0 0 0 12 4.2zm-2.4 6.1a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" />,
+    "W.TV": <path d="M4 7h16v9.2H4V7zm2.1 1.7v5.8h11.8V8.7H6.1zM8 18.2h8v1.5H8z" />,
+    Дзен: <path d="M12 3.6 14.1 9.2 19.8 10.2 15.2 14.1 16.6 19.8 12 16.6 7.4 19.8 8.8 14.1 4.2 10.2 9.9 9.2z" />,
+  }[name] ?? <circle cx="12" cy="12" r="4" />;
+  return <span className="ch-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd">{glyph}</svg></span>;
+}
+
 export function AboutView() {
   return <section><p className="kicker">За клавиатурой</p><div className="grid-2"><div className="portrait person"><Shot src="/brand/nikolay.webp" alt="Николай, Ghostpot." /></div><div><h1 style={{
           fontSize: "clamp(3rem, 8vw, 5.5rem)"
-        }}>Николай</h1><p className="script">40 уровень. Класс: ночной эфир.</p><p className="lead">Люси на экране, он за клавиатурой. Николай Чичкань. Стример, автор книги и песен, которые остаются после ночи.</p><div className="actions"><a className="solid" href={links.mail}>Написать</a><a className="ghost" href={links.telegram}>Telegram</a></div></div></div><div className="grid-3" style={{
+        }}>Николай</h1><p className="script">40 уровень. Класс: ночной эфир.</p><p className="lead">Николай Чичкань, Новосибирск. Стример, писатель, разработчик и ремесленник в одном лице. Люси проживает хардкорные миры на экране, а я превращаю её ночные приключения в главы книги, саундтрек, программы для стримеров и этот сайт.</p><div className="actions"><a className="solid" href={links.mail}>Написать</a><a className="ghost" href={links.telegram}>Telegram</a></div><article className="panel why-note"><h2>Зачем всё это</h2><p>Мне сорок лет, и в какой-то момент обычные прохождения игр «пробежал и забыл» перестали цеплять. Захотелось, чтобы у каждого ночного эфира оставался след. Так появилась Люси — рысьеухая путешественница, которая не строит из себя святую героиню, а выживает в играх с юмором, сарказмом и спорными решениями. Из этих эфиров выросла двухтомная книга на 153 главы, десятки песен, программа для озвучки чата «Речь» и даже банные шапки, которые я вяжу вручную. Этот сайт — единый дом для всего, что я делаю ночью после работы.</p></article></div></div><div className="grid-3" style={{
       marginTop: "1rem"
     }}>{skills.map(skill => <article key={skill.name} className="skill"><h3>{skill.name}</h3><p>{skill.note}</p></article>)}</div><section className="section panel"><h2>Каналы</h2><div className="grid-2" style={{
         marginTop: "0.7rem"
-      }}>{channels.map(channel => <a key={channel.href} className="night" href={channel.href}><b>{channel.name}</b><span>{channel.note}</span></a>)}</div></section></section>;
+      }}>{channels.map(channel => <a key={channel.href} className={channel.main ? "night is-main" : "night"} href={channel.href} rel="noreferrer"><ChannelMark name={channel.name} /><span className="ch-copy"><b>{channel.name}{channel.main ? <em>сначала сюда</em> : null}</b><span>{channel.note}</span></span></a>)}</div></section></section>;
 }
 export function StreamsView() {
   const [query, setQuery] = useState("");

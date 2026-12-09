@@ -1581,8 +1581,41 @@ a.live { text-decoration: none; }
   color: inherit;
   font: inherit;
   display: grid;
-  gap: 0.2rem;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+  text-decoration: none;
 }
+.night.is-main {
+  border-color: color-mix(in srgb, var(--color-gold) 62%, var(--color-line));
+  background: color-mix(in srgb, var(--color-gold) 10%, var(--color-panel));
+}
+.ch-mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.55rem;
+  display: grid;
+  place-items: center;
+  color: var(--color-gold);
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 38%, transparent);
+}
+.ch-mark svg { width: 1.2rem; height: 1.2rem; }
+.ch-copy { display: grid; gap: 0.12rem; min-width: 0; }
+.ch-copy b { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.ch-copy em {
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1a120c;
+  background: var(--color-gold);
+  border-radius: 999px;
+  padding: 0.08rem 0.38rem;
+}
+.why-note { margin-top: 1rem; }
+.why-note h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 0 0 0.45rem; }
+.why-note p { margin: 0; line-height: 1.65; }
 
 .chapter-link {
   width: 100%;

@@ -172,18 +172,18 @@ export const nights = [
 ];
 
 export const channels = [
-  { name: "YouTube", href: "https://www.youtube.com/@gh0stpot", note: "Записи и шорты" },
+  { name: "YouTube", href: "https://www.youtube.com/@gh0stpot", note: "Записи и шорты", main: true },
   { name: "Rutube", href: "https://rutube.ru/channel/42619609/", note: "Записи" },
   { name: "GoodGame", href: "https://goodgame.ru/Ghostpot", note: "Эфир" },
-  { name: "Twitch", href: "https://www.twitch.tv/ghostpot", note: "Эфир" },
+  { name: "Twitch", href: "https://www.twitch.tv/ghostpot", note: "Эфир", main: true },
   { name: "Trovo", href: "https://trovo.live/s/Ghostpot", note: "Эфир" },
   { name: "Kick", href: "https://kick.com/ghostpot", note: "Эфир" },
   { name: "DLive", href: "https://dlive.tv/Ghostpot", note: "Эфир" },
   { name: "Steam", href: "https://steamcommunity.com/broadcast/watch/76561198059361723", note: "Трансляция" },
-  { name: "Boosty", href: "https://boosty.to/ghostpot", note: "Поддержать" },
+  { name: "Boosty", href: "https://boosty.to/ghostpot", note: "Поддержать", main: true },
   { name: "W.TV", href: "https://w.tv/ghostpot", note: "Эфир" },
   { name: "Дзен", href: "https://dzen.ru/ghostpot", note: "Записи" },
-  { name: "VK Видео", href: "https://live.vkvideo.ru/ghostpot", note: "Трансляции и записи" },
+  { name: "VK Видео", href: "https://live.vkvideo.ru/ghostpot", note: "Трансляции и записи", main: true },
 ];
 
 export const links = {
@@ -203,6 +203,7 @@ export const skills = [
   { name: "Книга", note: "Главы пишутся по следам каждого завершённого стрима." },
   { name: "Музыка", note: "Песни и темы, рождённые из атмосферы пройденных игр." },
   { name: "Опыт", note: "40 лет, полёт нормальный." },
+  { name: "Ремесло и софт", note: "Своя программа «Речь» для стримеров и банные шапки ручной вязки из Новосибирска." },
 ];
 
 export const passport: [string, string][] = [
