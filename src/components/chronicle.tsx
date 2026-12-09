@@ -450,7 +450,7 @@ export function WorldView({
           marginTop: "0.6rem"
         }}>{list.videos.map(video => <button key={video.href} className="video" type="button" data-on={clip === embedOf(video.href)} onClick={() => watch(video)}><Shot src={video.poster} alt="" /><b>{video.title}</b>{video.note ? <p>{video.note}</p> : null}</button>)}</div></div>)}{more ? <button className="ghost" type="button" style={{
         marginTop: "0.8rem"
-      }} onClick={() => setOpen(value => !value)}>{open ? "Свернуть" : "Показать все записи мира"}</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← {prevWorld.name}</button> : null}<button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {nextWorld.name} →</button> : null}</nav></article>;
+      }} onClick={() => setOpen(value => !value)}>{open ? "Свернуть" : "Показать все записи мира"}</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← Предыдущий мир: {prevWorld.name}</button> : <button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>}{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {nextWorld.name} →</button> : null}</nav></article>;
 }
 export function MusicView() {
   const play = usePlayer(s => s.play);

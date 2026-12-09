@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-a__IDS2v.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-CnaRjQiO.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -91,7 +91,7 @@ var guides = [
 		cover: "/brand/guides/bannerlord.webp",
 		title: "Bannerlord: от наёмницы до лорда, как не слить битву",
 		description: "Прохождение Mount & Blade II: Bannerlord отрядом Люси. От наёмницы до лорда: осады, кони и почему одна битва откатывает день назад.",
-		h1: "Bannerlord: от наёмницы до лорда без геройской гибели",
+		h1: "Mount & Blade II: Bannerlord: от наёмницы до лорда без геройской гибели",
 		lead: "В Кальрадии победа считается трупами и тем, остался ли конь. Люси прожила здесь достаточно долго, чтобы петь у костра, и всё равно один раз умерла так, что очнулась за день до битвы.",
 		sections: [
 			{
