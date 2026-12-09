@@ -1,0 +1,1 @@
+import{d as e}from"./chronicle-7i9YXxcr.js";import{d as t}from"./index-Cn3LsUfW.js";import{n}from"./guides-view-BnN_Z13p.js";var r=t(),i=function(){return(0,r.jsx)(e,{view:{name:`law`},guides:!0,children:(0,r.jsx)(n,{})})};export{i as component};

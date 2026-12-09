@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-C71MQfkE.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-B1ANgaZi.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -481,7 +481,7 @@ var guides = [
 		cover: "/brand/guides/sector.webp",
 		title: "Sector Unknown: станция, корабль TX930 и планета-океан",
 		description: "Прохождение Sector Unknown с Люси и TX930. Первые секунды на станции, найденный корабль, океан, шторм на Сьо и переход от воды к огню.",
-		h1: "Sector Unknown: не будь ужином в первые десять секунд",
+		h1: "Sector Unknown: Не будь ужином в первые десять секунд",
 		lead: "Прилетели за ресурсами, нашли бочки. Топливо кончилось, горючка ещё есть. Рядом TX930, который чинит мысли чаще, чем обшивку.",
 		sections: [
 			{
