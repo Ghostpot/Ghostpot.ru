@@ -114,7 +114,7 @@
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 48;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2585,7 +2585,7 @@ button.video {
   border: 0;
   padding: 0;
   background: rgba(0, 0, 0, 0.46);
-  cursor: pointer;
+  pointer-events: none;
 }
 
 .led-hint {

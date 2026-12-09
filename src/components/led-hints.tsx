@@ -273,9 +273,11 @@ export function LedHints({ viewName }: { viewName: string }) {
       setActive((prev) => (prev === next ? prev : next));
     };
     const onChange = (event: Event) => {
-      const hit = event.target instanceof Element ? event.target.closest("[data-led]") : null;
-      const id = hit?.getAttribute("data-led");
-      if (id && id === activeRef.current && id in COPY) setDone(writeDone(id as HintId));
+      if (event.type === "click" && activeRef.current) {
+        const target = event.target instanceof Element ? event.target : null;
+        const led = target?.closest("[data-led]")?.getAttribute("data-led") ?? null;
+        if (led === activeRef.current || !target?.closest(".led-plate")) setDone(writeDone(activeRef.current));
+      }
       tick();
       window.setTimeout(tick, 90);
     };

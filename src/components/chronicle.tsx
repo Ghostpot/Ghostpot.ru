@@ -66,8 +66,9 @@ var NAV = [{
   id: "about",
   label: "Обо мне"
 }];
-export function parseHash(): View {
-  const raw = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+export function parseHash(source) {
+  const hash = source == null ? window.location.hash : source;
+  const raw = decodeURIComponent(String(hash).replace(/^#/, ""));
   if (!raw || raw === "home") return {
     name: "home"
   };
