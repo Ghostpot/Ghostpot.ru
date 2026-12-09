@@ -1363,6 +1363,12 @@ a.live { text-decoration: none; }
 .album-face.is-on { box-shadow: 0 0 0 2px var(--color-ember); }
 .card-body p { margin: 0; font-size: 0.95rem; }
 .meta { color: var(--color-muted); font-size: 0.8rem; }
+.meta a.meta-link {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.meta a.meta-link:hover { color: var(--color-ember); }
 
 .feature {
   display: grid;

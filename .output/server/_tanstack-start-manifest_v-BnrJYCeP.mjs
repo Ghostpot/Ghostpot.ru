@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-6EIJxfJT.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-BnrJYCeP.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspace/src/routes/__root.tsx",
@@ -7,35 +7,35 @@ var tsrStartManifest = () => ({ routes: {
 			"/guides/$slug",
 			"/guides/"
 		],
-		preloads: ["/assets/index-C983knZ6.js"],
+		preloads: ["/assets/index-HwD9fC7Y.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-C983knZ6.js"
+			src: "/assets/index-HwD9fC7Y.js"
 		} }]
 	},
 	"/": {
 		filePath: "/workspace/src/routes/index.tsx",
 		children: void 0,
-		preloads: ["/assets/routes-CJv-eRw-.js", "/assets/chronicle-DKsBXIMI.js"]
+		preloads: ["/assets/routes-CWS7FYZa.js", "/assets/chronicle-0vYkhcFD.js"]
 	},
 	"/guides/$slug": {
 		filePath: "/workspace/src/routes/guides/$slug.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_slug-BM3-bj1x.js",
-			"/assets/chronicle-DKsBXIMI.js",
-			"/assets/guides-view-B4_bzAk0.js",
-			"/assets/_slug-WNlM6LXt.js"
+			"/assets/_slug-CK4P_6op.js",
+			"/assets/chronicle-0vYkhcFD.js",
+			"/assets/guides-view-DK0QcU-q.js",
+			"/assets/_slug-DM9nbYyv.js"
 		]
 	},
 	"/guides/": {
 		filePath: "/workspace/src/routes/guides/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/guides-9G4SOgB_.js",
-			"/assets/chronicle-DKsBXIMI.js",
-			"/assets/guides-view-B4_bzAk0.js"
+			"/assets/guides-0RYa3-Xr.js",
+			"/assets/chronicle-0vYkhcFD.js",
+			"/assets/guides-view-DK0QcU-q.js"
 		]
 	}
 } });
