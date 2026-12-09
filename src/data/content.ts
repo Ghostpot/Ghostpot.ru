@@ -76,6 +76,7 @@ export type VideoItem = {
   href: string;
   poster: string;
   note: string;
+  date?: string;
 };
 
 export type VideoList = {

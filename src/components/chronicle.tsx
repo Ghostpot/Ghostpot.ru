@@ -192,10 +192,13 @@ function WorldCard({
   featured = false
 }) {
   const songs = world.tracks.filter(track => track.src).length;
+  const videos = useVideos();
+  const tapesInWorld = videos?.[world.name]?.reduce((sum, list) => sum + list.videos.length, 0);
+  const count = typeof tapesInWorld === "number" ? tapesInWorld : videoCount(world.name);
   return <button className={`world-card ${featured ? "feature" : ""}`} type="button" onClick={() => go({
     name: "world",
     id: world.name
-  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(videoCount(world.name))}</div></div></button>;
+  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(count)}</div></div></button>;
 }
 var SLIDES = [{
   src: "/brand/slides/nito3.webp",
@@ -387,6 +390,8 @@ function embedOf(href) {
     return id ? `https://rutube.ru/play/embed/${id}` : null;
   }
   if (host === "vk") {
+    const live = href.match(/live\.vkvideo\.ru\/([^/?#]+)\/record\/([0-9a-f-]{36})/i);
+    if (live) return `https://live.vkvideo.ru/app/embed/${live[1]}/${live[2]}`;
     const match = href.match(/video(-?\d+)_(\d+)/);
     if (!match) return null;
     return `https://vk.com/video_ext.php?oid=${match[1]}&id=${match[2]}&hd=2`;
@@ -402,11 +407,12 @@ function listsOn(lists, host) {
 function hostCount(videos, host, needle) {
   if (!videos) return "…";
   let count = 0;
-  for (const world of worlds) {
-    for (const list of videos[world.name] ?? []) {
+  const names = [...worlds.map(world => world.name), "Прочее"];
+  for (const name of names) {
+    for (const list of videos[name] ?? []) {
       for (const video of list.videos) {
         if (mirrorOf(video.href) !== host) continue;
-        if (needle && !`${video.title} ${video.note} ${world.name}`.toLowerCase().includes(needle)) continue;
+        if (needle && !`${video.title} ${video.note} ${name}`.toLowerCase().includes(needle)) continue;
         count += 1;
       }
     }
@@ -415,7 +421,7 @@ function hostCount(videos, host, needle) {
 }
 function VideoCard({ video, cover, on, onOpen, note }) {
   const { name, tags } = videoTitle(video.title);
-  return <div className="video" data-on={on}><button type="button" onClick={onOpen}><Shot src={video.poster} fallback={cover} alt="" /></button><b>{name}</b>{tags ? <span className="v-tags">{tags}</span> : null}{note ? <p>{note}</p> : null}<a className="v-out" href={pageOf(video.href)} target="_blank" rel="noopener noreferrer">Открыть</a></div>;
+  return <div className="video" data-on={on}><button type="button" onClick={onOpen}><Shot src={video.poster} fallback={cover} alt="" /></button><b>{name}</b>{video.date ? <span className="meta">{video.date}</span> : null}{tags ? <span className="v-tags">{tags}</span> : null}{note ? <p>{note}</p> : null}<a className="v-out" href={pageOf(video.href)} target="_blank" rel="noopener noreferrer">Открыть</a></div>;
 }
 function useVideos() {
   const [data, setData] = useState(null);
@@ -436,7 +442,7 @@ export function WorldView({
   const world = worlds.find(item => item.name === id) ?? worlds[0];
   const videos = useVideos();
   const lists = videos?.[world.name] ?? [];
-  const [open, setOpen] = useState(false);
+  const [limit, setLimit] = useState(3);
   const [host, setHost] = useState("youtube");
   const [clip, setClip] = useState(null);
   const play = usePlayer(s => s.play);
@@ -449,19 +455,19 @@ export function WorldView({
     note: track.note ?? ""
   }));
   const shelf = listsOn(lists, host);
-  const shown = open ? shelf : shelf.map(list => ({
+  const shown = shelf.map(list => ({
     ...list,
-    videos: list.videos.slice(0, 3)
+    videos: list.videos.slice(0, limit)
   }));
-  const more = shelf.some(list => list.videos.length > 3);
+  const hidden = shelf.reduce((sum, list) => sum + Math.max(0, list.videos.length - limit), 0);
   useEffect(() => {
     setHost("youtube");
     setClip(null);
-    setOpen(false);
+    setLimit(3);
   }, [id]);
   function choose(next) {
     setHost(next);
-    setOpen(false);
+    setLimit(3);
     const first = lists.flatMap(list => list.videos).find(video => mirrorOf(video.href) === next);
     setClip(first ? embedOf(first.href) : null);
   }
@@ -485,11 +491,13 @@ export function WorldView({
             slug: guideForWorld(world.name).slug
           }}>Гайд по миру</Link> : null}<a className="ghost" href={links.twitch}>Смотреть стрим</a></div></div></div><section className="section grid-2"><article className="panel"><h2>Какой это мир</h2><p>{world.game}</p></article><article className="panel"><h2>Как там жила Люси</h2><p>{world.lived}</p></article></section>{world.diary || world.cycle || world.tricks?.length ? <section className="section world-notes">{world.diary ? <article className="panel diary"><h2>Дневник Люси: как всё было на самом деле</h2><p>{world.diary}</p></article> : null}{world.cycle ? <article className="panel cycle"><h2>Книжный цикл по этому миру</h2><p className="kicker">{world.cycle.title}</p><p>{world.cycle.text}</p><button className="solid" type="button" onClick={() => go({ name: "book" })}>Читать цикл книг →</button></article> : null}{world.tricks?.length ? <article className="panel tricks"><h2>Спорные решения и трюки заезда</h2><ul>{world.tricks.map(item => <li key={item.title}><b>{item.title}</b><span>{item.text}</span></li>)}</ul></article> : null}</section> : null}{songs.length ? <section className="section album-compact"><header><h2>Альбом «{world.album}»</h2><span className="meta">{songs.length} {songs.length === 1 ? "песня" : songs.length < 5 ? "песни" : "песен"}</span></header><div className="track-list">{songs.map((track, index) => <button key={track.src} className="track slim" type="button" onClick={() => play(track, songs)}><span className="idx">{index + 1}</span><b>{track.title}</b><span className="time">{track.length}</span></button>)}</div></section> : <p className="section meta">Песни этого заезда ещё не выложены. Записи эфиров — ниже.</p>}{worldGuides.length ? <section className="section"><header><h2>Гайды по этому миру</h2></header><div className="guide-list">{worldGuides.map(guide => <Link key={guide.slug} className="guide-card" to="/guides/$slug" params={{ slug: guide.slug }}><img src={guide.cover} alt="" /><span className="guide-copy"><span className="meta">{guide.game}</span><b>{guide.h1}</b></span></Link>)}</div></section> : null}<section className="section"><header><h2>Записи</h2><div className="actions" data-led="host"><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => choose("youtube")}>YouTube</button><button className="ghost" type="button" data-on={host === "rutube"} onClick={() => choose("rutube")}>RuTube</button><button className="ghost" type="button" data-on={host === "vk"} onClick={() => choose("vk")}>VK Видео</button></div></header><p className="meta">Та же полка на странице. RuTube и VK Видео — зеркала, если YouTube не открывается.</p>{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta">Записи открываются.</p> : null}{videos && shelf.length === 0 ? <p className="meta">На этой площадке записей мира на странице пока нет. Кнопка никуда не уводит.</p> : null}{shown.map(list => <div key={list.name} style={{
         marginTop: "1rem"
-      }}><h3>{list.name.replace(/^YouTube · |^Rutube · |^RuTube · /, "")}</h3><div className="video-grid" style={{
+      }}><h3>{list.name.replace(/^(?:YouTube|Rutube|RuTube|VK Видео) · /, "")}</h3><div className="video-grid" style={{
           marginTop: "0.6rem"
-        }}>{list.videos.map(video => <VideoCard key={video.href} video={video} cover={world.cover} on={clip === embedOf(video.href)} onOpen={() => watch(video)} note={video.note} />)}</div></div>)}{more ? <button className="ghost" type="button" style={{
+        }}>{list.videos.map(video => <VideoCard key={video.href} video={video} cover={world.cover} on={clip === embedOf(video.href)} onOpen={() => watch(video)} note={video.note} />)}</div></div>)}{hidden ? <button className="ghost" type="button" style={{
         marginTop: "0.8rem"
-      }} onClick={() => setOpen(value => !value)}>{open ? "Свернуть" : "Показать все записи мира"}</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← Предыдущий мир: {prevWorld.name}</button> : <button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>}{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {nextWorld.name} →</button> : <button type="button" onClick={() => go({ name: "worlds" })}>Все миры Люси →</button>}</nav></article>;
+      }} onClick={() => setLimit(value => value + 12)}>Ещё {Math.min(12, hidden)}</button> : limit > 3 ? <button className="ghost" type="button" style={{
+        marginTop: "0.8rem"
+      }} onClick={() => setLimit(3)}>Свернуть</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← Предыдущий мир: {prevWorld.name}</button> : <button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>}{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {nextWorld.name} →</button> : <button type="button" onClick={() => go({ name: "worlds" })}>Все миры Люси →</button>}</nav></article>;
 }
 export function MusicView() {
   const play = usePlayer(s => s.play);
@@ -742,7 +750,13 @@ export function StreamsView() {
   const [host, setHost] = useState("youtube");
   const [clip, setClip] = useState(null);
   const videos = useVideos();
+  const [extra, setExtra] = useState({});
   const needle = query.trim().toLowerCase();
+  const pageOfRows = (key, rows) => {
+    const cap = (needle ? 36 : 12) + (extra[key] || 0);
+    return { visible: rows.slice(0, cap), rest: Math.max(0, rows.length - cap) };
+  };
+  const more = key => setExtra(prev => ({ ...prev, [key]: (prev[key] || 0) + 12 }));
   return <section><p className="kicker">Эфиры</p><h1 style={{
       fontSize: "clamp(3rem, 8vw, 5rem)"
     }}>Ночи и записи</h1><p className="lead">Архив ночных стримов и коротких моментов со всех площадок. Выбирай платформу (Twitch, YouTube, RuTube или VK Видео) или ищи нужную игру и серию через поиск.</p><AirFeed /><p className="meta host-note">Если YouTube в твоём регионе не грузится или открывается с ошибкой — переключись на зеркала в VK Видео или RuTube, там лежат те же записи.</p><div className="actions" data-led="host"><a className="solid" href={links.twitch}>Twitch</a><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => {
@@ -759,15 +773,24 @@ export function StreamsView() {
     }} value={query} placeholder="Найти запись" data-led="search" aria-label="Найти запись" onChange={event => setQuery(event.target.value)} />{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta" style={{
       marginTop: "1rem"
     }}>Записи открываются.</p> : null}{worlds.map(world => {
-      const lists = listsOn(videos?.[world.name] ?? [], host).map(list => ({
-        ...list,
-        videos: list.videos.filter(video => !needle || `${video.title} ${video.note} ${world.name}`.toLowerCase().includes(needle))
-      })).filter(list => list.videos.length);
-      if (!lists.length) return null;
-      return <div key={world.name} className="section"><h2>{world.name}</h2>{lists.map(list => <div key={list.name}><div className="video-grid" style={{
+      const rows = listsOn(videos?.[world.name] ?? [], host).flatMap(list => list.videos).filter(video => !needle || `${video.title} ${video.note} ${world.name}`.toLowerCase().includes(needle));
+      if (!rows.length) return null;
+      const shelf = pageOfRows(world.name, rows);
+      return <div key={world.name} className="section"><h2>{world.name}</h2><div className="video-grid" style={{
             marginTop: "0.55rem"
-          }}>{list.videos.map(video => <VideoCard key={video.href} video={video} cover={world.cover} on={clip === embedOf(video.href)} onOpen={() => setClip(embedOf(video.href))} />)}</div></div>)}</div>;
-    })}</section>;
+          }}>{shelf.visible.map(video => <VideoCard key={video.href} video={video} cover={world.cover} on={clip === embedOf(video.href)} onOpen={() => setClip(embedOf(video.href))} />)}</div>{shelf.rest ? <button className="ghost" type="button" style={{
+            marginTop: "0.8rem"
+          }} onClick={() => more(world.name)}>Ещё {Math.min(12, shelf.rest)}</button> : null}</div>;
+    })}{(() => {
+      const rows = listsOn(videos?.["Прочее"] ?? [], host).flatMap(list => list.videos).filter(video => !needle || `${video.title} ${video.note}`.toLowerCase().includes(needle));
+      if (!rows.length) return null;
+      const shelf = pageOfRows("Прочее", rows);
+      return <div className="section"><h2>Ещё записи</h2><p className="meta">Заголовки без названия мира. Если площадка не отдала превью, на карточке остаётся общая обложка.</p><div className="video-grid" style={{
+          marginTop: "0.55rem"
+        }}>{shelf.visible.map(video => <VideoCard key={video.href} video={video} cover="/brand/hero-photo.webp" on={clip === embedOf(video.href)} onOpen={() => setClip(embedOf(video.href))} />)}</div>{shelf.rest ? <button className="ghost" type="button" style={{
+          marginTop: "0.8rem"
+        }} onClick={() => more("Прочее")}>Ещё {Math.min(12, shelf.rest)}</button> : null}</div>;
+    })()}</section>;
 }
 export function ProgramsView() {
   return <section><p className="kicker">Программы</p><h1 style={{
