@@ -2023,12 +2023,15 @@ button.video {
 .passport { display: grid; gap: 0.55rem; margin: 1rem 0; }
 .passport div {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
+  grid-template-columns: 13rem 1fr;
   gap: 0.6rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--color-line);
 }
 .passport dt { color: var(--color-gold); }
+@media (max-width: 720px) {
+  .passport div { grid-template-columns: 1fr; gap: 0.15rem; }
+}
 
 .chips { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.2rem; }
 .chips button { white-space: nowrap; }
