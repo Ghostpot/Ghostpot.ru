@@ -9,6 +9,7 @@ const LOCAL = new Set([
   "/brand/ghostpot-word.webp",
   "/brand/book.webp",
   "/brand/hero-photo.webp",
+  "/brand/gallery-lucy.webp",
   "/brand/hungry.webp",
   "/brand/nikolay.webp",
 ]);
@@ -216,11 +217,11 @@ export const passport: [string, string][] = [
 ];
 
 export const hatShots = [
-  { src: "/shop/lucy-1.jpg", alt: "Люси в банной шапке в парной." },
-  { src: "/shop/lucy-2.jpg", alt: "Люси крупно, видна вязка шапки." },
-  { src: "/shop/lucy-3.jpg", alt: "Люси показывает шапку и мешочек." },
-  { src: "/shop/lucy-4.jpg", alt: "Люси в шапке на полке." },
-  { src: "/shop/hat-real.jpg", alt: "Живое фото шапки с льняным мешочком." },
+  { src: "/shop/lucy-1.jpg", alt: "Проверка в парной: шерстяная банная шапка со специальными прорезями под уши." },
+  { src: "/shop/lucy-2.jpg", alt: "Крупный план: ручная вязка и плотная посадка, чтобы уши не мёрзли и не мялись." },
+  { src: "/shop/lucy-3.jpg", alt: "Полный комплект: шапка и льняной мешочек для хранения." },
+  { src: "/shop/lucy-4.jpg", alt: "После бани: тест на комфорт пройден." },
+  { src: "/shop/hat-real.jpg", alt: "Реальная шапка вживую — именно по ней рисовались арты для Люси." },
 ];
 
 export function videoCount(name: string) {

@@ -15,12 +15,13 @@ export function loadVideos() {
 
 export function platesOf(chapters: Chapter[]) {
   const seen = new Set<string>();
-  const list: { src: string; alt: string }[] = [];
+  const list: { src: string; alt: string; text: string }[] = [];
   for (const chapter of chapters) {
     for (const plate of chapter.plates ?? []) {
       if (seen.has(plate.src)) continue;
       seen.add(plate.src);
-      list.push({ src: plate.src, alt: plate.alt });
+      const para = chapter.paragraphs?.[plate.after] ?? "";
+      list.push({ src: plate.src, alt: plate.alt, text: para || plate.alt });
     }
   }
   return list;

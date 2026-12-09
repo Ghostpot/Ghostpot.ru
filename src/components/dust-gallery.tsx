@@ -309,5 +309,5 @@ export function DustGallery({ onOpen }: { onOpen: (item: Frame) => void }) {
     };
   }, [onOpen]);
 
-  return <div className="dust"><canvas ref={canvasRef} aria-label="Лента путешествий Люси" /><p className="dust-label" ref={labelRef}>Путь между мирами</p><p className="dust-hint">Потяни. У края кадр рассыпается на осколки.</p></div>;
+  return <div className="dust-wrap"><div className="dust"><canvas ref={canvasRef} aria-label="Лента путешествий Люси" /><p className="dust-label" ref={labelRef}>Путь между мирами</p></div><p className="dust-hint">Потяни ленту. Нажми на кадр в центре.</p></div>;
 }

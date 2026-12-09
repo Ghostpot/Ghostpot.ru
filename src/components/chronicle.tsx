@@ -611,11 +611,8 @@ export function GalleryView() {
       live = false;
     };
   }, [filter, plates.length]);
-  const items = filter === "миры" ? worlds.map(world => ({
-    src: world.cover,
-    alt: `${world.name}. ${world.album}`
-  })) : filter === "шапка" ? hatShots : filter === "лица" ? [{
-    src: "/brand/hero-photo.webp",
+  const faces = [{
+    src: "/brand/gallery-lucy.webp",
     alt: "Люси"
   }, {
     src: "/brand/book.webp",
@@ -626,12 +623,31 @@ export function GalleryView() {
   }, {
     src: "/brand/nikolay.webp",
     alt: "Николай, Ghostpot."
-  }] : plates;
+  }];
+  const items = filter === "миры" ? worlds.map(world => ({
+    src: world.cover,
+    alt: world.album ? `${world.name}. ${world.album}` : world.name,
+    text: world.album ? `${world.name}. ${world.album}` : world.name,
+    wide: true
+  })) : filter === "шапка" ? hatShots : filter === "лица" ? faces : plates;
+  const filters = [{
+    id: "миры",
+    label: `Миры · ${worlds.length}`
+  }, {
+    id: "лица",
+    label: `Герои · ${faces.length}`
+  }, {
+    id: "шапка",
+    label: `Шапка Люси · ${hatShots.length}`
+  }, {
+    id: "книга",
+    label: `Из книги · ${plates.length || 120}`
+  }];
   return <section><p className="kicker">Галерея</p><h1 style={{
       fontSize: "clamp(3rem, 8vw, 5rem)"
-    }}>Кадры пути</h1><p className="lead">Она проходит миры и забирает с собой один кадр. Лента едет сама. К центру осколки собираются в картинку, у края снова рассыпаются.</p><DustGallery onOpen={setOpen} /><div className="chips" data-led="filters" style={{
+    }}>Кадры пути</h1><p className="lead">Визуальный архив путешествий Люси: портреты из пройденных игровых вселенных, иллюстрации к главам романа, герои проекта и та самая банная шапка с прорезями под рысьи уши.</p><DustGallery onOpen={setOpen} /><div className="chips" data-led="filters" style={{
       margin: "1rem 0"
-    }}>{["миры", "лица", "шапка", "книга"].map(name => <button key={name} className="ghost" type="button" data-on={filter === name} onClick={() => setFilter(name)}>{name === "книга" ? plates.length ? `Из книги · ${plates.length}` : "Из книги" : name}</button>)}</div><div className="shot-grid">{items.map(item => <button key={item.src + item.alt} className="shot" type="button" onClick={() => setOpen(item)}><Shot src={item.src} alt={item.alt} /><figcaption>{item.alt}</figcaption></button>)}</div>{open ? <div className="lightbox" role="dialog" aria-label={open.alt} onClick={() => setOpen(null)}><div><Shot src={open.src} alt={open.alt} /><p>{open.alt}</p></div></div> : null}</section>;
+    }}>{filters.map(item => <button key={item.id} className="ghost" type="button" data-on={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}</button>)}</div><div className="shot-grid">{items.map(item => <button key={item.src + item.alt} className={item.wide ? "shot wide" : "shot"} type="button" onClick={() => setOpen(item)}><Shot src={item.src} alt={item.alt} /><span className="caption">{item.alt}</span></button>)}</div>{open ? <div className="lightbox" role="dialog" aria-label={open.alt} onClick={() => setOpen(null)}><div onClick={event => event.stopPropagation()}><Shot src={open.src} alt={open.alt} /><p>{open.text || open.alt}</p></div></div> : null}</section>;
 }
 export function ShopView() {
   const [shot, setShot] = useState(0);
