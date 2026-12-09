@@ -345,6 +345,30 @@ function mirrorOf(href) {
   if (host.includes("youtube.com") || host.includes("youtu.be")) return "youtube";
   return null;
 }
+function youtubeId(href) {
+  let url;
+  try {
+    url = new URL(href);
+  } catch {
+    return null;
+  }
+  if (url.hostname.endsWith("youtu.be")) return url.pathname.split("/").filter(Boolean)[0] ?? null;
+  const pathId = url.pathname.match(/\/(?:shorts|embed|live)\/([^/?]+)/);
+  if (pathId) return pathId[1];
+  return url.searchParams.get("v");
+}
+function pageOf(href) {
+  const id = youtubeId(href);
+  return id ? `https://www.youtube.com/watch?v=${id}` : href;
+}
+function videoTitle(title) {
+  const cut = title.indexOf("#");
+  if (cut < 0) return { name: title.trim(), tags: "" };
+  return {
+    name: title.slice(0, cut).replace(/[\s|·\-–—]+$/u, "").trim() || title.trim(),
+    tags: title.slice(cut).trim()
+  };
+}
 function embedOf(href) {
   let url;
   try {
@@ -354,10 +378,7 @@ function embedOf(href) {
   }
   const host = mirrorOf(href);
   if (host === "youtube") {
-    let id = url.searchParams.get("v");
-    if (url.hostname.endsWith("youtu.be")) id = url.pathname.split("/").filter(Boolean)[0] ?? null;
-    const shorts = url.pathname.match(/\/shorts\/([^/?]+)/);
-    if (shorts) id = shorts[1];
+    const id = youtubeId(href);
     return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
   }
   if (host === "rutube") {
@@ -377,6 +398,24 @@ function listsOn(lists, host) {
     ...list,
     videos: list.videos.filter(video => mirrorOf(video.href) === host)
   })).filter(list => list.videos.length);
+}
+function hostCount(videos, host, needle) {
+  if (!videos) return "…";
+  let count = 0;
+  for (const world of worlds) {
+    for (const list of videos[world.name] ?? []) {
+      for (const video of list.videos) {
+        if (mirrorOf(video.href) !== host) continue;
+        if (needle && !`${video.title} ${video.note} ${world.name}`.toLowerCase().includes(needle)) continue;
+        count += 1;
+      }
+    }
+  }
+  return count;
+}
+function VideoCard({ video, cover, on, onOpen, note }) {
+  const { name, tags } = videoTitle(video.title);
+  return <div className="video" data-on={on}><button type="button" onClick={onOpen}><Shot src={video.poster} fallback={cover} alt="" /></button><b>{name}</b>{tags ? <span className="v-tags">{tags}</span> : null}{note ? <p>{note}</p> : null}<a className="v-out" href={pageOf(video.href)} target="_blank" rel="noopener noreferrer">Открыть</a></div>;
 }
 function useVideos() {
   const [data, setData] = useState(null);
@@ -448,7 +487,7 @@ export function WorldView({
         marginTop: "1rem"
       }}><h3>{list.name.replace(/^YouTube · |^Rutube · |^RuTube · /, "")}</h3><div className="video-grid" style={{
           marginTop: "0.6rem"
-        }}>{list.videos.map(video => <button key={video.href} className="video" type="button" data-on={clip === embedOf(video.href)} onClick={() => watch(video)}><Shot src={video.poster} alt="" /><b>{video.title}</b>{video.note ? <p>{video.note}</p> : null}</button>)}</div></div>)}{more ? <button className="ghost" type="button" style={{
+        }}>{list.videos.map(video => <VideoCard key={video.href} video={video} cover={world.cover} on={clip === embedOf(video.href)} onOpen={() => watch(video)} note={video.note} />)}</div></div>)}{more ? <button className="ghost" type="button" style={{
         marginTop: "0.8rem"
       }} onClick={() => setOpen(value => !value)}>{open ? "Свернуть" : "Показать все записи мира"}</button> : null}</section><nav className="world-pager" aria-label="Соседние миры">{prevWorld ? <button type="button" onClick={() => go({ name: "world", id: prevWorld.name })}>← Предыдущий мир: {prevWorld.name}</button> : <button type="button" onClick={() => go({ name: "worlds" })}>← Все миры</button>}{nextWorld ? <button type="button" onClick={() => go({ name: "world", id: nextWorld.name })}>Следующий мир: {nextWorld.name} →</button> : <button type="button" onClick={() => go({ name: "worlds" })}>Все миры Люси →</button>}</nav></article>;
 }
@@ -706,16 +745,16 @@ export function StreamsView() {
   const needle = query.trim().toLowerCase();
   return <section><p className="kicker">Эфиры</p><h1 style={{
       fontSize: "clamp(3rem, 8vw, 5rem)"
-    }}>Ночи и записи</h1><p className="lead">Стримы — она живёт здесь и сейчас. Шорты: миссия, урок, критический момент. Длинные записи: дневник текущей жизни.</p><AirFeed /><div className="actions" data-led="host"><a className="solid" href={links.twitch}>Twitch</a><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => {
+    }}>Ночи и записи</h1><p className="lead">Архив ночных стримов и коротких моментов со всех площадок. Выбирай платформу (Twitch, YouTube, RuTube или VK Видео) или ищи нужную игру и серию через поиск.</p><AirFeed /><p className="meta host-note">Если YouTube в твоём регионе не грузится или открывается с ошибкой — переключись на зеркала в VK Видео или RuTube, там лежат те же записи.</p><div className="actions" data-led="host"><a className="solid" href={links.twitch}>Twitch</a><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => {
         setHost("youtube");
         setClip(null);
-      }}>YouTube</button><button className="ghost" type="button" data-on={host === "rutube"} onClick={() => {
+      }}>YouTube ({hostCount(videos, "youtube", needle)})</button><button className="ghost" type="button" data-on={host === "rutube"} onClick={() => {
         setHost("rutube");
         setClip(null);
-      }}>RuTube</button><button className="ghost" type="button" data-on={host === "vk"} onClick={() => {
+      }}>RuTube ({hostCount(videos, "rutube", needle)})</button><button className="ghost" type="button" data-on={host === "vk"} onClick={() => {
         setHost("vk");
         setClip(null);
-      }}>VK Видео</button></div><input className="search" style={{
+      }}>VK Видео ({hostCount(videos, "vk", needle)})</button></div><input className="search" style={{
       marginTop: "1.2rem"
     }} value={query} placeholder="Найти запись" data-led="search" aria-label="Найти запись" onChange={event => setQuery(event.target.value)} />{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta" style={{
       marginTop: "1rem"
@@ -727,7 +766,7 @@ export function StreamsView() {
       if (!lists.length) return null;
       return <div key={world.name} className="section"><h2>{world.name}</h2>{lists.map(list => <div key={list.name}><div className="video-grid" style={{
             marginTop: "0.55rem"
-          }}>{list.videos.map(video => <button key={video.href} className="video" type="button" data-on={clip === embedOf(video.href)} onClick={() => setClip(embedOf(video.href))}><Shot src={video.poster} alt="" /><b>{video.title}</b></button>)}</div></div>)}</div>;
+          }}>{list.videos.map(video => <VideoCard key={video.href} video={video} cover={world.cover} on={clip === embedOf(video.href)} onOpen={() => setClip(embedOf(video.href))} />)}</div></div>)}</div>;
     })}</section>;
 }
 export function ProgramsView() {

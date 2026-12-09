@@ -6,14 +6,17 @@ export function Shot({
   alt,
   className,
   priority = false,
+  fallback,
 }: {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
+  fallback?: string;
 }) {
-  const [ok, setOk] = useState(true);
-  if (!src || !ok) {
+  const [which, setWhich] = useState<"main" | "fallback" | "none">(src ? "main" : fallback ? "fallback" : "none");
+  const shown = which === "main" ? src : which === "fallback" ? fallback ?? "" : "";
+  if (!shown) {
     return (
       <div className={`ph ${className ?? ""}`} aria-hidden="true">
         {(alt || "Л").slice(0, 1)}
@@ -22,13 +25,16 @@ export function Shot({
   }
   return (
     <img
-      src={media(src)}
+      src={media(shown)}
       alt={alt}
       className={className}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
-      onError={() => setOk(false)}
+      onError={() => {
+        if (which === "main" && fallback && fallback !== src) setWhich("fallback");
+        else setWhich("none");
+      }}
     />
   );
 }
