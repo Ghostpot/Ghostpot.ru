@@ -8,6 +8,7 @@ import { BookProse } from "@/components/book-prose";
 import { PlayerBar } from "@/components/player-bar";
 import { Shot, markHot } from "@/components/ui";
 import { catalog, chapterLabel, channels, chapterIndex, hatShots, links, lucySongs, passport, skills, videoCount, volumes, worlds } from "@/data/content";
+import { pathOf } from "@/data/pages";
 import { guideCardTitle, guideForWorld, guides, guidesForWorld } from "@/data/guides";
 import { loadChapters, loadVideos, platesOf } from "@/data/load";
 import { useBookAudio } from "@/lib/book-audio";
@@ -118,6 +119,15 @@ function Here() {
 var leaveSite = null;
 export function openSite(hash) {
   const clean = hash.replace(/^#/, "");
+  const path = pathOf(parseHash(`#${clean}`));
+  if (path && leaveSite) {
+    leaveSite(path);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+    return;
+  }
   if (window.location.pathname !== "/" && leaveSite) {
     leaveSite(clean);
     window.scrollTo({
@@ -146,11 +156,9 @@ export function Shell({
 }) {
   const router = useRouter();
   useEffect(() => {
-    leaveSite = hash => {
-      router.navigate({
-        to: "/",
-        hash
-      });
+    leaveSite = target => {
+      if (target.startsWith("/")) router.navigate({ href: target });
+      else router.navigate({ to: "/", hash: target });
     };
     return () => {
       leaveSite = null;
@@ -163,13 +171,27 @@ export function Shell({
         animationDuration: `${11 + index % 6 * 2.2}s`,
         animationDelay: `${index * .7}s`,
         opacity: .25 + index % 4 * .1
-      }} />)}</div><header className="topbar"><button className="brand" type="button" onClick={() => go({
-        name: "home"
-      })} aria-label="Ghostpot, на главную"><img src="/brand/ghostpot-word.webp" alt="Ghostpot" width="1280" height="401" /></button><nav className="nav" aria-label="Разделы сайта">{NAV.map(item => <button key={item.id} type="button" data-on={view.name === item.id || item.id === "worlds" && view.name === "world" || item.id === "book" && view.name === "read"} onClick={() => go({
+      }} />)}</div><header className="topbar"><a className="brand" href="/" aria-label="Ghostpot, на главную" onClick={event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        go({
+          name: "home"
+        });
+      }}><img src="/brand/ghostpot-word.webp" alt="Ghostpot" width="1280" height="401" /></a><nav className="nav" aria-label="Разделы сайта">{NAV.map(item => <a key={item.id} href={pathOf({ name: item.id }) || `#${item.id}`} data-on={view.name === item.id || item.id === "worlds" && view.name === "world" || item.id === "book" && view.name === "read"} onClick={event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        go({
           name: item.id
-        })}>{item.label}</button>)}<Link to="/guides" data-on={guides ? "true" : void 0}>Гайды</Link><button className="nav-read" type="button" data-on={view.name === "book" || view.name === "read"} onClick={() => go({ name: "book" })}>Читать книгу</button></nav></header><main className="stage"><div key={view.name === "read" ? `read-${"id" in view ? view.id : ""}` : view.name === "world" ? view.id : view.name} className="view">{children}</div></main><BookBar /><PlayerBar /><footer className="foot"><button className="foot-brand" type="button" onClick={() => go({
-        name: "home"
-      })} aria-label="Ghostpot, на главную"><img src="/brand/ghostpot-word.webp" alt="Ghostpot" width="1280" height="401" /></button><p>18+ · игровые эфиры. Ghostpot · хостинг в Российской Федерации.</p><p><button type="button" onClick={() => go({
+        });
+      }}>{item.label}</a>)}<Link to="/guides" data-on={guides ? "true" : void 0}>Гайды</Link><a className="nav-read" href="/book" data-on={view.name === "book" || view.name === "read"} onClick={event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        go({ name: "book" });
+      }}>Читать книгу</a></nav></header><main className="stage"><div key={view.name === "read" ? `read-${"id" in view ? view.id : ""}` : view.name === "world" ? view.id : view.name} className="view">{children}</div></main><BookBar /><PlayerBar /><footer className="foot"><a className="foot-brand" href="/" aria-label="Ghostpot, на главную" onClick={event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        go({ name: "home" });
+      }}><img src="/brand/ghostpot-word.webp" alt="Ghostpot" width="1280" height="401" /></a><p>18+ · игровые эфиры. Ghostpot · хостинг в Российской Федерации.</p><p><button type="button" onClick={() => go({
           name: "law"
         })}>Политика, соглашение, cookie</button> · <Link to="/guides">Гайды</Link> · <a href={links.mail}>{links.email}</a> · <a href={links.telegram}>Telegram</a> · <a href={links.max}>MAX</a></p><p>Персональные данные россиян на сайт не собираются. Место в книге и громкость остаются в браузере.</p></footer></div>;
 }
@@ -195,10 +217,14 @@ function WorldCard({
   const videos = useVideos();
   const tapesInWorld = videos?.[world.name]?.reduce((sum, list) => sum + list.videos.length, 0);
   const count = typeof tapesInWorld === "number" ? tapesInWorld : videoCount(world.name);
-  return <button className={`world-card ${featured ? "feature" : ""}`} type="button" onClick={() => go({
-    name: "world",
-    id: world.name
-  })} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(count)}</div></div></button>;
+  return <a className={`world-card ${featured ? "feature" : ""}`} href={pathOf({ name: "world", id: world.name }) || "#worlds"} onClick={event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    go({
+      name: "world",
+      id: world.name
+    });
+  }} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(count)}</div></div></a>;
 }
 var SLIDES = [{
   src: "/brand/slides/nito3.webp",

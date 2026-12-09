@@ -138,6 +138,7 @@
   color: var(--color-parchment);
   padding: 0.2rem 0.35rem;
   min-height: 44px;
+  text-decoration: none;
 }
 
 .brand img,
@@ -748,8 +749,11 @@
 }
 
 .nav button.nav-read,
+.nav a.nav-read,
 .nav button.nav-read:hover,
-.nav button.nav-read[data-on="true"] {
+.nav a.nav-read:hover,
+.nav button.nav-read[data-on="true"],
+.nav a.nav-read[data-on="true"] {
   color: #1a0d07;
   background: var(--color-ember);
   border-radius: 999px;
@@ -1088,6 +1092,8 @@ h1, h2, h3 {
   overflow: hidden;
   color: inherit;
   font: inherit;
+  text-decoration: none;
+  cursor: pointer;
   background: #0c0a09;
   border: 1px solid color-mix(in srgb, var(--color-gold) 22%, black);
   border-radius: 0.35rem;
@@ -2355,10 +2361,12 @@ button.video {
   font-size: 0.85rem;
 }
 .foot-brand {
+  display: inline-block;
   border: 0;
   background: transparent;
   padding: 0.2rem 0;
   margin: 0 0 0.4rem;
+  text-decoration: none;
 }
 
 .foot-brand img { height: 42px; }

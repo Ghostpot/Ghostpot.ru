@@ -1,0 +1,1 @@
+import{f as e,v as t}from"./pages-ClByjfje.js";import{d as n}from"./chronicle-DuieHczv.js";var r=t(),i=()=>(0,r.jsx)(n,{view:{name:`law`},guides:!0,children:(0,r.jsxs)(`article`,{className:`guide`,children:[(0,r.jsx)(`h1`,{children:`Такого гайда нет`}),(0,r.jsx)(`p`,{children:(0,r.jsx)(e,{to:`/guides`,children:`Все гайды`})})]})});export{i as notFoundComponent};
