@@ -14,6 +14,7 @@ import { useBookAudio } from "@/lib/book-audio";
 import { LedHints } from "@/components/led-hints";
 import { AirFeed } from "@/components/air-feed";
 import { LiveBadge } from "@/components/live-badge";
+import { FigureShelf } from "@/components/figure-shelf";
 import { ShardPin, ShardPlate, ShardVault } from "@/components/shards";
 import { DustGallery } from "@/components/dust-gallery";
 import { usePlayer } from "@/lib/player-store";
@@ -282,7 +283,10 @@ export function HomeView() {
         marginTop: "1rem"
       }}>{featured.map(world => <WorldCard key={world.name} world={world} featured={true} />)}</div><div className="world-grid" style={{
         marginTop: "0.9rem"
-      }}>{rest.map(world => <WorldCard key={world.name} world={world} />)}</div></section><ShardVault onOpen={id => go({
+      }}>{rest.map(world => <WorldCard key={world.name} world={world} />)}</div></section><FigureShelf onOpen={id => go({
+        name: "world",
+        id
+      })} /><ShardVault onOpen={id => go({
         name: "world",
         id
       })} /><section className="section"><header><div><h2>Гайды по пройденным мирам</h2><p className="sub">Картинки миров и шорты с эфира. Электроника пустоши, Кентукки, колония.</p></div><Link className="ghost" to="/guides">Все гайды</Link></header><div className="guide-list">{guides.map(guide => <Link key={guide.slug} className="guide-card" to="/guides/$slug" params={{

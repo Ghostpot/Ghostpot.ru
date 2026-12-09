@@ -3,7 +3,7 @@ import { worlds } from "@/data/content";
 import { getLive, type LiveReport } from "@/lib/live";
 
 export function LiveBadge() {
-  const world = worlds.find((item) => item.mark === "Сейчас")?.name ?? "PROJECT ZOMBOID";
+  const world = worlds.find((item) => item.mark === "Сейчас")?.name;
   const [report, setReport] = useState<LiveReport | null>(null);
 
   useEffect(() => {
@@ -50,6 +50,10 @@ export function LiveBadge() {
       className="live is-off"
       type="button"
       onClick={() => {
+        if (!world) {
+          document.getElementById("figures")?.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
         window.location.hash = `#world=${encodeURIComponent(world)}`;
         window.scrollTo({ top: 0, behavior: "smooth" });
       }}
@@ -57,7 +61,7 @@ export function LiveBadge() {
       <i />
       <span>
         <span>{report ? "Онлайн по утрам" : "Проверяю площадки"}</span>
-        <b>В мире: {world}</b>
+        <b>{world ? `В мире: ${world}` : "Между мирами"}</b>
       </span>
     </button>
   );

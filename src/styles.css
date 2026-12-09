@@ -1051,6 +1051,117 @@ h1, h2, h3 {
   border-color: color-mix(in srgb, var(--color-gold) 55%, var(--color-line));
 }
 
+.figure-case {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(38% 58% at 16% 0%, rgba(231, 196, 138, 0.18), transparent 64%),
+    linear-gradient(180deg, #1c1612 0%, #0d0b09 80%);
+}
+
+.figure-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: max-content;
+  min-width: 100%;
+  padding: 1.25rem 1.15rem 1rem;
+}
+
+.figure-row::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(1.25rem + min(46vh, 340px) - 8px);
+  height: 16px;
+  background: linear-gradient(180deg, #6d5340 0%, #3a2a1c 40%, #16100c 100%);
+  box-shadow: 0 14px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.figure {
+  width: 220px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.figure-stand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: min(46vh, 340px);
+}
+
+.figure img {
+  max-height: 100%;
+  width: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 18px 12px rgba(0, 0, 0, 0.55));
+  transition: transform 420ms ease;
+}
+
+.figure:hover img { transform: translateY(-10px); }
+
+.figure.is-empty .figure-stand::before {
+  content: "";
+  width: 96px;
+  height: 18px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #2c2c2c, #090909 72%);
+  box-shadow: inset 0 0 0 1px #3a3a3a;
+}
+
+.figure-plate {
+  position: relative;
+  z-index: 3;
+  display: block;
+  margin-top: 1.15rem;
+}
+
+.figure-plate b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.figure-plate em {
+  display: block;
+  margin-top: 0.28rem;
+  color: var(--color-gold);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.figure-plate small {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.figure.is-empty .figure-plate b,
+.figure.is-empty .figure-plate em { color: var(--color-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .figure img { transition: none; }
+}
+
 .shard-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
