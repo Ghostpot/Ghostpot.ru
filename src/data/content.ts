@@ -224,6 +224,30 @@ export function videoCount(name: string) {
   return videoCounts[name] ?? 0;
 }
 
+export function chapterLabel(chapter: { numeral: string; title: string; kicker: string; dek?: string }) {
+  if (!chapter.title || chapter.title === chapter.kicker) return chapter.title || chapter.kicker;
+  const blurb = openingOf(chapter.dek || "");
+  return blurb ? `${chapter.numeral}. ${blurb}` : `${chapter.numeral}. ${chapter.title}`;
+}
+
+function openingOf(dek: string) {
+  let line = dek.replace(/^[\s—–-]+/, "").trim();
+  const sentence = line.split(/(?<=[.!?])\s/)[0] || line;
+  line = sentence.replace(/[.…]+$/, "").trim();
+  const comma = line.indexOf(",");
+  if (comma >= 12 && comma <= 42) line = line.slice(0, comma);
+  if (line.length > 40) {
+    const cut = line.slice(0, 40);
+    const space = cut.lastIndexOf(" ");
+    line = (space > 12 ? cut.slice(0, space) : cut).trim();
+  }
+  const small = new Set(["у", "в", "на", "с", "и", "к", "от", "по", "за", "из", "до", "не", "о", "а", "но", "что", "как", "это"]);
+  const words = line.split(/\s+/);
+  while (words.length > 2 && small.has(words[words.length - 1].toLowerCase().replace(/[«»".,—–-]/g, ""))) words.pop();
+  line = words.join(" ");
+  return line.length >= 8 ? line : "";
+}
+
 export function volumes() {
   const order: string[] = [];
   const map = new Map<string, ChapterMeta[]>();

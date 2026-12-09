@@ -2390,6 +2390,16 @@ button.video {
   white-space: nowrap;
 }
 
+.led-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.46);
+  cursor: pointer;
+}
+
 .led-hint {
   position: fixed;
   z-index: 46;

@@ -44,7 +44,7 @@ const COPY: Record<HintId, { kicker: string; text: string }> = {
   },
   "mode-book": {
     kicker: "Книга",
-    text: "Музыка и глава — разные кнопки. Жми «Книга», если хочешь слушать, как она читает.",
+    text: "В плеере есть два режима: «Музыка» включает саундтрек мира, а «Книга» — аудиоверсию главы в озвучке.",
   },
   "tome-song": {
     kicker: "Песня тома",
@@ -56,7 +56,7 @@ const COPY: Record<HintId, { kicker: string; text: string }> = {
   },
   papers: {
     kicker: "Бумага",
-    text: "Ночь, сепия, бумага, день — только цвет страницы. Глава та же.",
+    text: "Выбери удобный фон для чтения: ночной, тёплую бумагу или дневной свет.",
   },
   size: {
     kicker: "Буквы",
@@ -167,7 +167,8 @@ function eligible(viewName: string, scrolled: boolean, done: Partial<Record<Hint
   return null;
 }
 
-function layout(rect: DOMRect): { dir: Dir; left: number; top: number } {
+function layout(node: HTMLElement): { dir: Dir; left: number; top: number } {
+  const rect = node.getBoundingClientRect();
   const plateW = 248;
   const plateH = 136;
   const arrow = 46;
@@ -175,6 +176,21 @@ function layout(rect: DOMRect): { dir: Dir; left: number; top: number } {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const clamp = (value: number, max: number) => Math.min(Math.max(value, pad), Math.max(pad, max));
+  if (node.closest(".reader")) {
+    const reader = node.closest(".reader")?.getBoundingClientRect();
+    if (reader && vw - reader.right > plateW + 36) {
+      return {
+        dir: "left",
+        left: Math.min(reader.right + 16, vw - plateW - pad),
+        top: clamp(rect.top, vh - plateH - pad),
+      };
+    }
+    return {
+      dir: "up",
+      left: clamp((vw - plateW) / 2, vw - plateW - pad),
+      top: vh - plateH - arrow - 132,
+    };
+  }
   const center = rect.left + rect.width / 2 - plateW / 2;
   if (rect.top > plateH + arrow + pad) {
     return { dir: "down", left: clamp(center, vw - plateW - pad), top: rect.top - plateH - arrow - 6 };
@@ -283,7 +299,7 @@ export function LedHints({ viewName }: { viewName: string }) {
       document.querySelectorAll("[data-led-hot]").forEach((other) => {
         if (other !== node) other.removeAttribute("data-led-hot");
       });
-      setBox(layout(node.getBoundingClientRect()));
+      setBox(layout(node));
     };
     place();
     window.addEventListener("scroll", place, { passive: true });
@@ -299,7 +315,9 @@ export function LedHints({ viewName }: { viewName: string }) {
   const dismiss = () => setDone(writeDone(active));
 
   return (
-    <div className="led-hint" data-dir={box.dir} style={{ left: box.left, top: box.top }} role="note">
+    <>
+      <button className="led-shade" type="button" aria-label="Скрыть подсказку" onClick={dismiss} />
+      <div className="led-hint" data-dir={box.dir} style={{ left: box.left, top: box.top }} role="note">
       <div className="led-plate">
         <b>Люси · {copy.kicker}</b>
         <p>{copy.text}</p>
@@ -316,5 +334,6 @@ export function LedHints({ viewName }: { viewName: string }) {
         <span className="led-chev" />
       </div>
     </div>
+    </>
   );
 }

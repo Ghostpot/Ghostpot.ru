@@ -1,7 +1,7 @@
-import { a as guides, o as lessonThumb, r as guideCardTitle, t as GUIDE_PUBLISHED } from "./guides-DeRAQjA9.mjs";
 import { x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { _ as openSite } from "./chronicle-80jbJ0wu.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-view-CJjnM_Nh.js
+import { a as guides, o as lessonThumb, r as guideCardTitle, t as GUIDE_PUBLISHED } from "./guides-DeRAQjA9.mjs";
+import { _ as openSite } from "./chronicle-D0KPVzeX.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-view-DH7pBZBQ.js
 var import_jsx_runtime = require_jsx_runtime();
 function GuideCard({ guide, compact = false }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {

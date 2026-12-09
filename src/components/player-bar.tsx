@@ -14,6 +14,11 @@ function clock(value: number) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+function partLabel(part: { chapter: string; title: string }) {
+  if (!part.title || part.chapter.trim() === part.title.trim()) return part.chapter;
+  return `${part.chapter}. ${part.title}`;
+}
+
 const tomes = [{ id: "tom-1", title: "Том I. Моя история", tracks: narration }];
 
 export function PlayerBar() {
@@ -170,11 +175,11 @@ export function PlayerBar() {
   const shownDuration = book ? bookDuration : duration;
   const shownVolume = book ? bookVolume : volume;
   const setShownVolume = (value: number) => (book ? useBookAudio.getState().setVolume(value) : setVolume(value));
-  const title = book ? (chapter ? `${chapter.chapter}. ${chapter.title}` : "Том I. Моя история") : (track?.title ?? "Песни миров");
+  const title = book ? (chapter ? partLabel(chapter) : "Том I. Моя история") : (track?.title ?? "Песни миров");
   const who = book
     ? chapter
       ? "Озвучка тома"
-      : "Выбери том и главу"
+      : "Нажми «Том и глава», чтобы включить озвучку нужной части"
     : track
       ? `${track.world} · ${track.note || track.length}`
       : "Выбери альбом";
@@ -201,7 +206,7 @@ export function PlayerBar() {
                   Книга
                 </button>
                 <button className="pick" data-led="pick" type="button" aria-expanded={listOpen} onClick={() => setListOpen((open) => !open)}>
-                  {book ? (chapter ? `${chapter.chapter}. ${chapter.title}` : "Том и глава") : track ? `${track.world} · ${track.title}` : "Альбом и песня"}
+                  {book ? (chapter ? partLabel(chapter) : "Том и глава") : track ? `${track.world} · ${track.title}` : "Альбом и песня"}
                 </button>
               </div>
               {listOpen ? (
@@ -212,7 +217,7 @@ export function PlayerBar() {
                           <h4>{tome.title}</h4>
                           {tome.tracks.map((part) => (
                             <button key={part.id} type="button" data-on={part.id === chapter?.id} onClick={() => onPick(part.id)}>
-                              {part.chapter}. {part.title}
+                              {partLabel(part)}
                             </button>
                           ))}
                         </div>
