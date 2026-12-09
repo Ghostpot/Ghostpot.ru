@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-B1ANgaZi.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-A5CY4jQS.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -619,7 +619,7 @@ var guides = [
 		cover: "/brand/guides/zomboid.webp",
 		title: "Project Zomboid без сейва: лес, кролик и дом лесника",
 		description: "Как Люси живёт в Project Zomboid без сейвов: The Great Spiffo's Rat Race, копьё, кролик, тихий дом и дом лесника. Ошибка стоит персонажа.",
-		h1: "Project Zomboid без сейва: не ори на пустой дом",
+		h1: "Project Zomboid: Без сейва: не ори на пустой дом",
 		lead: "Кентукки после конца. Зомби, бандиты, голод и ни одной кнопки «загрузить». Этот заезд уже закрыт. Ниже то, что успело стать правилом.",
 		sections: [
 			{
