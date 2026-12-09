@@ -43,6 +43,8 @@ export type World = {
   lead?: string;
   game: string;
   lived: string;
+  diary?: string;
+  tricks?: { title: string; text: string }[];
   youtube?: string;
   rutube?: string;
   lists: Playlist[];

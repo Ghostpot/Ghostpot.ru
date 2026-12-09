@@ -1011,6 +1011,29 @@ h1, h2, h3 {
   margin-top: 3.2rem;
 }
 
+.world-notes { display: grid; gap: 0.9rem; }
+.section.world-notes h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 0.7rem; }
+.diary p { margin: 0; line-height: 1.65; }
+.tricks ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
+.tricks li { display: grid; gap: 0.2rem; }
+.tricks b { color: var(--color-gold); }
+.tricks span { line-height: 1.5; }
+.world-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.7rem 1.2rem;
+  margin-top: 2.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+}
+.world-pager button { color: var(--color-gold); padding: 0.15rem 0; }
+@media (min-width: 780px) {
+  .world-notes { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+}
+
 .section header, .split {
   display: flex;
   justify-content: space-between;

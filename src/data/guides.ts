@@ -903,6 +903,10 @@ export function guideForWorld(world: string) {
   return guides.find((guide) => guide.world === world) ?? null;
 }
 
+export function guidesForWorld(world: string) {
+  return guides.filter((guide) => guide.world === world);
+}
+
 export function lessonThumb(href: string) {
   try {
     const url = new URL(href);

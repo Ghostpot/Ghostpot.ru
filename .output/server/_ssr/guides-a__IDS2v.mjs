@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-DwPDQs2q.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-a__IDS2v.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -729,6 +729,9 @@ function guideBySlug(slug) {
 function guideForWorld(world) {
 	return guides.find((guide) => guide.world === world) ?? null;
 }
+function guidesForWorld(world) {
+	return guides.filter((guide) => guide.world === world);
+}
 function lessonThumb(href) {
 	try {
 		const url = new URL(href);
@@ -743,4 +746,4 @@ function lessonThumb(href) {
 	}
 }
 //#endregion
-export { guides as a, guideForWorld as i, guideBySlug as n, lessonThumb as o, guideCardTitle as r, GUIDE_PUBLISHED as t };
+export { guides as a, guideForWorld as i, guideBySlug as n, guidesForWorld as o, guideCardTitle as r, lessonThumb as s, GUIDE_PUBLISHED as t };
