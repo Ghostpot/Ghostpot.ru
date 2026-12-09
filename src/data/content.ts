@@ -40,6 +40,7 @@ export type World = {
   cover: string;
   sleeve?: string;
   text: string;
+  lead?: string;
   game: string;
   lived: string;
   youtube?: string;

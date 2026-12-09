@@ -173,6 +173,14 @@ export function Shell({
           name: "law"
         })}>Политика, соглашение, cookie</button> · <Link to="/guides">Гайды</Link> · <a href={links.mail}>{links.email}</a> · <a href={links.telegram}>Telegram</a> · <a href={links.max}>MAX</a></p><p>Персональные данные россиян на сайт не собираются. Место в книге и громкость остаются в браузере.</p></footer></div>;
 }
+function worldIntro(world) {
+  const intro = String(world.lead || "").trim();
+  if (intro) return intro;
+  const text = String(world.text || "").trim();
+  const glued = `${world.game || ""} ${world.lived || ""}`.replace(/\s+/g, " ").trim();
+  if (!text || text === glued || text === String(world.game || "").trim() || text === String(world.lived || "").trim()) return "";
+  return text;
+}
 function tapes(count) {
   const mod10 = count % 10;
   const mod100 = count % 100;
@@ -430,7 +438,7 @@ export function WorldView({
         maxWidth: 460
       }}><Shot src={world.cover} alt={world.name} /></div><div><p className="kicker">{world.mark} · {world.album}</p><h1 style={{
           fontSize: "clamp(3rem, 7vw, 5.2rem)"
-        }}>{world.name}</h1><p className="lead">{world.text}</p><ShardPlate world={world.name} /><div className="actions">{songs[0] ? <button className="solid" type="button" onClick={() => play(songs[0], songs)}>Слушать альбом</button> : null}{guideForWorld(world.name) ? <Link className="ghost" to="/guides/$slug" params={{
+        }}>{world.name}</h1>{worldIntro(world) ? <p className="lead">{worldIntro(world)}</p> : null}<ShardPlate world={world.name} /><div className="actions">{songs[0] ? <button className="solid" type="button" onClick={() => play(songs[0], songs)}>Слушать альбом</button> : null}{guideForWorld(world.name) ? <Link className="ghost" to="/guides/$slug" params={{
             slug: guideForWorld(world.name).slug
           }}>Гайд по миру</Link> : null}<a className="ghost" href={links.twitch}>Смотреть стрим</a></div></div></div><section className="section grid-2"><article className="panel"><h2>Какой это мир</h2><p>{world.game}</p></article><article className="panel"><h2>Как там жила Люси</h2><p>{world.lived}</p></article></section>{songs.length ? <section className="section album-compact"><header><h2>Альбом «{world.album}»</h2><span className="meta">{songs.length} {songs.length === 1 ? "песня" : songs.length < 5 ? "песни" : "песен"}</span></header><div className="track-list">{songs.map((track, index) => <button key={track.src} className="track slim" type="button" onClick={() => play(track, songs)}><span className="idx">{index + 1}</span><b>{track.title}</b><span className="time">{track.length}</span></button>)}</div></section> : <p className="section meta">Песни этого заезда ещё не выложены. Записи эфиров — ниже.</p>}<section className="section"><header><h2>Записи</h2><div className="actions" data-led="host"><button className="ghost" type="button" data-on={host === "youtube"} onClick={() => choose("youtube")}>YouTube</button><button className="ghost" type="button" data-on={host === "rutube"} onClick={() => choose("rutube")}>RuTube</button><button className="ghost" type="button" data-on={host === "vk"} onClick={() => choose("vk")}>VK Видео</button></div></header><p className="meta">Та же полка на странице. RuTube и VK Видео — зеркала, если YouTube не открывается.</p>{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta">Записи открываются.</p> : null}{videos && shelf.length === 0 ? <p className="meta">На этой площадке записей мира на странице пока нет. Кнопка никуда не уводит.</p> : null}{shown.map(list => <div key={list.name} style={{
         marginTop: "1rem"

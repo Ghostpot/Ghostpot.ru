@@ -79,7 +79,16 @@ export function GuideArticle({ guide }: { guide: Guide }) {
               return (
                 <a key={lesson.href} className="lesson-card" href={lesson.href} target="_blank" rel="noreferrer">
                   <span className="lesson-shot">
-                    <img src={thumb || guide.cover} alt="" />
+                    <img
+                      src={thumb || guide.cover}
+                      alt=""
+                      onError={(event) => {
+                        const img = event.currentTarget;
+                        if (img.dataset.fb || !guide.cover) return;
+                        img.dataset.fb = "1";
+                        img.src = guide.cover;
+                      }}
+                    />
                     <i>{short ? "Шорт" : "Запись"}</i>
                   </span>
                   <b>{lesson.title}</b>
