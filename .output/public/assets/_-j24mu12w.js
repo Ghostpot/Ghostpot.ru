@@ -1,1 +1,0 @@
-import{v as e}from"./pages-ClByjfje.js";import{n as t}from"./index-BprFdDes.js";import{t as n}from"./chronicle-page-C8aeHg8o.js";var r=e(),i=function(){let e=t.useLoaderData();return(0,r.jsx)(n,{view:e.view})};export{i as component};

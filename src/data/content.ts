@@ -12,6 +12,7 @@ const LOCAL = new Set([
   "/brand/gallery-lucy.webp",
   "/brand/hungry.webp",
   "/brand/nikolay.webp",
+  "/brand/worlds/new-york.webp",
 ]);
 
 export function media(src: string) {

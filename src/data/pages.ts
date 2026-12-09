@@ -23,6 +23,7 @@ export const WORLD_SLUGS: Record<string, string> = {
   "Space Rangers": "space-rangers",
   "Азерот": "azeroth",
   "PROJECT ZOMBOID": "project-zomboid",
+  "Нью-Йорк": "new-york",
 };
 
 export type SiteView = { name: string; id?: string };
@@ -38,7 +39,7 @@ const SECTIONS: SeoPage[] = [
   {
     path: "worlds",
     title: "Миры Люси — Ghostpot",
-    description: "Четырнадцать игровых вселенных Люси: Готика, Кальрадия, Азерот, Кенши, Fallout, Zomboid и другие. В каждом мире своё тело, те же уши и своя полка записей.",
+    description: "Пятнадцать игровых вселенных Люси: Готика, Кальрадия, Азерот, Кенши, Fallout, Zomboid, Нью-Йорк и другие. В каждом мире своё тело, те же уши и своя полка записей.",
     view: { name: "worlds" },
   },
   {
