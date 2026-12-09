@@ -218,10 +218,10 @@ export const passport: [string, string][] = [
 
 export const hatShots = [
   { src: "/shop/lucy-1.jpg", alt: "Проверка в парной: шерстяная банная шапка со специальными прорезями под уши." },
+  { src: "/shop/hat-real.jpg", alt: "Реальная шапка вживую — именно по ней рисовались арты для Люси." },
   { src: "/shop/lucy-2.jpg", alt: "Крупный план: ручная вязка и плотная посадка, чтобы уши не мёрзли и не мялись." },
   { src: "/shop/lucy-3.jpg", alt: "Полный комплект: шапка и льняной мешочек для хранения." },
   { src: "/shop/lucy-4.jpg", alt: "После бани: тест на комфорт пройден." },
-  { src: "/shop/hat-real.jpg", alt: "Реальная шапка вживую — именно по ней рисовались арты для Люси." },
 ];
 
 export function videoCount(name: string) {
