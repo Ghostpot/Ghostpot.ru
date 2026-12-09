@@ -1323,6 +1323,8 @@ a.live { text-decoration: none; }
 }
 
 .card-media img { transition: transform 900ms ease; }
+.card-media img.face-high,
+.cover img.face-high { object-position: center 15%; }
 .world-card:hover .card-media img { transform: scale(1.06); }
 
 .badge {

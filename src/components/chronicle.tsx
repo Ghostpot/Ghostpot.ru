@@ -227,7 +227,7 @@ function WorldCard({
       name: "world",
       id: world.name
     });
-  }} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(count)}</div></div></a>;
+  }} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot className={world.name === "Нью-Йорк" ? "face-high" : undefined} src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(count)}</div></div></a>;
 }
 var SLIDES = [{
   src: "/brand/slides/nito3.webp",
@@ -265,7 +265,7 @@ var SLIDES = [{
 }];
 export function HomeView() {
   const play = usePlayer(s => s.play);
-  const featured = worlds.filter(world => world.live);
+  const featured = worlds.filter(world => world.live && world.name === "Нью-Йорк").concat(worlds.filter(world => world.live && world.name !== "Нью-Йорк"));
   const rest = worlds.filter(world => !world.live);
   const [slide, setSlide] = useState(0);
   const [clipOn, setClipOn] = useState(false);
@@ -310,7 +310,7 @@ export function HomeView() {
           })}<div className="screen-card"><p className="screen-kicker">Сейчас в эфире</p><p className="screen-film">Space Rangers HD: A War Apart</p><p className="screen-line">Путь среди звёзд</p></div><div className="theater-dots">{SLIDES.map((item, index) => <button key={item.world} type="button" data-on={index === slide} aria-label={item.world} onClick={() => {
             setClipOn(false);
             setSlide(index);
-          }} />)}</div></div><p className="arrival">Ночной кинозал открыт. На экране — новая глава путешествий Люси.</p><a className="popcorn" data-led="popcorn" href={links.boosty}><span className="bucket" aria-hidden="true" /><span>Купить попкорн<small>донат на сеанс</small></span></a></div><aside className="bill"><p className="bill-side">14 игр · одна героиня</p><div><p className="kicker">Кино и игра</p><h2>Когда игра становится <em>книгой</em></h2><p className="below">Ниже: миры, книга, музыка</p><p className="lead">Люси — девушка с рысьими ушами и ростом 172 сантиметра, которая переходит из одной игровой вселенной в другую. Для неё это не просто сюжетные кампании, а настоящая жизнь: в каждом новом мире она просыпается без снаряжения и памяти, учится выживать заново, заводит друзей, поёт у костра и закрывает главную цель, чтобы открыть дорогу дальше. На ночных стримах Николая Чичканя эти прохождения превращаются в большую художественную книгу, песни и гайды.</p><div className="roles"><article><b>Эфиры</b><span>Прохождения игр в режиме одного окна</span></article><article><b>Книга</b><span>Роман о путешествиях Люси между мирами</span></article><article><b>Саундтрек</b><span>Песни, написанные по мотивам пройденных историй</span></article></div><div className="actions"><a className="solid" href={links.twitch}>Смотреть стрим</a><button className="ghost" type="button" onClick={() => go({
+          }} />)}</div></div><p className="arrival">Ночной кинозал открыт. На экране — новая глава путешествий Люси.</p><a className="popcorn" data-led="popcorn" href={links.boosty}><span className="bucket" aria-hidden="true" /><span>Купить попкорн<small>донат на сеанс</small></span></a></div><aside className="bill"><p className="bill-side">15 игр · одна героиня</p><div><p className="kicker">Кино и игра</p><h2>Когда игра становится <em>книгой</em></h2><p className="below">Ниже: миры, книга, музыка</p><p className="lead">Люси — девушка с рысьими ушами и ростом 172 сантиметра, которая переходит из одной игровой вселенной в другую. Для неё это не просто сюжетные кампании, а настоящая жизнь: в каждом новом мире она просыпается без снаряжения и памяти, учится выживать заново, заводит друзей, поёт у костра и закрывает главную цель, чтобы открыть дорогу дальше. На ночных стримах Николая Чичканя эти прохождения превращаются в большую художественную книгу, песни и гайды.</p><div className="roles"><article><b>Эфиры</b><span>Прохождения игр в режиме одного окна</span></article><article><b>Книга</b><span>Роман о путешествиях Люси между мирами</span></article><article><b>Саундтрек</b><span>Песни, написанные по мотивам пройденных историй</span></article></div><div className="actions"><a className="solid" href={links.twitch}>Смотреть стрим</a><button className="ghost" type="button" onClick={() => go({
               name: "worlds"
             })}>Миры</button><button className="ghost" type="button" onClick={() => go({
               name: "book"
@@ -368,7 +368,7 @@ export function WorldsView() {
       id
     })} /><div className="world-grid" style={{
       marginTop: "1.2rem"
-    }}>{worlds.map(world => <WorldCard key={world.name} world={world} />)}</div></section>;
+    }}>{[...worlds.filter(world => world.live && world.name === "Нью-Йорк"), ...worlds.filter(world => world.live && world.name !== "Нью-Йорк"), ...worlds.filter(world => !world.live)].map(world => <WorldCard key={world.name} world={world} />)}</div></section>;
 }
 function mirrorOf(href) {
   const host = href.toLowerCase();
@@ -516,7 +516,7 @@ export function WorldView({
       alignItems: "start"
     }}><div className="cover" style={{
         maxWidth: 460
-      }}><Shot src={world.cover} alt={world.name} /></div><div><p className="kicker">{world.mark} · {world.album}</p><h1 style={{
+      }}><Shot className={world.name === "Нью-Йорк" ? "face-high" : undefined} src={world.cover} alt={world.name} /></div><div><p className="kicker">{world.mark} · {world.album}</p><h1 style={{
           fontSize: "clamp(3rem, 7vw, 5.2rem)"
         }}>{world.name}</h1>{worldIntro(world) ? <p className="lead">{worldIntro(world)}</p> : null}<ShardPlate world={world.name} /><div className="actions">{songs[0] ? <button className="solid" type="button" onClick={() => play(songs[0], songs)}>Слушать альбом</button> : null}{guideForWorld(world.name) ? <Link className="ghost" to="/guides/$slug" params={{
             slug: guideForWorld(world.name).slug

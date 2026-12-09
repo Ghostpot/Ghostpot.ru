@@ -40,5 +40,5 @@ export function Shot({
 }
 
 export function markHot(mark: string) {
-  return mark === "Сейчас" || mark === "Книга";
+  return mark === "Сейчас" || mark === "Книга" || mark === "В эфире";
 }
