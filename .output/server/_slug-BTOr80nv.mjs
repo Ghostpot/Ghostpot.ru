@@ -1,6 +1,6 @@
 import { x as require_jsx_runtime, y as Link } from "./_libs/@tanstack/react-router+[...].mjs";
-import { d as Shell } from "./_ssr/chronicle-CXJ6l01y.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_slug-VO0tHq4q.js
+import { d as Shell } from "./_ssr/chronicle-BepBOIut.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/_slug-BTOr80nv.js
 var import_jsx_runtime = require_jsx_runtime();
 var SplitNotFoundComponent = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shell, {
 	view: { name: "law" },

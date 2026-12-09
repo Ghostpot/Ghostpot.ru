@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-SlwkP0lE.js
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-C71MQfkE.js
 function guideCardTitle(guide) {
 	const game = guide.game.trim();
 	const title = guide.h1.trim();
@@ -445,7 +445,7 @@ var guides = [
 		cover: "/brand/guides/borderlands.webp",
 		title: "Borderlands 2: старт на Пандоре, чтобы не слить заезд",
 		description: "Как Люси проходила Borderlands 2: дробовик, жёлтая пыль и хранилище. Короткие лайфхаки старта без чужих билдов на максимальный хаос.",
-		h1: "Borderlands 2: как не слить старт на Пандоре",
+		h1: "Borderlands 2: Как не слить старт на Пандоре",
 		lead: "Охотница за хранилищем. Уши, дробовик и люди, которые шутят, пока стреляют. Записей этого заезда в плейлисте нет, поэтому здесь только то, что держало персонажа живым, без выдуманных секретных сундуков.",
 		sections: [{
 			heading: "Дробовик вежливее большинства",
