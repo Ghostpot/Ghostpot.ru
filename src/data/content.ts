@@ -15,6 +15,7 @@ const LOCAL = new Set([
   "/brand/worlds/new-york.webp",
   "/brand/worlds/new-york-kick.webp",
   "/brand/worlds/new-york-metro.webp",
+  "/chronicle/music/oblaka.mp3",
 ]);
 
 export function media(src: string) {
@@ -130,6 +131,14 @@ export const catalog: Playable[] = worlds.flatMap((world) =>
 );
 
 export const lucySongs: Playable[] = [
+  {
+    title: "Плывут облака",
+    world: "Люси",
+    src: "/chronicle/music/oblaka.mp3",
+    cover: "/chronicle/music/sleeves/lucy.jpg",
+    length: "3:37",
+    note: "Вечер, чат шумит. Облака плывут над стримом и не спрашивают, сколько зрителей.",
+  },
   {
     title: "Ни то",
     world: "Люси",
