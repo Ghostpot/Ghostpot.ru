@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-MApVPlEQ.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CjlQD1QT.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspace/src/routes/__root.tsx",
@@ -8,49 +8,49 @@ var tsrStartManifest = () => ({ routes: {
 			"/guides/$slug",
 			"/guides/"
 		],
-		preloads: ["/assets/index-BiSNDklQ.js", "/assets/pages-KaIt79l0.js"],
+		preloads: ["/assets/index-6LjVU3dB.js", "/assets/pages-6CfYBRcD.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-BiSNDklQ.js"
+			src: "/assets/index-6LjVU3dB.js"
 		} }]
 	},
 	"/": {
 		filePath: "/workspace/src/routes/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/routes-ne1vamKw.js",
-			"/assets/chronicle-CyxiJBV0.js",
-			"/assets/chronicle-page-D7J2bIuy.js"
+			"/assets/routes-Cwqtcfwp.js",
+			"/assets/chronicle-COz-Ru2q.js",
+			"/assets/chronicle-page-DyTl5xbh.js"
 		]
 	},
 	"/$": {
 		filePath: "/workspace/src/routes/$.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_-C-sL7IEK.js",
-			"/assets/chronicle-page-D7J2bIuy.js",
-			"/assets/_-gwbZP64W.js",
-			"/assets/chronicle-CyxiJBV0.js"
+			"/assets/_-0dYVeeD7.js",
+			"/assets/chronicle-page-DyTl5xbh.js",
+			"/assets/_-CPQaKXqP.js",
+			"/assets/chronicle-COz-Ru2q.js"
 		]
 	},
 	"/guides/$slug": {
 		filePath: "/workspace/src/routes/guides/$slug.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_slug-BML-txky.js",
-			"/assets/chronicle-CyxiJBV0.js",
-			"/assets/_slug-Drdwg5oC.js",
-			"/assets/guides-view-hBC00QvT.js"
+			"/assets/_slug-9FB6XgaP.js",
+			"/assets/chronicle-COz-Ru2q.js",
+			"/assets/guides-view-Darnhwe_.js",
+			"/assets/_slug-VmVfT32b.js"
 		]
 	},
 	"/guides/": {
 		filePath: "/workspace/src/routes/guides/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/guides-BXNrtGnE.js",
-			"/assets/chronicle-CyxiJBV0.js",
-			"/assets/guides-view-hBC00QvT.js"
+			"/assets/guides-BxNFQD-i.js",
+			"/assets/chronicle-COz-Ru2q.js",
+			"/assets/guides-view-Darnhwe_.js"
 		]
 	}
 } });

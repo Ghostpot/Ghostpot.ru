@@ -8,11 +8,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Ghostpot — эфиры, Люси и книга" },
+      { title: "Люси играет: Gothic, WoW, Fallout, Kenshi, TMNT — Ghostpot" },
       {
         name: "description",
         content:
-          "Ghostpot: игровые эфиры Николая Чичкань. Люси, 25 лет, путешествует по мирам. Книга, песни и записи.",
+          "Ночные хардкор-прохождения Николая Чичкань. Люси идёт через Gothic, World of Warcraft, Fallout, Kenshi, Project Zomboid и TMNT. Книга, песни и записи эфиров.",
       },
       { name: "theme-color", content: "#100e0c" },
     ],

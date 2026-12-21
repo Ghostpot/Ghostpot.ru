@@ -6,11 +6,17 @@ import { parseHash, type View } from "@/components/chronicle";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ghostpot — эфиры, Люси и книга" },
+      { title: "Люси играет: Gothic, WoW, Fallout, Kenshi, TMNT — Ghostpot" },
       {
         name: "description",
         content:
-          "Ночные игровые эфиры Николая Чичкань. Люси, 25 лет, проходит миры на хардкоре: книга в трёх томах, песни и архив записей.",
+          "Ночные хардкор-прохождения Николая Чичкань. Одна героиня, Люси, идёт через Gothic, World of Warcraft, Fallout, Kenshi, Project Zomboid и TMNT. Книга, песни и записи эфиров.",
+      },
+      { property: "og:title", content: "Люси играет: Gothic, WoW, Fallout, Kenshi, TMNT — Ghostpot" },
+      {
+        property: "og:description",
+        content:
+          "Одна героиня на хардкоре: Gothic, World of Warcraft, Fallout, Kenshi, Project Zomboid и TMNT: Shredder's Revenge. Книга, песни и ночные эфиры.",
       },
     ],
     links: [{ rel: "canonical", href: "https://ghostpot.ru/" }],

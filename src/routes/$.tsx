@@ -15,6 +15,8 @@ export const Route = createFileRoute("/$")({
       ? [
           { title: loaderData.title },
           { name: "description", content: loaderData.description },
+          { property: "og:title", content: loaderData.title },
+          { property: "og:description", content: loaderData.description },
         ]
       : [{ title: "Страница не найдена — Ghostpot" }],
     links: loaderData ? [{ rel: "canonical", href: `https://ghostpot.ru/${loaderData.path}` }] : [],
