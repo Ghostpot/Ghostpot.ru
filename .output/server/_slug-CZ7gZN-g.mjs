@@ -1,8 +1,8 @@
 import { x as require_jsx_runtime } from "./_libs/@tanstack/react-router+[...].mjs";
-import { d as Shell } from "./_ssr/chronicle-C8yUGxx1.mjs";
-import { n as Route } from "./_ssr/router-BQCZ3z11.mjs";
-import { t as GuideArticle } from "./_ssr/guides-view-BB428uCW.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_slug-D05DzwXL.js
+import { n as Route } from "./_ssr/router-C0EQslk3.mjs";
+import { d as Shell } from "./_ssr/chronicle-7vheWi8k.mjs";
+import { t as GuideArticle } from "./_ssr/guides-view-CAKKcq8a.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/_slug-CZ7gZN-g.js
 var import_jsx_runtime = require_jsx_runtime();
 var SplitComponent = function GuidePage() {
 	const guide = Route.useLoaderData();

@@ -16,6 +16,7 @@ const LOCAL = new Set([
   "/brand/worlds/new-york-kick.webp",
   "/brand/worlds/new-york-metro.webp",
   "/chronicle/music/oblaka.mp3",
+  "/chronicle/music/kryshi.mp3",
 ]);
 
 export function media(src: string) {
