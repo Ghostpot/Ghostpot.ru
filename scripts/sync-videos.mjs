@@ -28,7 +28,7 @@ const RULES = [
   ["NOLF", /nolf|no one lives forever/i],
   ["Space Rangers", /space rangers|космическ\S*\s+рейнджер|доминатор/i],
   ["PROJECT ZOMBOID", /project zomboid|zomboid|spiffo/i],
-  ["Нью-Йорк", /tmnt|shredder['’]?s?\s*revenge|teenage mutant ninja turtles|шреддер|черепашк/i],
+  ["Нью-Йорк", /tmnt|shredder|teenage mutant|ninja turtles|шреддер|черепашк|нью-йорк|клан фут/i],
   ["Азерот", /азерот|\bwow\b|warcraft|sirus|нордскол|запредель|книга\s*[1-5]/i],
 ];
 
@@ -251,6 +251,43 @@ for (const [name, load] of sources) {
     console.error(`${name} failed:`, error.message);
   }
 }
+function hostOf(href) {
+  const value = String(href || "");
+  if (value.includes("rutube")) return "rutube";
+  if (value.includes("vk")) return "vk";
+  return "youtube";
+}
+
+function rehome(catalog) {
+  const loose = catalog["Прочее"];
+  if (!loose) return 0;
+  let moved = 0;
+  for (const list of loose) {
+    const stay = [];
+    for (const video of list.videos || []) {
+      const hint = `${video.title || ""} ${video.note || ""}`;
+      const world = worldOf(hint);
+      if (world === "Прочее") {
+        stay.push(video);
+        continue;
+      }
+      place(catalog, {
+        host: hostOf(video.href),
+        title: video.title,
+        href: video.href,
+        poster: video.poster,
+        date: video.date,
+        hint,
+      });
+      moved += 1;
+    }
+    list.videos = stay;
+  }
+  catalog["Прочее"] = loose.filter((list) => list.videos?.length);
+  if (!catalog["Прочее"].length) delete catalog["Прочее"];
+  return moved;
+}
+
 fresh.sort((a, b) => a.stamp - b.stamp);
 let added = 0;
 let refreshed = 0;
@@ -264,9 +301,10 @@ for (const item of fresh) {
   place(base, item);
   added += 1;
 }
+const moved = rehome(base);
 await mkdir(dirname(OUT), { recursive: true });
 const tmp = `${OUT}.tmp`;
 await writeFile(tmp, JSON.stringify(base));
 await rename(tmp, OUT);
 const counts = Object.fromEntries(Object.entries(base).map(([name, lists]) => [name, lists.reduce((sum, list) => sum + list.videos.length, 0)]));
-console.log(`added ${added}, refreshed ${refreshed}, worlds ${JSON.stringify(counts)}`);
+console.log(`added ${added}, refreshed ${refreshed}, moved ${moved}, worlds ${JSON.stringify(counts)}`);

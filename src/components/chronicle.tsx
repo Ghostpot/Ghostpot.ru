@@ -250,6 +250,21 @@ function WorldCard({
   }} onPointerEnter={() => void loadVideos()}><div className="card-media"><Shot className={world.name === "Нью-Йорк" ? "face-high" : undefined} src={world.cover} alt="" /><span className="badge" data-hot={markHot(world.mark)}>{world.mark}</span><ShardPin world={world.name} /></div><div className="card-body"><div className="album">{world.album}</div><h3>{world.name}</h3><p>{world.text}</p><div className="meta">{songs ? `${songs} ${songs === 1 ? "песня" : songs < 5 ? "песни" : "песен"}` : "песни ещё в пути"} · {tapes(count)}</div></div></a>;
 }
 var SLIDES = [{
+  src: "/brand/worlds/new-york.webp",
+  world: "Нью-Йорк",
+  film: "TMNT: Shredder's Revenge",
+  line: "Жёлтый комбинезон. Клан Фут. Черепашки только в кат-сценах."
+}, {
+  src: "/brand/worlds/new-york-kick.webp",
+  world: "Нью-Йорк",
+  film: "TMNT: Shredder's Revenge",
+  line: "Удар ногой. Жестяные ниндзя сыпятся искрами."
+}, {
+  src: "/brand/worlds/new-york-metro.webp",
+  world: "Нью-Йорк",
+  film: "TMNT: Shredder's Revenge",
+  line: "Метро. Роботы в кимоно, и она одна."
+}, {
   src: "/brand/slides/nito3.webp",
   video: "/brand/slides/nito3.mp4",
   world: "Клип",
@@ -327,7 +342,7 @@ export function HomeView() {
               setClipOn(false);
               setSlide(value => (value + 1) % SLIDES.length);
             }} /> : <img src={item.src} alt="" decoding="async" fetchPriority={index === slide ? "high" : "low"} /> : null}{item.video && index === slide && !clipOn ? <span className="clip-play">Смотреть</span> : null}</button>;
-          })}<div className="screen-card"><p className="screen-kicker">Сейчас в эфире</p><p className="screen-film">Space Rangers HD: A War Apart</p><p className="screen-line">Путь среди звёзд</p></div><div className="theater-dots">{SLIDES.map((item, index) => <button key={item.world} type="button" data-on={index === slide} aria-label={item.world} onClick={() => {
+          })}<div className="screen-card"><p className="screen-kicker">Сейчас в эфире</p><p className="screen-film">{SLIDES[slide].film || SLIDES[slide].world}</p><p className="screen-line">{SLIDES[slide].line}</p></div><div className="theater-dots">{SLIDES.map((item, index) => <button key={item.world} type="button" data-on={index === slide} aria-label={item.world} onClick={() => {
             setClipOn(false);
             setSlide(index);
           }} />)}</div></div><p className="arrival">Ночной кинозал открыт. На экране — новая глава путешествий Люси.</p><a className="popcorn" data-led="popcorn" href={links.boosty}><span className="bucket" aria-hidden="true" /><span>Купить попкорн<small>донат на сеанс</small></span></a></div><aside className="bill"><p className="bill-side">15 игр · одна героиня</p><div><p className="kicker">Кино и игра</p><h2>Когда игра становится <em>книгой</em></h2><p className="below">Ниже: миры, книга, музыка</p><p className="lead">Люси — девушка с рысьими ушами и ростом 172 сантиметра, которая переходит из одной игровой вселенной в другую. Для неё это не просто сюжетные кампании, а настоящая жизнь: в каждом новом мире она просыпается без снаряжения и памяти, учится выживать заново, заводит друзей, поёт у костра и закрывает главную цель, чтобы открыть дорогу дальше. На ночных стримах Николая Чичканя эти прохождения превращаются в большую художественную книгу, песни и гайды.</p><div className="roles"><article><b>Эфиры</b><span>Прохождения игр в режиме одного окна</span></article><article><b>Книга</b><span>Роман о путешествиях Люси между мирами</span></article><article><b>Саундтрек</b><span>Песни, написанные по мотивам пройденных историй</span></article></div><div className="actions"><a className="solid" href={links.twitch}>Смотреть стрим</a><button className="ghost" type="button" onClick={() => go({
@@ -446,6 +461,21 @@ function embedOf(href) {
     return `https://vk.com/video_ext.php?oid=${match[1]}&id=${match[2]}&hd=2`;
   }
   return null;
+}
+function videoStamp(video) {
+  const months = { янв: 0, фев: 1, мар: 2, апр: 3, мая: 4, май: 4, июн: 5, июл: 6, авг: 7, сен: 8, окт: 9, ноя: 10, дек: 11 };
+  const match = String(video?.date || "").match(/(\d{1,2})\s+([а-яё]+)\.?\s+(\d{4})/i);
+  if (!match) return 0;
+  const month = months[match[2].slice(0, 3).toLowerCase()];
+  if (month == null) return 0;
+  return Date.UTC(Number(match[3]), month, Number(match[1]));
+}
+function newestOf(lists) {
+  let best = 0;
+  for (const list of lists || []) {
+    for (const video of list.videos || []) best = Math.max(best, videoStamp(video));
+  }
+  return best;
 }
 function listsOn(lists, host) {
   return lists.map(list => ({
@@ -832,7 +862,11 @@ export function StreamsView() {
       marginTop: "1.2rem"
     }} value={query} placeholder="Найти запись" data-led="search" aria-label="Найти запись" onChange={event => setQuery(event.target.value)} />{clip ? <div className="reel"><iframe src={clip} title="Запись" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen={true} /></div> : null}{videos === null ? <p className="meta" style={{
       marginTop: "1rem"
-    }}>Записи открываются.</p> : null}{worlds.map(world => {
+    }}>Записи открываются.</p> : null}{[...worlds].sort((a, b) => {
+      const fresh = newestOf(videos?.[b.name]) - newestOf(videos?.[a.name]);
+      if (fresh) return fresh;
+      return Number(b.live) - Number(a.live);
+    }).map(world => {
       const rows = listsOn(videos?.[world.name] ?? [], host).flatMap(list => list.videos).filter(video => !needle || `${video.title} ${video.note} ${world.name}`.toLowerCase().includes(needle));
       if (!rows.length) return null;
       const shelf = pageOfRows(world.name, rows);

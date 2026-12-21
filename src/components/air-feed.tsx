@@ -37,9 +37,7 @@ export function AirFeed() {
 
   if (items === null) return <p className="meta">Смотрю свежие эфиры.</p>;
 
-  const cutoff = Date.now() - 3 * 86400000;
-  const recent = items.filter((item) => new Date(item.at).getTime() >= cutoff);
-  const shown = (recent.length ? recent : items).slice(0, 6);
+  const shown = items.slice(0, 6);
 
   if (!shown.length) {
     return (

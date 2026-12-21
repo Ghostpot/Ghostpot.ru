@@ -1,6 +1,6 @@
 import { t as createServerFn } from "./ssr.mjs";
 import { t as createServerRpc } from "./createServerRpc-A6pJPYTF.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/air-r4ZXiwzw.js
+//#region node_modules/.nitro/vite/services/ssr/assets/air-fSxbckXU.js
 var FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCSEgw1Ws8L2nZdMSl-AWykQ";
 var cache = null;
 var pending = null;
@@ -10,7 +10,7 @@ function decode(value) {
 function worldOf(title) {
 	const text = title.toLowerCase();
 	if (text.includes("ranger") || text.includes("рейнджер") || text.includes("космическ")) return "Space Rangers";
-	if (text.includes("tmnt") || text.includes("shredder") || text.includes("черепаш") || text.includes("шреддер")) return "Нью-Йорк";
+	if (text.includes("tmnt") || text.includes("shredder") || text.includes("ninja turtle") || text.includes("черепаш") || text.includes("шреддер") || text.includes("нью-йорк") || text.includes("клан фут")) return "Нью-Йорк";
 	if (text.includes("zomboid")) return "PROJECT ZOMBOID";
 	if (text.includes("wow") || text.includes("sirus") || text.includes("азерот")) return "Азерот";
 	if (text.includes("gothic") || text.includes("готик")) return "Готика";
