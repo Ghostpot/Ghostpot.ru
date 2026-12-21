@@ -1,7 +1,7 @@
 import { x as require_jsx_runtime } from "./_libs/@tanstack/react-router+[...].mjs";
-import { r as Route$2 } from "./_ssr/router-C72MEzzb.mjs";
-import { t as ChroniclePage } from "./_ssr/chronicle-page-b1bnOraL.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_-CTRXPK5P.js
+import { r as Route$2 } from "./_ssr/router-BQCZ3z11.mjs";
+import { t as ChroniclePage } from "./_ssr/chronicle-page-BZ6lKcOf.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/_-DZvlt0iv.js
 var import_jsx_runtime = require_jsx_runtime();
 var SplitComponent = function SectionPage() {
 	const page = Route$2.useLoaderData();
