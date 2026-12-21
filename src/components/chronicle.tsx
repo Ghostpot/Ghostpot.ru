@@ -108,11 +108,30 @@ function readPlace() {
     return null;
   }
 }
+function tomeKey(id) {
+  const value = String(id || "");
+  if (value.startsWith("t3-")) return "3";
+  if (value.startsWith("t2-")) return "2";
+  return "1";
+}
+function readPlaces() {
+  try {
+    const raw = localStorage.getItem("ghostpot-places");
+    const places = raw ? JSON.parse(raw) : {};
+    const book = places && typeof places === "object" ? places : {};
+    const legacy = readPlace();
+    if (legacy?.id && !book[tomeKey(legacy.id)]) book[tomeKey(legacy.id)] = legacy;
+    return book;
+  } catch {
+    return {};
+  }
+}
 function savePlace(id, y) {
-  localStorage.setItem("ghostpot-place", JSON.stringify({
-    id,
-    y
-  }));
+  const places = readPlaces();
+  const spot = { id, y };
+  places[tomeKey(id)] = spot;
+  localStorage.setItem("ghostpot-places", JSON.stringify(places));
+  localStorage.setItem("ghostpot-place", JSON.stringify(spot));
 }
 function Here() {
   return <Bookmark className="here" size={14} aria-label="Здесь ты остановился" />;
@@ -548,8 +567,8 @@ export function MusicView() {
 }
 export function BookView() {
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
-  const [placeId, setPlaceId] = useState(null);
+  const [open, setOpen] = useState(null);
+  const [places, setPlaces] = useState({});
   const play = usePlayer(s => s.play);
   const index = usePlayer(s => s.index);
   const queue = usePlayer(s => s.queue);
@@ -557,7 +576,7 @@ export function BookView() {
   const tomeSong = catalog.find(track => track.src.endsWith("/schit.mp3"));
   const tomeTwoSong = catalog.find(track => track.src.endsWith("/derzhitsya.mp3"));
   useEffect(() => {
-    setPlaceId(readPlace()?.id ?? null);
+    setPlaces(readPlaces());
   }, []);
   const groups = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -573,17 +592,17 @@ export function BookView() {
       fontSize: "clamp(3rem, 8vw, 5.4rem)"
     }}>Книги</h1><p className="lead">Художественный роман о путешествиях рысьеухой Люси по вселенной World of Warcraft, написанный по мотивам ночных хардкорных стримов. Два первых тома с озвучкой, третий — дорога до Тёмного портала.</p><div className="shelf"><article className="tome"><img src="/brand/book.webp" alt="Обложка тома «Моя история»" /><div><p className="kicker">Том I</p><h2>Моя история</h2><p>Первая часть приключений Люси в Азероте. Пробуждение без памяти на холодных камнях, первые шаги эльфийки-жрицы, опасные дороги, новые друзья и путь к таинственному порталу.</p>{tomeSong ? <button className="track tome-song" data-led="tome-song" type="button" data-on={current?.src === tomeSong.src} onClick={() => play(tomeSong, [tomeSong])}><span className="idx">♪</span><span><b>{tomeSong.title}</b><em>Песня этого тома</em></span><span className="time">{tomeSong.length}</span></button> : null}<div className="actions"><button className="solid" type="button" onClick={() => go({
               name: "read",
-              id: placeId && !String(placeId).startsWith("t2-") && !String(placeId).startsWith("t3-") ? placeId : "prolog"
-            })} onPointerEnter={() => void loadChapters()}>{placeId && !String(placeId).startsWith("t2-") && !String(placeId).startsWith("t3-") ? "Продолжить" : "Читать"}</button><button className="ghost" type="button" onClick={() => setOpen(value => !value)}>{open ? "Скрыть главы" : "Оглавление"}</button></div></div></article><article className="tome"><img src="/brand/tome2.webp" alt="Обложка тома «Штормград»" /><div><p className="kicker">Том II</p><h2>Штормград</h2><p>Продолжение истории после разрыва портала. Люси оказывается по другую сторону одна — с важным письмом для короля Штормграда, без спутников рядом, но с твёрдым решением отыскать Рафа и Асценси.</p>{tomeTwoSong ? <button className="track tome-song" data-led="tome-song" type="button" data-on={current?.src === tomeTwoSong.src} onClick={() => play(tomeTwoSong, [tomeTwoSong])}><span className="idx">♪</span><span><b>{tomeTwoSong.title}</b><em>Песня этого тома</em></span><span className="time">{tomeTwoSong.length}</span></button> : null}<div className="actions"><button className="solid" type="button" onClick={() => go({
+              id: places["1"]?.id || "prolog"
+            })} onPointerEnter={() => void loadChapters()}>{places["1"] ? "Продолжить" : "Читать"}</button><button className="ghost" type="button" onClick={() => setOpen(value => value === "1" ? null : "1")}>{open === "1" ? "Скрыть главы" : "Оглавление"}</button></div></div></article><article className="tome"><img src="/brand/tome2.webp" alt="Обложка тома «Штормград»" /><div><p className="kicker">Том II</p><h2>Штормград</h2><p>Продолжение истории после разрыва портала. Люси оказывается по другую сторону одна — с важным письмом для короля Штормграда, без спутников рядом, но с твёрдым решением отыскать Рафа и Асценси.</p>{tomeTwoSong ? <button className="track tome-song" data-led="tome-song" type="button" data-on={current?.src === tomeTwoSong.src} onClick={() => play(tomeTwoSong, [tomeTwoSong])}><span className="idx">♪</span><span><b>{tomeTwoSong.title}</b><em>Песня этого тома</em></span><span className="time">{tomeTwoSong.length}</span></button> : null}<div className="actions"><button className="solid" type="button" onClick={() => go({
               name: "read",
-              id: placeId && String(placeId).startsWith("t2-") ? placeId : "t2-g1-01"
-            })} onPointerEnter={() => void loadChapters()}>{placeId && String(placeId).startsWith("t2-") ? "Продолжить" : "Читать"}</button><button className="ghost" type="button" onClick={() => setOpen(value => !value)}>{open ? "Скрыть главы" : "Оглавление"}</button></div></div></article><article className="tome"><img src="/brand/tome3.webp" alt="Обложка тома «Тёмный портал»" /><div><p className="kicker">Том III</p><h2>Тёмный портал</h2><p>Люси сказала у портала «не сегодня» — и поехала дальше. Тыквовин, Калимдор, подземелья на одной жизни, и снова зелёная арка. До края света она доходит и не входит.</p><div className="actions"><button className="solid" type="button" onClick={() => go({
+              id: places["2"]?.id || "t2-g1-01"
+            })} onPointerEnter={() => void loadChapters()}>{places["2"] ? "Продолжить" : "Читать"}</button><button className="ghost" type="button" onClick={() => setOpen(value => value === "2" ? null : "2")}>{open === "2" ? "Скрыть главы" : "Оглавление"}</button></div></div></article><article className="tome"><img src="/brand/tome3.webp" alt="Обложка тома «Тёмный портал»" /><div><p className="kicker">Том III</p><h2>Тёмный портал</h2><p>Люси сказала у портала «не сегодня» — и поехала дальше. Тыквовин, Калимдор, подземелья на одной жизни, и снова зелёная арка. До края света она доходит и не входит.</p><div className="actions"><button className="solid" type="button" onClick={() => go({
               name: "read",
-              id: placeId && String(placeId).startsWith("t3-") ? placeId : "t3-01-01"
-            })} onPointerEnter={() => void loadChapters()}>{placeId && String(placeId).startsWith("t3-") ? "Продолжить" : "Читать"}</button><button className="ghost" type="button" onClick={() => setOpen(value => !value)}>{open ? "Скрыть главы" : "Оглавление"}</button></div></div></article></div>{open ? <><input className="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Найти главу" aria-label="Найти главу" />{groups.map(volume => <div key={volume.name}><h3>{volume.name}</h3><div className="grid-2">{volume.chapters.map(chapter => <button key={chapter.id} className="chapter-link" type="button" onClick={() => go({
+              id: places["3"]?.id || "t3-01-01"
+            })} onPointerEnter={() => void loadChapters()}>{places["3"] ? "Продолжить" : "Читать"}</button><button className="ghost" type="button" onClick={() => setOpen(value => value === "3" ? null : "3")}>{open === "3" ? "Скрыть главы" : "Оглавление"}</button></div></div></article></div>{open ? <><input className="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Найти главу" aria-label="Найти главу" />{groups.filter(volume => tomeKey(volume.chapters[0]?.id) === open).map(volume => <div key={volume.name}><h3>{volume.name}</h3><div className="grid-2">{volume.chapters.map(chapter => <button key={chapter.id} className="chapter-link" type="button" onClick={() => go({
             name: "read",
             id: chapter.id
-          })}><span className="meta">{chapter.numeral} · {chapter.count} абзацев</span><b>{chapter.title === chapter.kicker ? chapter.title : `${chapter.kicker}. ${chapter.title}`}{placeId === chapter.id ? <Here /> : null}</b><span>{chapter.dek.slice(0, 180)}</span></button>)}</div></div>)}</> : null}</section>;
+          })}><span className="meta">{chapter.numeral} · {chapter.count} абзацев</span><b>{chapter.title === chapter.kicker ? chapter.title : `${chapter.kicker}. ${chapter.title}`}{places[open]?.id === chapter.id ? <Here /> : null}</b><span>{chapter.dek.slice(0, 180)}</span></button>)}</div></div>)}</> : null}</section>;
 }
 var PAPERS = [{
   id: "night",
@@ -621,7 +640,8 @@ export function ReadView({
       live = false;
     };
   }, [id]);
-  const chapters = pack ?? [];
+  const tome = tomeKey(id);
+  const chapters = (pack ?? []).filter(chapter => tomeKey(chapter.id) === tome);
   const index = Math.max(0, chapters.findIndex(chapter => chapter.id === id));
   const chapter = chapters[index];
   useEffect(() => {
@@ -650,7 +670,7 @@ export function ReadView({
   if (!chapter) return <article className="reader"><p className="kicker">Книга</p><h1>Открываю главу</h1></article>;
   const prev = chapters[index - 1];
   const next = chapters[index + 1];
-  return <div className="read-layout"><aside className={toc ? "reader-toc is-open" : "reader-toc"}><button className="ghost toc-toggle" type="button" onClick={() => setToc(value => !value)}>{toc ? "Скрыть главы" : "Главы"}</button><div className="toc-list">{volumes().map(volume => <div key={volume.name}><h3>{volume.name}</h3>{volume.chapters.map(item => <button key={item.id} className="chapter-link" type="button" data-on={item.id === chapter.id} onClick={() => go({
+  return <div className="read-layout"><aside className={toc ? "reader-toc is-open" : "reader-toc"}><button className="ghost toc-toggle" type="button" onClick={() => setToc(value => !value)}>{toc ? "Скрыть главы" : "Главы"}</button><div className="toc-list">{volumes().filter(volume => tomeKey(volume.chapters[0]?.id) === tome).map(volume => <div key={volume.name}><h3>{volume.name}</h3>{volume.chapters.map(item => <button key={item.id} className="chapter-link" type="button" data-on={item.id === chapter.id} onClick={() => go({
             name: "read",
             id: item.id
           })}><b>{chapterLabel(item)}{placeId === item.id ? <Here /> : null}</b></button>)}</div>)}</div></aside><article className="reader" data-paper={paper}><button className="quiet" type="button" onClick={() => go({
