@@ -67,7 +67,7 @@ const WORLD_SEO: Record<string, { title: string; description: string }> = {
   },
   "Нью-Йорк": {
     title: "TMNT Shredder's Revenge: Люси одна против Фут — Ghostpot",
-    description: "Teenage Mutant Ninja Turtles: Shredder's Revenge. Люси в жёлтом комбинезоне зачищает Нью-Йорк одна. Книга «Месть Шреддера» пишется по эфиру: пролог и семь миссий уже можно читать.",
+    description: "Teenage Mutant Ninja Turtles: Shredder's Revenge. Люси в жёлтом комбинезоне зачищает Нью-Йорк одна. Книга «Месть Шреддера» дописана: шестнадцать миссий и эпилог у Статуи Тирании.",
   },
 };
 
@@ -108,7 +108,7 @@ const SECTIONS: SeoPage[] = [
   {
     path: "book",
     title: "Книги Люси: WoW-хардкор и TMNT — Ghostpot",
-    description: "Три тома по World of Warcraft и книга «Месть Шреддера» по TMNT: Shredder's Revenge. Главы Нью-Йорка дописываются по мере прохождения. Первые тома Азерота с озвучкой.",
+    description: "Три тома по World of Warcraft и законченная книга «Месть Шреддера» по TMNT: Shredder's Revenge — от жёлтого комбинезона до Статуи Тирании. Первые тома Азерота с озвучкой.",
     view: { name: "book" },
   },
   {
