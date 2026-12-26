@@ -257,6 +257,11 @@ var SLIDES = [{
   film: "Quasimorph",
   line: "Жёлтый комбинезон. Клон 4471. Корабль «Магнум»."
 }, {
+  src: "/brand/worlds/quasimorph-corridor.webp",
+  world: "Квазиморф",
+  film: "Quasimorph",
+  line: "Коридор станции. Броня в крови, и тварь уже смотрит в спину."
+}, {
   src: "/brand/worlds/new-york.webp",
   world: "Нью-Йорк",
   film: "TMNT: Shredder's Revenge",

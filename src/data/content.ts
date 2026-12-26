@@ -16,6 +16,7 @@ const LOCAL = new Set([
   "/brand/worlds/new-york-kick.webp",
   "/brand/worlds/new-york-metro.webp",
   "/brand/worlds/quasimorph.webp",
+  "/brand/worlds/quasimorph-corridor.webp",
   "/brand/worlds/quasimorph-bridge.webp",
   "/chronicle/music/oblaka.mp3",
   "/chronicle/music/kryshi.mp3",
