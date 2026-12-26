@@ -14,1220 +14,1234 @@ var public_assets_data_default = {
 	"/favicon.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"19f-eqDXEBxcQLnT2PXZLcsn64Ldzqc\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
+		"mtime": "2026-12-26T13:55:47.616Z",
 		"size": 415,
 		"path": "../public/favicon.svg"
 	},
 	"/grain.png": {
 		"type": "image/png",
 		"etag": "\"40c4-+B1Qsfge+bzNfI41V65vbtBVMnE\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
+		"mtime": "2026-12-26T13:55:47.620Z",
 		"size": 16580,
 		"path": "../public/grain.png"
+	},
+	"/og.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"24c06-Mnin6d609f/sovmcanV0gsNxs+U\"",
+		"mtime": "2026-12-26T13:55:47.620Z",
+		"size": 150534,
+		"path": "../public/og.jpg"
 	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
 		"etag": "\"41-VnmE6BEpwC7Bo62v7Xemp7pdT9A\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
+		"mtime": "2026-12-26T13:55:47.620Z",
 		"size": 65,
 		"path": "../public/robots.txt"
 	},
 	"/sitemap.xml": {
 		"type": "application/xml",
-		"etag": "\"10e1-jDPiJ9fhGlj97FxXmXlQE5TxR08\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
-		"size": 4321,
+		"etag": "\"1149-jaJUEqNvqEKgBpk75nYkdNW8aXw\"",
+		"mtime": "2026-12-26T13:55:47.620Z",
+		"size": 4425,
 		"path": "../public/sitemap.xml"
 	},
 	"/__grok/icon-180.png": {
 		"type": "image/png",
 		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
-		"mtime": "2026-12-23T16:18:03.911Z",
+		"mtime": "2026-12-26T13:55:47.584Z",
 		"size": 2100,
 		"path": "../public/__grok/icon-180.png"
 	},
-	"/assets/_-CaMO06G1.js": {
+	"/assets/_-D377sYO3.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"e9-3SHnLlill8dhJb/jIehKSZ/XsVw\"",
-		"mtime": "2026-12-23T16:18:02.575Z",
+		"etag": "\"e9-yEFK9wV0T34O6srwRt0DSvSnYFc\"",
+		"mtime": "2026-12-26T13:55:46.304Z",
 		"size": 233,
-		"path": "../public/assets/_-CaMO06G1.js"
+		"path": "../public/assets/_-D377sYO3.js"
 	},
-	"/assets/_-DASsb45t.js": {
+	"/assets/_-JFxBavRS.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"1d6-drOqIp/z7dODWN34fiTaxBfBM7M\"",
-		"mtime": "2026-12-23T16:18:02.575Z",
+		"etag": "\"1d6-9vPaevde+st7DfbkOuTuCL3/jc8\"",
+		"mtime": "2026-12-26T13:55:46.304Z",
 		"size": 470,
-		"path": "../public/assets/_-DASsb45t.js"
+		"path": "../public/assets/_-JFxBavRS.js"
 	},
-	"/assets/_slug-CZSD4OHE.js": {
+	"/assets/_slug-4svipRLP.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"142-FCCzY1owpT1X79kfPmEQY4vqMJg\"",
-		"mtime": "2026-12-23T16:18:02.575Z",
+		"etag": "\"142-iOyqxVuE2zLO0WIGMqWJ7lKdKdQ\"",
+		"mtime": "2026-12-26T13:55:46.304Z",
 		"size": 322,
-		"path": "../public/assets/_slug-CZSD4OHE.js"
+		"path": "../public/assets/_slug-4svipRLP.js"
 	},
-	"/og.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"24c06-Mnin6d609f/sovmcanV0gsNxs+U\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
-		"size": 150534,
-		"path": "../public/og.jpg"
-	},
-	"/assets/_slug-SYVONX2i.js": {
+	"/assets/_slug-eg6g4--O.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"182-h12zdewf5W7ZIeapVXhifny7HEQ\"",
-		"mtime": "2026-12-23T16:18:02.575Z",
+		"etag": "\"182-D4YguPiYIKYOt3jtmShOZSGa0mE\"",
+		"mtime": "2026-12-26T13:55:46.304Z",
 		"size": 386,
-		"path": "../public/assets/_slug-SYVONX2i.js"
+		"path": "../public/assets/_slug-eg6g4--O.js"
 	},
-	"/assets/chronicle-page-BakqUsmK.js": {
+	"/assets/chronicle-page-Di9YR9HM.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"330-Et5YQggKFdi+3JMt0u7hwPSfC40\"",
-		"mtime": "2026-12-23T16:18:02.599Z",
+		"etag": "\"330-Xy5TuoUsaLnghemGB1egW2aGzq0\"",
+		"mtime": "2026-12-26T13:55:46.324Z",
 		"size": 816,
-		"path": "../public/assets/chronicle-page-BakqUsmK.js"
+		"path": "../public/assets/chronicle-page-Di9YR9HM.js"
 	},
-	"/assets/guides-BkwhnkRe.js": {
+	"/assets/guides-S3VcuR2M.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"f6-0DjSvB+XFMZE21sNFaZJYAiwyNk\"",
-		"mtime": "2026-12-23T16:18:02.599Z",
+		"etag": "\"f6-77y3C35wPuCP79La1QK3RAWNpKs\"",
+		"mtime": "2026-12-26T13:55:46.324Z",
 		"size": 246,
-		"path": "../public/assets/guides-BkwhnkRe.js"
+		"path": "../public/assets/guides-S3VcuR2M.js"
 	},
-	"/assets/guides-view-DgYSQDUA.js": {
+	"/assets/guides-view-CBcF6Tk9.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"1be1-HHrMqjn70NPebgHG0dKwPZM7W7E\"",
-		"mtime": "2026-12-23T16:18:02.599Z",
+		"etag": "\"1be1-dlipmXtrPkU1dRbMtEcGfZaW2iY\"",
+		"mtime": "2026-12-26T13:55:46.324Z",
 		"size": 7137,
-		"path": "../public/assets/guides-view-DgYSQDUA.js"
+		"path": "../public/assets/guides-view-CBcF6Tk9.js"
 	},
-	"/assets/index-DZxO-Zg7.js": {
+	"/assets/index-Dy0KGzfT.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"5d581-mDgW4dugYF+g/VU7C/OihPhNHUw\"",
-		"mtime": "2026-12-23T16:18:02.575Z",
+		"etag": "\"5d581-q5x5CnWY8lX1u6blAS6pOpasm1I\"",
+		"mtime": "2026-12-26T13:55:46.304Z",
 		"size": 382337,
-		"path": "../public/assets/index-DZxO-Zg7.js"
+		"path": "../public/assets/index-Dy0KGzfT.js"
 	},
-	"/assets/pages-DVN5xi2I.js": {
+	"/assets/pages-jwofnFJd.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"33832-G1/5sbxA/AU89+a+He/VHgwjMm0\"",
-		"mtime": "2026-12-23T16:18:02.599Z",
-		"size": 210994,
-		"path": "../public/assets/pages-DVN5xi2I.js"
+		"etag": "\"34717-d68FKqzZFqcLSHIcv00c12CQ7hA\"",
+		"mtime": "2026-12-26T13:55:46.324Z",
+		"size": 214807,
+		"path": "../public/assets/pages-jwofnFJd.js"
 	},
-	"/assets/routes-BV5GNiuz.js": {
+	"/assets/routes-Drc91jyz.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"19c-Th2PT1gqO09ddpq9o70bbyj4yvc\"",
-		"mtime": "2026-12-23T16:18:02.599Z",
+		"etag": "\"19c-yhWbNnwPl+QTZjzjEH5cQKlDRnI\"",
+		"mtime": "2026-12-26T13:55:46.324Z",
 		"size": 412,
-		"path": "../public/assets/routes-BV5GNiuz.js"
+		"path": "../public/assets/routes-Drc91jyz.js"
 	},
 	"/assets/styles-DAlkMKIj.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"124f8-xQILsxX1+sfyGPgnH34NvLC1dc8\"",
-		"mtime": "2026-12-23T16:18:02.599Z",
+		"mtime": "2026-12-26T13:55:46.324Z",
 		"size": 75e3,
 		"path": "../public/assets/styles-DAlkMKIj.css"
 	},
 	"/brand/book.webp": {
 		"type": "image/webp",
 		"etag": "\"1e48a-Vdmlkwcns8ktuLInozHH/yKPhBE\"",
-		"mtime": "2026-12-23T16:18:03.911Z",
+		"mtime": "2026-12-26T13:55:47.584Z",
 		"size": 124042,
 		"path": "../public/brand/book.webp"
 	},
 	"/brand/gallery-lucy.webp": {
 		"type": "image/webp",
 		"etag": "\"cde2-2WrePJ1qjqlbo6MXM6WQkuUQ6/8\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
+		"mtime": "2026-12-26T13:55:47.620Z",
 		"size": 52706,
 		"path": "../public/brand/gallery-lucy.webp"
 	},
 	"/brand/ghostpot-word.webp": {
 		"type": "image/webp",
 		"etag": "\"133de-Lp6t0PleB7+2BvieTeIq/h5qFrA\"",
-		"mtime": "2026-12-23T16:18:03.939Z",
+		"mtime": "2026-12-26T13:55:48.160Z",
 		"size": 78814,
 		"path": "../public/brand/ghostpot-word.webp"
 	},
 	"/brand/hero-photo.webp": {
 		"type": "image/webp",
 		"etag": "\"10770-FZRDVAajiINfOKPBMbmlGczf+Vc\"",
-		"mtime": "2026-12-23T16:18:03.943Z",
+		"mtime": "2026-12-26T13:55:47.620Z",
 		"size": 67440,
 		"path": "../public/brand/hero-photo.webp"
 	},
 	"/brand/hungry.webp": {
 		"type": "image/webp",
 		"etag": "\"12b06-u6iOvlLA9wl3sbXt6AYBZ7N5flo\"",
-		"mtime": "2026-12-23T16:18:03.943Z",
+		"mtime": "2026-12-26T13:55:47.624Z",
 		"size": 76550,
 		"path": "../public/brand/hungry.webp"
 	},
 	"/brand/nikolay.webp": {
 		"type": "image/webp",
 		"etag": "\"69c0-6Tr1sZtaFioc1XzRMjNwIO3iMYA\"",
-		"mtime": "2026-12-23T16:18:03.943Z",
+		"mtime": "2026-12-26T13:55:47.624Z",
 		"size": 27072,
 		"path": "../public/brand/nikolay.webp"
 	},
 	"/brand/tome2.webp": {
 		"type": "image/webp",
 		"etag": "\"25632-WbH65gc2Yx0iN+6MfqiAbeJdGKg\"",
-		"mtime": "2026-12-23T16:18:03.951Z",
+		"mtime": "2026-12-26T13:55:47.632Z",
 		"size": 153138,
 		"path": "../public/brand/tome2.webp"
 	},
 	"/brand/tome3.webp": {
 		"type": "image/webp",
 		"etag": "\"655e4-JAwBxgYM0S+bm7rrl3f7da4Tum4\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.632Z",
 		"size": 415204,
 		"path": "../public/brand/tome3.webp"
 	},
 	"/fonts/f0.woff2": {
 		"type": "font/woff2",
 		"etag": "\"3244-7FUX5Z3qH1+zJGCcGgE542jIciM\"",
-		"mtime": "2026-12-23T16:18:03.907Z",
+		"mtime": "2026-12-26T13:55:47.588Z",
 		"size": 12868,
 		"path": "../public/fonts/f0.woff2"
 	},
 	"/fonts/f1.woff2": {
 		"type": "font/woff2",
 		"etag": "\"5ce8-8gbKqbDQykqGPUcS7stE/uqUmK8\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.636Z",
 		"size": 23784,
 		"path": "../public/fonts/f1.woff2"
 	},
 	"/fonts/f2.woff2": {
 		"type": "font/woff2",
 		"etag": "\"32d8-8d3rWjcyv9fSPPU/MPW9gnHwPJI\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.636Z",
 		"size": 13016,
 		"path": "../public/fonts/f2.woff2"
-	},
-	"/fonts/f3.woff2": {
-		"type": "font/woff2",
-		"etag": "\"5b64-DiRTjnmBF4QEF99jcstrz5kUhWM\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
-		"size": 23396,
-		"path": "../public/fonts/f3.woff2"
 	},
 	"/fonts/f4.woff2": {
 		"type": "font/woff2",
 		"etag": "\"38a4-2PyUv3o5BDp3Wb1WSn4Ws+oIBzY\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.640Z",
 		"size": 14500,
 		"path": "../public/fonts/f4.woff2"
+	},
+	"/fonts/f3.woff2": {
+		"type": "font/woff2",
+		"etag": "\"5b64-DiRTjnmBF4QEF99jcstrz5kUhWM\"",
+		"mtime": "2026-12-26T13:55:47.636Z",
+		"size": 23396,
+		"path": "../public/fonts/f3.woff2"
 	},
 	"/fonts/f5.woff2": {
 		"type": "font/woff2",
 		"etag": "\"6104-tClRAUxeyhJ0nYekcGyvItxP4IE\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.640Z",
 		"size": 24836,
 		"path": "../public/fonts/f5.woff2"
 	},
 	"/__grok/install/styles.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
-		"mtime": "2026-12-23T16:18:03.907Z",
+		"mtime": "2026-12-26T13:55:47.588Z",
 		"size": 6717,
 		"path": "../public/__grok/install/styles.css"
-	},
-	"/brand/figures/rangers.webp": {
-		"type": "image/webp",
-		"etag": "\"14756-JUIEbTLzeQGp7Thaw0crn3jOIhc\"",
-		"mtime": "2026-12-23T16:18:03.907Z",
-		"size": 83798,
-		"path": "../public/brand/figures/rangers.webp"
 	},
 	"/brand/guides/bannerlord.webp": {
 		"type": "image/webp",
 		"etag": "\"250c4-jwitzWvAXbn3xsXO+HYJwC+Iuo0\"",
-		"mtime": "2026-12-23T16:18:03.907Z",
+		"mtime": "2026-12-26T13:55:47.588Z",
 		"size": 151748,
 		"path": "../public/brand/guides/bannerlord.webp"
 	},
 	"/brand/guides/borderlands.webp": {
 		"type": "image/webp",
 		"etag": "\"30c36-gDVVNsdZIl0v4gJ3ni3TgJTsBPI\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.640Z",
 		"size": 199734,
 		"path": "../public/brand/guides/borderlands.webp"
 	},
-	"/brand/guides/gothic-armor.webp": {
+	"/brand/figures/rangers.webp": {
 		"type": "image/webp",
-		"etag": "\"16244-Dcf83tcRHxyEhEnQWJ0Q+vUg+LE\"",
-		"mtime": "2026-12-23T16:18:03.959Z",
-		"size": 90692,
-		"path": "../public/brand/guides/gothic-armor.webp"
-	},
-	"/brand/guides/gothic.webp": {
-		"type": "image/webp",
-		"etag": "\"168f0-7FKX2ORSsulMfm6N3uLdKQeBtIE\"",
-		"mtime": "2026-12-23T16:18:03.959Z",
-		"size": 92400,
-		"path": "../public/brand/guides/gothic.webp"
-	},
-	"/brand/guides/kenshi.webp": {
-		"type": "image/webp",
-		"etag": "\"21fbe-tAAdAW9hz+N053sWxcRN5ojRxkQ\"",
-		"mtime": "2026-12-23T16:18:03.959Z",
-		"size": 139198,
-		"path": "../public/brand/guides/kenshi.webp"
-	},
-	"/brand/guides/nolf.webp": {
-		"type": "image/webp",
-		"etag": "\"d832-F/IiP6YqIhFwm7WKYEoG68hqa+0\"",
-		"mtime": "2026-12-23T16:18:03.959Z",
-		"size": 55346,
-		"path": "../public/brand/guides/nolf.webp"
+		"etag": "\"14756-JUIEbTLzeQGp7Thaw0crn3jOIhc\"",
+		"mtime": "2026-12-26T13:55:47.588Z",
+		"size": 83798,
+		"path": "../public/brand/figures/rangers.webp"
 	},
 	"/brand/guides/fallout-electro.webp": {
 		"type": "image/webp",
 		"etag": "\"17a3a-gEjsmhjbM+7kTKCRJZCOfbPcDm4\"",
-		"mtime": "2026-12-23T16:18:03.955Z",
+		"mtime": "2026-12-26T13:55:47.640Z",
 		"size": 96826,
 		"path": "../public/brand/guides/fallout-electro.webp"
-	},
-	"/brand/guides/pathfinder.webp": {
-		"type": "image/webp",
-		"etag": "\"11c4c-3kmWLh+V61Vc2PKF0J/ijReEkJQ\"",
-		"mtime": "2026-12-23T16:18:03.959Z",
-		"size": 72780,
-		"path": "../public/brand/guides/pathfinder.webp"
-	},
-	"/brand/guides/quake.webp": {
-		"type": "image/webp",
-		"etag": "\"1746c-eqhTS/B6p9A1ENHitnm7dDCtNfQ\"",
-		"mtime": "2026-12-23T16:18:03.963Z",
-		"size": 95340,
-		"path": "../public/brand/guides/quake.webp"
-	},
-	"/brand/guides/poe.webp": {
-		"type": "image/webp",
-		"etag": "\"20e76-8fj0RXnDRC0ZwSzj0PQ9RH0RnQM\"",
-		"mtime": "2026-12-23T16:18:03.963Z",
-		"size": 134774,
-		"path": "../public/brand/guides/poe.webp"
-	},
-	"/feeds/videos.json": {
-		"type": "application/json",
-		"etag": "\"af719-ZGirpxsYsZhbqiHYzKoBWJH3IDs\"",
-		"mtime": "2026-12-23T16:18:03.951Z",
-		"size": 718617,
-		"path": "../public/feeds/videos.json"
 	},
 	"/brand/guides/fallout.webp": {
 		"type": "image/webp",
 		"etag": "\"25384-ZI1hPH29Jw5c/qH0BGyPG3vWqyw\"",
-		"mtime": "2026-12-23T16:18:03.959Z",
+		"mtime": "2026-12-26T13:55:47.640Z",
 		"size": 152452,
 		"path": "../public/brand/guides/fallout.webp"
 	},
-	"/brand/guides/sector.webp": {
+	"/brand/guides/nolf.webp": {
 		"type": "image/webp",
-		"etag": "\"1894e-34KPrVXfS7/ucx87o88ZAA6Y1Gw\"",
-		"mtime": "2026-12-23T16:18:03.963Z",
-		"size": 100686,
-		"path": "../public/brand/guides/sector.webp"
+		"etag": "\"d832-F/IiP6YqIhFwm7WKYEoG68hqa+0\"",
+		"mtime": "2026-12-26T13:55:47.640Z",
+		"size": 55346,
+		"path": "../public/brand/guides/nolf.webp"
 	},
-	"/brand/guides/tomb.webp": {
+	"/brand/guides/pathfinder.webp": {
 		"type": "image/webp",
-		"etag": "\"21d28-XIiqSFmr9l334V/r6mhQJsNREfw\"",
-		"mtime": "2026-12-23T16:18:03.963Z",
-		"size": 138536,
-		"path": "../public/brand/guides/tomb.webp"
+		"etag": "\"11c4c-3kmWLh+V61Vc2PKF0J/ijReEkJQ\"",
+		"mtime": "2026-12-26T13:55:47.644Z",
+		"size": 72780,
+		"path": "../public/brand/guides/pathfinder.webp"
+	},
+	"/brand/guides/poe.webp": {
+		"type": "image/webp",
+		"etag": "\"20e76-8fj0RXnDRC0ZwSzj0PQ9RH0RnQM\"",
+		"mtime": "2026-12-26T13:55:47.644Z",
+		"size": 134774,
+		"path": "../public/brand/guides/poe.webp"
+	},
+	"/brand/guides/kenshi.webp": {
+		"type": "image/webp",
+		"etag": "\"21fbe-tAAdAW9hz+N053sWxcRN5ojRxkQ\"",
+		"mtime": "2026-12-26T13:55:47.640Z",
+		"size": 139198,
+		"path": "../public/brand/guides/kenshi.webp"
+	},
+	"/brand/guides/gothic-armor.webp": {
+		"type": "image/webp",
+		"etag": "\"16244-Dcf83tcRHxyEhEnQWJ0Q+vUg+LE\"",
+		"mtime": "2026-12-26T13:55:47.640Z",
+		"size": 90692,
+		"path": "../public/brand/guides/gothic-armor.webp"
+	},
+	"/feeds/videos.json": {
+		"type": "application/json",
+		"etag": "\"af719-ZGirpxsYsZhbqiHYzKoBWJH3IDs\"",
+		"mtime": "2026-12-26T13:55:47.624Z",
+		"size": 718617,
+		"path": "../public/feeds/videos.json"
+	},
+	"/brand/guides/gothic.webp": {
+		"type": "image/webp",
+		"etag": "\"168f0-7FKX2ORSsulMfm6N3uLdKQeBtIE\"",
+		"mtime": "2026-12-26T13:55:47.640Z",
+		"size": 92400,
+		"path": "../public/brand/guides/gothic.webp"
+	},
+	"/brand/guides/quake.webp": {
+		"type": "image/webp",
+		"etag": "\"1746c-eqhTS/B6p9A1ENHitnm7dDCtNfQ\"",
+		"mtime": "2026-12-26T13:55:47.644Z",
+		"size": 95340,
+		"path": "../public/brand/guides/quake.webp"
 	},
 	"/brand/guides/wow.webp": {
 		"type": "image/webp",
 		"etag": "\"1ce50-HZUi0C6OznJctsXqZ7fUjXrX+R8\"",
-		"mtime": "2026-12-23T16:18:03.963Z",
+		"mtime": "2026-12-26T13:55:47.644Z",
 		"size": 118352,
 		"path": "../public/brand/guides/wow.webp"
-	},
-	"/brand/guides/zomboid.webp": {
-		"type": "image/webp",
-		"etag": "\"165a8-u4qet7xsXcaS7ZlQ5rgTmIaR+oo\"",
-		"mtime": "2026-12-23T16:18:03.963Z",
-		"size": 91560,
-		"path": "../public/brand/guides/zomboid.webp"
-	},
-	"/brand/shards/azeroth.webp": {
-		"type": "image/webp",
-		"etag": "\"13b2-8qPwU/qeJ08iszY4idrwc2HnmPw\"",
-		"mtime": "2026-12-23T16:18:03.915Z",
-		"size": 5042,
-		"path": "../public/brand/shards/azeroth.webp"
-	},
-	"/brand/shards/calradia.webp": {
-		"type": "image/webp",
-		"etag": "\"13c6-4I/21NDMMh7Io826SmI2TNcytww\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 5062,
-		"path": "../public/brand/shards/calradia.webp"
-	},
-	"/brand/shards/fallout.webp": {
-		"type": "image/webp",
-		"etag": "\"792-3zXZk2kxMtLC2C5ps3yipldgvdc\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 1938,
-		"path": "../public/brand/shards/fallout.webp"
-	},
-	"/brand/shards/gothic.webp": {
-		"type": "image/webp",
-		"etag": "\"bf2-QKmmb+sZk8AeA3AbFF5P1X5Rtwo\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 3058,
-		"path": "../public/brand/shards/gothic.webp"
-	},
-	"/brand/shards/kenshi.webp": {
-		"type": "image/webp",
-		"etag": "\"660-9Np7k6I6Rg6TSn4oY8wgg0ztcJM\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 1632,
-		"path": "../public/brand/shards/kenshi.webp"
-	},
-	"/brand/shards/new-york.webp": {
-		"type": "image/webp",
-		"etag": "\"14312-TZVMK38atFBAxXKZPqFG6jsZR9s\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 82706,
-		"path": "../public/brand/shards/new-york.webp"
-	},
-	"/brand/shards/nolf.webp": {
-		"type": "image/webp",
-		"etag": "\"77c-o5Ggze32kcysODYY1Br6oh24+UE\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 1916,
-		"path": "../public/brand/shards/nolf.webp"
-	},
-	"/brand/shards/pandora.webp": {
-		"type": "image/webp",
-		"etag": "\"1194-9j1atJjMGOZ/NZv9NY1Rwaocv04\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 4500,
-		"path": "../public/brand/shards/pandora.webp"
-	},
-	"/brand/shards/pathfinder.webp": {
-		"type": "image/webp",
-		"etag": "\"1d7a-ztwYsm0BHcqqhu0FoKgxqTcypxw\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 7546,
-		"path": "../public/brand/shards/pathfinder.webp"
-	},
-	"/brand/shards/poe.webp": {
-		"type": "image/webp",
-		"etag": "\"9a4-IxSevtRCoNeTURlG9nsXmeeyTyI\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 2468,
-		"path": "../public/brand/shards/poe.webp"
-	},
-	"/brand/shards/quake.webp": {
-		"type": "image/webp",
-		"etag": "\"ff4-NDRzYz/8R5KJbEF47XaWwI3DVFE\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 4084,
-		"path": "../public/brand/shards/quake.webp"
-	},
-	"/brand/shards/rangers.webp": {
-		"type": "image/webp",
-		"etag": "\"6e8-iRswEIn++IItny23lt6YrXLlA4M\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 1768,
-		"path": "../public/brand/shards/rangers.webp"
-	},
-	"/brand/shards/sector.webp": {
-		"type": "image/webp",
-		"etag": "\"ce6-wCo1+Iq7B9D+hik80tnxbFrONGQ\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 3302,
-		"path": "../public/brand/shards/sector.webp"
-	},
-	"/brand/shards/tomb.webp": {
-		"type": "image/webp",
-		"etag": "\"bf6-PJRRsaGHe/mcV9p+KexGRK546KQ\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 3062,
-		"path": "../public/brand/shards/tomb.webp"
-	},
-	"/brand/shards/zomboid.webp": {
-		"type": "image/webp",
-		"etag": "\"8a2-6f/W1cdrQLGRUPx0Y3bdKOMofqs\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
-		"size": 2210,
-		"path": "../public/brand/shards/zomboid.webp"
 	},
 	"/brand/lessons/0AuFqTXI1rQ.webp": {
 		"type": "image/webp",
 		"etag": "\"5192-vyU8h1Zc74lKKQolb9QFcp9CUVs\"",
-		"mtime": "2026-12-23T16:18:03.911Z",
+		"mtime": "2026-12-26T13:55:47.592Z",
 		"size": 20882,
 		"path": "../public/brand/lessons/0AuFqTXI1rQ.webp"
 	},
 	"/brand/lessons/0Rl0Zsz4jPw.webp": {
 		"type": "image/webp",
 		"etag": "\"3eee-Nc578oOMpHAsYLxqIx84PqqSicw\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.648Z",
 		"size": 16110,
 		"path": "../public/brand/lessons/0Rl0Zsz4jPw.webp"
 	},
-	"/chronicle/cues.json": {
-		"type": "application/json",
-		"etag": "\"2b9cef-RvIF3yJB9zfYKUjWb2B+UiUNwPk\"",
-		"mtime": "2026-12-23T16:18:03.907Z",
-		"size": 2858223,
-		"path": "../public/chronicle/cues.json"
-	},
-	"/feeds/lucy.json": {
-		"type": "application/json",
-		"etag": "\"37fae7-5H5A4ySd1bFYqWqifb7f8EErjb8\"",
-		"mtime": "2026-12-23T16:18:03.927Z",
-		"size": 3668711,
-		"path": "../public/feeds/lucy.json"
-	},
-	"/assets/chronicle-C4_898Eu.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"400372-ikBt3cldVHv4FlKTj6PTlkb+eOg\"",
-		"mtime": "2026-12-23T16:18:02.575Z",
-		"size": 4195186,
-		"path": "../public/assets/chronicle-C4_898Eu.js"
-	},
-	"/brand/lessons/3726ba47552f73a9b82a63635f38b46e.webp": {
+	"/brand/guides/sector.webp": {
 		"type": "image/webp",
-		"etag": "\"4540-XMvK+t1gqT7w062RwoPgUSm9oIc\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
-		"size": 17728,
-		"path": "../public/brand/lessons/3726ba47552f73a9b82a63635f38b46e.webp"
+		"etag": "\"1894e-34KPrVXfS7/ucx87o88ZAA6Y1Gw\"",
+		"mtime": "2026-12-26T13:55:47.644Z",
+		"size": 100686,
+		"path": "../public/brand/guides/sector.webp"
 	},
 	"/brand/lessons/3kcFJK1aN1k.webp": {
 		"type": "image/webp",
 		"etag": "\"3376-8xEXq4GMN22Aq6M2bVDo+yvyDWI\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.648Z",
 		"size": 13174,
 		"path": "../public/brand/lessons/3kcFJK1aN1k.webp"
 	},
 	"/brand/lessons/49p_SEcVT58.webp": {
 		"type": "image/webp",
 		"etag": "\"1844-P++49kpe1bq6zTj54vqpXL/v9BA\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.648Z",
 		"size": 6212,
 		"path": "../public/brand/lessons/49p_SEcVT58.webp"
 	},
 	"/brand/lessons/50ec95024b5cedc14c28a2cab788a0de.webp": {
 		"type": "image/webp",
 		"etag": "\"4aca-op6necM0HK+u2ClcOSUks/Gp8fs\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.648Z",
 		"size": 19146,
 		"path": "../public/brand/lessons/50ec95024b5cedc14c28a2cab788a0de.webp"
 	},
 	"/brand/lessons/5Q2_PMtvyxw.webp": {
 		"type": "image/webp",
 		"etag": "\"1ea0-pa2NGx8jY6FGA6pa80wwEEldq0M\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.648Z",
 		"size": 7840,
 		"path": "../public/brand/lessons/5Q2_PMtvyxw.webp"
 	},
 	"/brand/lessons/8xJgAQahUWE.webp": {
 		"type": "image/webp",
 		"etag": "\"366c-d7nCYph+cQapl93n88lgWIbtgW4\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 13932,
 		"path": "../public/brand/lessons/8xJgAQahUWE.webp"
 	},
 	"/brand/lessons/900EmBHV0UA.webp": {
 		"type": "image/webp",
 		"etag": "\"2df4-PhMD65RSUDDtiXSiq0yFJzW3Jvk\"",
-		"mtime": "2026-12-23T16:18:03.967Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11764,
 		"path": "../public/brand/lessons/900EmBHV0UA.webp"
 	},
 	"/brand/lessons/ALdOSoQ_85I.webp": {
 		"type": "image/webp",
 		"etag": "\"3ba8-P+GhYNV7MGu7cwhtmoa7cN7E4l8\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 15272,
 		"path": "../public/brand/lessons/ALdOSoQ_85I.webp"
 	},
 	"/brand/lessons/AQWZ6L8VCt8.webp": {
 		"type": "image/webp",
 		"etag": "\"2e1c-Hf9DVeQzNTXnyIJ9Xni+QXFexiI\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11804,
 		"path": "../public/brand/lessons/AQWZ6L8VCt8.webp"
+	},
+	"/brand/guides/tomb.webp": {
+		"type": "image/webp",
+		"etag": "\"21d28-XIiqSFmr9l334V/r6mhQJsNREfw\"",
+		"mtime": "2026-12-26T13:55:47.644Z",
+		"size": 138536,
+		"path": "../public/brand/guides/tomb.webp"
+	},
+	"/brand/guides/zomboid.webp": {
+		"type": "image/webp",
+		"etag": "\"165a8-u4qet7xsXcaS7ZlQ5rgTmIaR+oo\"",
+		"mtime": "2026-12-26T13:55:47.644Z",
+		"size": 91560,
+		"path": "../public/brand/guides/zomboid.webp"
+	},
+	"/brand/lessons/3726ba47552f73a9b82a63635f38b46e.webp": {
+		"type": "image/webp",
+		"etag": "\"4540-XMvK+t1gqT7w062RwoPgUSm9oIc\"",
+		"mtime": "2026-12-26T13:55:47.648Z",
+		"size": 17728,
+		"path": "../public/brand/lessons/3726ba47552f73a9b82a63635f38b46e.webp"
 	},
 	"/brand/lessons/AZD3TLKr9NU.webp": {
 		"type": "image/webp",
 		"etag": "\"2daa-JDWLO+RwFuGe7bTEBieCtaM6z28\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11690,
 		"path": "../public/brand/lessons/AZD3TLKr9NU.webp"
-	},
-	"/lore/lucy.json": {
-		"type": "application/json",
-		"etag": "\"37fae7-5H5A4ySd1bFYqWqifb7f8EErjb8\"",
-		"mtime": "2026-12-23T16:18:03.907Z",
-		"size": 3668711,
-		"path": "../public/lore/lucy.json"
 	},
 	"/brand/lessons/AwmUGwwpRX0.webp": {
 		"type": "image/webp",
 		"etag": "\"780a-jbtKPXmz93Ul6eWqIPSj19JB0Xg\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 30730,
 		"path": "../public/brand/lessons/AwmUGwwpRX0.webp"
 	},
 	"/brand/lessons/BPm-mmFV-D0.webp": {
 		"type": "image/webp",
 		"etag": "\"7184-rpUqlIWd6uJxDWAONWWmpo+4kw8\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 29060,
 		"path": "../public/brand/lessons/BPm-mmFV-D0.webp"
 	},
 	"/brand/lessons/BcMYR9SREgU.webp": {
 		"type": "image/webp",
 		"etag": "\"37e4-rDJMeSRqhm+IKt27fHeIbB313gw\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 14308,
 		"path": "../public/brand/lessons/BcMYR9SREgU.webp"
 	},
 	"/brand/lessons/D-Q8v2PjbDo.webp": {
 		"type": "image/webp",
 		"etag": "\"4956-Hxkaaly/ZHGYKUOulSUxfZc7gyQ\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 18774,
 		"path": "../public/brand/lessons/D-Q8v2PjbDo.webp"
 	},
 	"/brand/lessons/DZZCdI14VMU.webp": {
 		"type": "image/webp",
 		"etag": "\"41f2-QZvHUgKt6WBT+yh0Jx6Ci+uCRJ8\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 16882,
 		"path": "../public/brand/lessons/DZZCdI14VMU.webp"
+	},
+	"/assets/chronicle-B0omA3gn.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"403f17-AMOd9QK+qRzIqfeNLdeNmgR74Vw\"",
+		"mtime": "2026-12-26T13:55:46.304Z",
+		"size": 4210455,
+		"path": "../public/assets/chronicle-B0omA3gn.js"
+	},
+	"/feeds/lucy.json": {
+		"type": "application/json",
+		"etag": "\"37fae7-5H5A4ySd1bFYqWqifb7f8EErjb8\"",
+		"mtime": "2026-12-26T13:55:47.600Z",
+		"size": 3668711,
+		"path": "../public/feeds/lucy.json"
+	},
+	"/chronicle/cues.json": {
+		"type": "application/json",
+		"etag": "\"2b9cef-RvIF3yJB9zfYKUjWb2B+UiUNwPk\"",
+		"mtime": "2026-12-26T13:55:47.584Z",
+		"size": 2858223,
+		"path": "../public/chronicle/cues.json"
 	},
 	"/brand/lessons/DsMOY6dEa0g.webp": {
 		"type": "image/webp",
 		"etag": "\"3776-dMM92YRF6caRzaod+DvL1lml/Oo\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 14198,
 		"path": "../public/brand/lessons/DsMOY6dEa0g.webp"
 	},
 	"/brand/lessons/E_iNWP0NYac.webp": {
 		"type": "image/webp",
 		"etag": "\"26a2-qnlFBmZiidN0R3G2eyrGOpbv43Y\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 9890,
 		"path": "../public/brand/lessons/E_iNWP0NYac.webp"
 	},
 	"/brand/lessons/EhTEJLbMF9I.webp": {
 		"type": "image/webp",
 		"etag": "\"2ca2-D59rGOj6AMoXq9bTZx4uh6mD/Xg\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11426,
 		"path": "../public/brand/lessons/EhTEJLbMF9I.webp"
 	},
 	"/brand/lessons/FiNP5Hf5-34.webp": {
 		"type": "image/webp",
 		"etag": "\"39c0-g1Sl8yPfLGGg0JgzdezQB2AMvPs\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 14784,
 		"path": "../public/brand/lessons/FiNP5Hf5-34.webp"
 	},
 	"/brand/lessons/GWVo0t4nBxQ.webp": {
 		"type": "image/webp",
 		"etag": "\"2d1e-98gDpNsKFEjbyDBrbGm2GMhL75Y\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11550,
 		"path": "../public/brand/lessons/GWVo0t4nBxQ.webp"
 	},
 	"/brand/lessons/GlmpYufIurA.webp": {
 		"type": "image/webp",
 		"etag": "\"49a2-yTQIwhj0Ccz8hVWyzfSW0L2OoN0\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 18850,
 		"path": "../public/brand/lessons/GlmpYufIurA.webp"
 	},
 	"/brand/lessons/HTRaPB72VWQ.webp": {
 		"type": "image/webp",
 		"etag": "\"2c98-cPWpSOmKMsrXj4kZTWGLanKK9zA\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11416,
 		"path": "../public/brand/lessons/HTRaPB72VWQ.webp"
 	},
 	"/brand/lessons/J32ce4MAPcU.webp": {
 		"type": "image/webp",
 		"etag": "\"2bea-ZhchFFsmYR6TmNJl2YkpnqVlqiE\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 11242,
 		"path": "../public/brand/lessons/J32ce4MAPcU.webp"
 	},
 	"/brand/lessons/JdkFjEUElmQ.webp": {
 		"type": "image/webp",
 		"etag": "\"70ca-GGFapyKxzyvkCKdSxvkuslTgcNQ\"",
-		"mtime": "2026-12-23T16:18:03.971Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 28874,
 		"path": "../public/brand/lessons/JdkFjEUElmQ.webp"
 	},
 	"/brand/lessons/KDFP40DyFMg.webp": {
 		"type": "image/webp",
 		"etag": "\"2ee0-lLjefy/Eqf1+Li5NvK9O96O3iAs\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 12e3,
 		"path": "../public/brand/lessons/KDFP40DyFMg.webp"
 	},
 	"/brand/lessons/MHEyy2LHzps.webp": {
 		"type": "image/webp",
 		"etag": "\"4c36-lmblopvmiX/NhaP55K0B1jvnF6Q\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.652Z",
 		"size": 19510,
 		"path": "../public/brand/lessons/MHEyy2LHzps.webp"
+	},
+	"/brand/lessons/MSTEk7k38m4.webp": {
+		"type": "image/webp",
+		"etag": "\"2216-Wxk9U/i4klZKygYqxcpaDw7TC8U\"",
+		"mtime": "2026-12-26T13:55:47.652Z",
+		"size": 8726,
+		"path": "../public/brand/lessons/MSTEk7k38m4.webp"
 	},
 	"/brand/lessons/Ml_ydrnnYyo.webp": {
 		"type": "image/webp",
 		"etag": "\"1680-A9T53sJ82EPoOqZZnSt6Xr+MTC4\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 5760,
 		"path": "../public/brand/lessons/Ml_ydrnnYyo.webp"
 	},
 	"/brand/lessons/MponHwbPkB4.webp": {
 		"type": "image/webp",
 		"etag": "\"3220-yVmmBoAHosM1gy1XcyXF7XQ9Zsg\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 12832,
 		"path": "../public/brand/lessons/MponHwbPkB4.webp"
 	},
 	"/brand/lessons/MsUD5g3KkM0.webp": {
 		"type": "image/webp",
 		"etag": "\"2e00-w5wJr9P15MIKEcFnMJABDi6xOW0\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 11776,
 		"path": "../public/brand/lessons/MsUD5g3KkM0.webp"
+	},
+	"/lore/lucy.json": {
+		"type": "application/json",
+		"etag": "\"37fae7-5H5A4ySd1bFYqWqifb7f8EErjb8\"",
+		"mtime": "2026-12-26T13:55:47.592Z",
+		"size": 3668711,
+		"path": "../public/lore/lucy.json"
 	},
 	"/brand/lessons/OF4J3ZbY7HA.webp": {
 		"type": "image/webp",
 		"etag": "\"3956-9+XnJIC/m8mhLo6E8TXnfQHK+Sk\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 14678,
 		"path": "../public/brand/lessons/OF4J3ZbY7HA.webp"
 	},
 	"/brand/lessons/PxP9oJi_-Bo.webp": {
 		"type": "image/webp",
 		"etag": "\"1abe-aWITshph677tHTR6jzbmpcuhbDc\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 6846,
 		"path": "../public/brand/lessons/PxP9oJi_-Bo.webp"
 	},
 	"/brand/lessons/R_MV0VPwDXg.webp": {
 		"type": "image/webp",
 		"etag": "\"4424-je8wxFemqU+I0jrCsltFdXROLMI\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 17444,
 		"path": "../public/brand/lessons/R_MV0VPwDXg.webp"
 	},
 	"/brand/lessons/SLrjGiV5tKU.webp": {
 		"type": "image/webp",
 		"etag": "\"52f8-dmsVLRqhfhWHCjijZ3I5Ex3/oEM\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 21240,
 		"path": "../public/brand/lessons/SLrjGiV5tKU.webp"
-	},
-	"/brand/lessons/MSTEk7k38m4.webp": {
-		"type": "image/webp",
-		"etag": "\"2216-Wxk9U/i4klZKygYqxcpaDw7TC8U\"",
-		"mtime": "2026-12-23T16:18:03.975Z",
-		"size": 8726,
-		"path": "../public/brand/lessons/MSTEk7k38m4.webp"
 	},
 	"/brand/lessons/VOXX4NWSeT0.webp": {
 		"type": "image/webp",
 		"etag": "\"304e-XLj4WrHrSck8kcI56TvwDzNzN0w\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 12366,
 		"path": "../public/brand/lessons/VOXX4NWSeT0.webp"
 	},
 	"/brand/lessons/W1ZcpmKNm9w.webp": {
 		"type": "image/webp",
 		"etag": "\"1540-aYyWddCadLgdoMH19R4nUVC1LGA\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 5440,
 		"path": "../public/brand/lessons/W1ZcpmKNm9w.webp"
 	},
 	"/brand/lessons/XOFv_HLuYmE.webp": {
 		"type": "image/webp",
 		"etag": "\"2fda-88kqkSVPobLq/wrU0wbFG++EJ/0\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 12250,
 		"path": "../public/brand/lessons/XOFv_HLuYmE.webp"
 	},
 	"/brand/lessons/X_IOIMA7fok.webp": {
 		"type": "image/webp",
 		"etag": "\"32fc-EUOb/pOqh3biaKwY55XUe6GkyHA\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 13052,
 		"path": "../public/brand/lessons/X_IOIMA7fok.webp"
 	},
 	"/brand/lessons/XzbmFgBiEbk.webp": {
 		"type": "image/webp",
 		"etag": "\"2c6a-z8t9dJNN7BERo2O76yUni8W4x1E\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 11370,
 		"path": "../public/brand/lessons/XzbmFgBiEbk.webp"
 	},
 	"/brand/lessons/_-SD-4eNr40.webp": {
 		"type": "image/webp",
 		"etag": "\"4a36-cEneLdWMT9XDCdt+Ms9XIyDTpuE\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 18998,
 		"path": "../public/brand/lessons/_-SD-4eNr40.webp"
 	},
 	"/brand/lessons/_KHuPiyTpcY.webp": {
 		"type": "image/webp",
 		"etag": "\"8dc6-XdAGqb+qha8Y4HA8JGx/CO8OJuQ\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 36294,
 		"path": "../public/brand/lessons/_KHuPiyTpcY.webp"
 	},
 	"/brand/lessons/afjI7ZsDG6Y.webp": {
 		"type": "image/webp",
 		"etag": "\"5162-YCx7g6kHa3KdyNpzkjdEKCFLGCs\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 20834,
 		"path": "../public/brand/lessons/afjI7ZsDG6Y.webp"
 	},
 	"/brand/lessons/cRDEWwOsqFg.webp": {
 		"type": "image/webp",
 		"etag": "\"64b0-TJ/3m7uk/F7dbejxkDcrIsg7pPw\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 25776,
 		"path": "../public/brand/lessons/cRDEWwOsqFg.webp"
 	},
 	"/brand/lessons/d14055235c406a3d7c04d50fff238327.webp": {
 		"type": "image/webp",
 		"etag": "\"230e-sqW2fWqmTcEoe7Ys75THNoZLMM4\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 8974,
 		"path": "../public/brand/lessons/d14055235c406a3d7c04d50fff238327.webp"
 	},
 	"/brand/lessons/dki2Bd54evY.webp": {
 		"type": "image/webp",
 		"etag": "\"2bb6-d5OdyzXtKzZYcRU+oAUHMGJDyXQ\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 11190,
 		"path": "../public/brand/lessons/dki2Bd54evY.webp"
 	},
 	"/brand/lessons/eSXzGdM3V28.webp": {
 		"type": "image/webp",
 		"etag": "\"7cb4-mnR298gMbUWInhkZZnELCMzOcx0\"",
-		"mtime": "2026-12-23T16:18:03.979Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 31924,
 		"path": "../public/brand/lessons/eSXzGdM3V28.webp"
 	},
 	"/brand/lessons/f5eb501b60e528602eda6c508a03f937.webp": {
 		"type": "image/webp",
 		"etag": "\"3710-G7kXgdFWtMo6ISt1xyxg2CMbo/8\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 14096,
 		"path": "../public/brand/lessons/f5eb501b60e528602eda6c508a03f937.webp"
 	},
 	"/brand/lessons/gg08kAv1xhk.webp": {
 		"type": "image/webp",
 		"etag": "\"32fc-cCpaoaf71tCeffxj042ygoqW0nM\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 13052,
 		"path": "../public/brand/lessons/gg08kAv1xhk.webp"
 	},
 	"/brand/lessons/j1jdYigyToU.webp": {
 		"type": "image/webp",
 		"etag": "\"2988-lAcCQMABQWyLQOeJOLf54MEF2bM\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.660Z",
 		"size": 10632,
 		"path": "../public/brand/lessons/j1jdYigyToU.webp"
 	},
 	"/brand/lessons/kZ4ugDEIems.webp": {
 		"type": "image/webp",
 		"etag": "\"2130-grl4/Qj8S+kHl4/B4voQzwBNbtM\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.660Z",
 		"size": 8496,
 		"path": "../public/brand/lessons/kZ4ugDEIems.webp"
 	},
 	"/brand/lessons/kzeoKASJEBE.webp": {
 		"type": "image/webp",
 		"etag": "\"7a24-zpT5sYm1iQtXOWK0JSgqBIqsCr0\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.660Z",
 		"size": 31268,
 		"path": "../public/brand/lessons/kzeoKASJEBE.webp"
 	},
 	"/brand/lessons/lljQL2zsaJM.webp": {
 		"type": "image/webp",
 		"etag": "\"7ada-74JhxCnyKIKS32e3bb2paPLBFiw\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.660Z",
 		"size": 31450,
 		"path": "../public/brand/lessons/lljQL2zsaJM.webp"
 	},
 	"/brand/lessons/myBS0y84PSU.webp": {
 		"type": "image/webp",
 		"etag": "\"2e74-IpeQSNct+ilfOipOeM3cTN5RWDs\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 11892,
 		"path": "../public/brand/lessons/myBS0y84PSU.webp"
 	},
 	"/brand/lessons/nfiIRyJcan4.webp": {
 		"type": "image/webp",
 		"etag": "\"31fc-VrSJDubhZ+iZeu3I7F5uobo3dM4\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 12796,
 		"path": "../public/brand/lessons/nfiIRyJcan4.webp"
 	},
 	"/brand/lessons/op21X_B9y8o.webp": {
 		"type": "image/webp",
 		"etag": "\"63ae-P5LyuDHs4lv2JIdOtWTjInJDbyc\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 25518,
 		"path": "../public/brand/lessons/op21X_B9y8o.webp"
 	},
 	"/brand/lessons/rAavufay8bY.webp": {
 		"type": "image/webp",
 		"etag": "\"3d7e-ZkuOyKpl7bsmQf7+U2l1RnTvfio\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 15742,
 		"path": "../public/brand/lessons/rAavufay8bY.webp"
+	},
+	"/brand/lessons/tW4KkA54SAo.webp": {
+		"type": "image/webp",
+		"etag": "\"2746-6VcODUhBbYPf2rxaTAN7sg1Pytg\"",
+		"mtime": "2026-12-26T13:55:47.664Z",
+		"size": 10054,
+		"path": "../public/brand/lessons/tW4KkA54SAo.webp"
 	},
 	"/brand/lessons/oygmTx9g2BA.webp": {
 		"type": "image/webp",
 		"etag": "\"69ea-aDSpn3TR7bCu1YidgVJQIk1YoGQ\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 27114,
 		"path": "../public/brand/lessons/oygmTx9g2BA.webp"
 	},
 	"/brand/lessons/tlaWVTLOB-E.webp": {
 		"type": "image/webp",
 		"etag": "\"2bbc-56R1nfDZXvqRfY4eZASIY33ocCQ\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 11196,
 		"path": "../public/brand/lessons/tlaWVTLOB-E.webp"
-	},
-	"/brand/lessons/tW4KkA54SAo.webp": {
-		"type": "image/webp",
-		"etag": "\"2746-6VcODUhBbYPf2rxaTAN7sg1Pytg\"",
-		"mtime": "2026-12-23T16:18:03.983Z",
-		"size": 10054,
-		"path": "../public/brand/lessons/tW4KkA54SAo.webp"
 	},
 	"/brand/lessons/u_Xq8NN6Nv8.webp": {
 		"type": "image/webp",
 		"etag": "\"26e8-UpngLF+m2Nn8z32TfvStjSKjVhg\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.664Z",
 		"size": 9960,
 		"path": "../public/brand/lessons/u_Xq8NN6Nv8.webp"
+	},
+	"/brand/lessons/vAWgFhoaTrQ.webp": {
+		"type": "image/webp",
+		"etag": "\"2b02-/MHQndq8Bdob5XHFEKcAEetR/c0\"",
+		"mtime": "2026-12-26T13:55:47.664Z",
+		"size": 11010,
+		"path": "../public/brand/lessons/vAWgFhoaTrQ.webp"
 	},
 	"/brand/lessons/vs-oUB_uR1E.webp": {
 		"type": "image/webp",
 		"etag": "\"344a-1Faa3Og16DtZIbbl1+ZLKrjY/f0\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 13386,
 		"path": "../public/brand/lessons/vs-oUB_uR1E.webp"
 	},
 	"/brand/lessons/x2831KAq-Us.webp": {
 		"type": "image/webp",
 		"etag": "\"1e98-xy2Pm5yVizzC3aZ6X/Fgo5rPDDw\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 7832,
 		"path": "../public/brand/lessons/x2831KAq-Us.webp"
-	},
-	"/brand/lessons/vAWgFhoaTrQ.webp": {
-		"type": "image/webp",
-		"etag": "\"2b02-/MHQndq8Bdob5XHFEKcAEetR/c0\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
-		"size": 11010,
-		"path": "../public/brand/lessons/vAWgFhoaTrQ.webp"
 	},
 	"/brand/lessons/xLB_uNBluCs.webp": {
 		"type": "image/webp",
 		"etag": "\"2688-ZHyua9bCyDglNxObkX/hogx6dDo\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 9864,
 		"path": "../public/brand/lessons/xLB_uNBluCs.webp"
 	},
 	"/brand/lessons/yGGTDKVeJJQ.webp": {
 		"type": "image/webp",
 		"etag": "\"461e-IM2UOShHYmDK2Jp3vVOsPujhIao\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 17950,
 		"path": "../public/brand/lessons/yGGTDKVeJJQ.webp"
 	},
-	"/brand/worlds/new-york-kick.webp": {
+	"/brand/shards/azeroth.webp": {
 		"type": "image/webp",
-		"etag": "\"511c8-dEElv1dGUeZHbYTCxUBRzRs2Niw\"",
-		"mtime": "2026-12-23T16:18:03.919Z",
-		"size": 332232,
-		"path": "../public/brand/worlds/new-york-kick.webp"
+		"etag": "\"13b2-8qPwU/qeJ08iszY4idrwc2HnmPw\"",
+		"mtime": "2026-12-26T13:55:47.592Z",
+		"size": 5042,
+		"path": "../public/brand/shards/azeroth.webp"
 	},
-	"/brand/worlds/new-york-metro.webp": {
+	"/brand/shards/calradia.webp": {
 		"type": "image/webp",
-		"etag": "\"38dce-0xJDezFCn6+L3FYQwnuH/vmPSM4\"",
-		"mtime": "2026-12-23T16:18:04.347Z",
-		"size": 232910,
-		"path": "../public/brand/worlds/new-york-metro.webp"
+		"etag": "\"13c6-4I/21NDMMh7Io826SmI2TNcytww\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 5062,
+		"path": "../public/brand/shards/calradia.webp"
 	},
-	"/brand/worlds/new-york.webp": {
+	"/brand/shards/fallout.webp": {
 		"type": "image/webp",
-		"etag": "\"4d64c-9cjQYq8O47h53QfYcaCg8a4/Z0U\"",
-		"mtime": "2026-12-23T16:18:04.015Z",
-		"size": 317004,
-		"path": "../public/brand/worlds/new-york.webp"
+		"etag": "\"792-3zXZk2kxMtLC2C5ps3yipldgvdc\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 1938,
+		"path": "../public/brand/shards/fallout.webp"
+	},
+	"/brand/shards/gothic.webp": {
+		"type": "image/webp",
+		"etag": "\"bf2-QKmmb+sZk8AeA3AbFF5P1X5Rtwo\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 3058,
+		"path": "../public/brand/shards/gothic.webp"
+	},
+	"/brand/shards/new-york.webp": {
+		"type": "image/webp",
+		"etag": "\"14312-TZVMK38atFBAxXKZPqFG6jsZR9s\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 82706,
+		"path": "../public/brand/shards/new-york.webp"
+	},
+	"/brand/shards/nolf.webp": {
+		"type": "image/webp",
+		"etag": "\"77c-o5Ggze32kcysODYY1Br6oh24+UE\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 1916,
+		"path": "../public/brand/shards/nolf.webp"
+	},
+	"/brand/shards/pandora.webp": {
+		"type": "image/webp",
+		"etag": "\"1194-9j1atJjMGOZ/NZv9NY1Rwaocv04\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 4500,
+		"path": "../public/brand/shards/pandora.webp"
+	},
+	"/brand/shards/pathfinder.webp": {
+		"type": "image/webp",
+		"etag": "\"1d7a-ztwYsm0BHcqqhu0FoKgxqTcypxw\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 7546,
+		"path": "../public/brand/shards/pathfinder.webp"
+	},
+	"/brand/shards/poe.webp": {
+		"type": "image/webp",
+		"etag": "\"9a4-IxSevtRCoNeTURlG9nsXmeeyTyI\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 2468,
+		"path": "../public/brand/shards/poe.webp"
+	},
+	"/brand/shards/quake.webp": {
+		"type": "image/webp",
+		"etag": "\"ff4-NDRzYz/8R5KJbEF47XaWwI3DVFE\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 4084,
+		"path": "../public/brand/shards/quake.webp"
+	},
+	"/brand/shards/rangers.webp": {
+		"type": "image/webp",
+		"etag": "\"6e8-iRswEIn++IItny23lt6YrXLlA4M\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 1768,
+		"path": "../public/brand/shards/rangers.webp"
+	},
+	"/brand/shards/sector.webp": {
+		"type": "image/webp",
+		"etag": "\"ce6-wCo1+Iq7B9D+hik80tnxbFrONGQ\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 3302,
+		"path": "../public/brand/shards/sector.webp"
+	},
+	"/brand/shards/tomb.webp": {
+		"type": "image/webp",
+		"etag": "\"bf6-PJRRsaGHe/mcV9p+KexGRK546KQ\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 3062,
+		"path": "../public/brand/shards/tomb.webp"
+	},
+	"/brand/shards/zomboid.webp": {
+		"type": "image/webp",
+		"etag": "\"8a2-6f/W1cdrQLGRUPx0Y3bdKOMofqs\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 2210,
+		"path": "../public/brand/shards/zomboid.webp"
 	},
 	"/brand/slides/azeroth.webp": {
 		"type": "image/webp",
 		"etag": "\"14b4a-ajhyy4siTo5l3HI+1zg8YKTmdbA\"",
-		"mtime": "2026-12-23T16:18:03.911Z",
+		"mtime": "2026-12-26T13:55:47.592Z",
 		"size": 84810,
 		"path": "../public/brand/slides/azeroth.webp"
 	},
 	"/brand/slides/calradia.webp": {
 		"type": "image/webp",
 		"etag": "\"224e6-8pTId0wgR41VRElFtFI2RoK3zS0\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 140518,
 		"path": "../public/brand/slides/calradia.webp"
+	},
+	"/brand/shards/kenshi.webp": {
+		"type": "image/webp",
+		"etag": "\"660-9Np7k6I6Rg6TSn4oY8wgg0ztcJM\"",
+		"mtime": "2026-12-26T13:55:47.668Z",
+		"size": 1632,
+		"path": "../public/brand/shards/kenshi.webp"
 	},
 	"/brand/slides/fallout.webp": {
 		"type": "image/webp",
 		"etag": "\"19a82-gHaatieBn7L9Itj9v36rCSUKDBQ\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 105090,
 		"path": "../public/brand/slides/fallout.webp"
 	},
 	"/brand/slides/gothic.webp": {
 		"type": "image/webp",
 		"etag": "\"11910-2hox4+BoTIjY2cRobilsG0Ob3cs\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 71952,
 		"path": "../public/brand/slides/gothic.webp"
 	},
 	"/brand/slides/hall.webp": {
 		"type": "image/webp",
 		"etag": "\"5158-RDuVYLVMZ5ocP75bPSxM0gIsGwA\"",
-		"mtime": "2026-12-23T16:18:03.987Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 20824,
 		"path": "../public/brand/slides/hall.webp"
 	},
 	"/brand/slides/kenshi.webp": {
 		"type": "image/webp",
 		"etag": "\"246f6-8jysfAsg65wKnzlH1nV4GLoU+w0\"",
-		"mtime": "2026-12-23T16:18:03.995Z",
+		"mtime": "2026-12-26T13:55:47.668Z",
 		"size": 149238,
 		"path": "../public/brand/slides/kenshi.webp"
 	},
 	"/brand/slides/nito.webp": {
 		"type": "image/webp",
 		"etag": "\"dbbc-J5iJpE3x1/onuyWx/JFEMlHi6gY\"",
-		"mtime": "2026-12-23T16:18:03.991Z",
+		"mtime": "2026-12-26T13:55:47.672Z",
 		"size": 56252,
 		"path": "../public/brand/slides/nito.webp"
 	},
 	"/brand/slides/nito2.webp": {
 		"type": "image/webp",
 		"etag": "\"cbc0-w8e9SZQ08UqXt+pOkHtgkf2DdLE\"",
-		"mtime": "2026-12-23T16:18:04.003Z",
+		"mtime": "2026-12-26T13:55:47.672Z",
 		"size": 52160,
 		"path": "../public/brand/slides/nito2.webp"
-	},
-	"/brand/slides/nito3.webp": {
-		"type": "image/webp",
-		"etag": "\"c8b0-0T2AkQBfGIoQD1Ni6sGnDmOgU20\"",
-		"mtime": "2026-12-23T16:18:04.007Z",
-		"size": 51376,
-		"path": "../public/brand/slides/nito3.webp"
-	},
-	"/brand/slides/rangers.webp": {
-		"type": "image/webp",
-		"etag": "\"2f2d2-00XTR0EzGp4p5A0AuL2PPQZA/bo\"",
-		"mtime": "2026-12-23T16:18:04.007Z",
-		"size": 193234,
-		"path": "../public/brand/slides/rangers.webp"
 	},
 	"/brand/slides/zomboid.webp": {
 		"type": "image/webp",
 		"etag": "\"104ba-9hU4ocVWvgciS0mwGFtVgDqyNsE\"",
-		"mtime": "2026-12-23T16:18:04.011Z",
+		"mtime": "2026-12-26T13:55:47.684Z",
 		"size": 66746,
 		"path": "../public/brand/slides/zomboid.webp"
 	},
-	"/chronicle/party/lucy-face.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"11637-qX1jvoxlQ3qP6ls6Xau9GHJE2bM\"",
-		"mtime": "2026-12-23T16:18:03.923Z",
-		"size": 71223,
-		"path": "../public/chronicle/party/lucy-face.jpg"
+	"/brand/slides/nito3.webp": {
+		"type": "image/webp",
+		"etag": "\"c8b0-0T2AkQBfGIoQD1Ni6sGnDmOgU20\"",
+		"mtime": "2026-12-26T13:55:47.672Z",
+		"size": 51376,
+		"path": "../public/brand/slides/nito3.webp"
 	},
-	"/chronicle/party/lucy-ref.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"281da-TG5kKr0mv+NxHXAb+Kywl59EXvA\"",
-		"mtime": "2026-12-23T16:18:04.019Z",
-		"size": 164314,
-		"path": "../public/chronicle/party/lucy-ref.jpg"
+	"/brand/worlds/new-york-metro.webp": {
+		"type": "image/webp",
+		"etag": "\"38dce-0xJDezFCn6+L3FYQwnuH/vmPSM4\"",
+		"mtime": "2026-12-26T13:55:47.684Z",
+		"size": 232910,
+		"path": "../public/brand/worlds/new-york-metro.webp"
 	},
-	"/chronicle/party/lucy.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"11637-qX1jvoxlQ3qP6ls6Xau9GHJE2bM\"",
-		"mtime": "2026-12-23T16:18:04.023Z",
-		"size": 71223,
-		"path": "../public/chronicle/party/lucy.jpg"
+	"/brand/worlds/new-york.webp": {
+		"type": "image/webp",
+		"etag": "\"4d64c-9cjQYq8O47h53QfYcaCg8a4/Z0U\"",
+		"mtime": "2026-12-26T13:55:47.692Z",
+		"size": 317004,
+		"path": "../public/brand/worlds/new-york.webp"
+	},
+	"/brand/worlds/quasimorph-bridge.webp": {
+		"type": "image/webp",
+		"etag": "\"30be4-pGS449O4R+TbyUcKkuiDvZoigEY\"",
+		"mtime": "2026-12-26T13:55:47.704Z",
+		"size": 199652,
+		"path": "../public/brand/worlds/quasimorph-bridge.webp"
+	},
+	"/brand/worlds/new-york-kick.webp": {
+		"type": "image/webp",
+		"etag": "\"511c8-dEElv1dGUeZHbYTCxUBRzRs2Niw\"",
+		"mtime": "2026-12-26T13:55:47.592Z",
+		"size": 332232,
+		"path": "../public/brand/worlds/new-york-kick.webp"
+	},
+	"/brand/worlds/quasimorph.webp": {
+		"type": "image/webp",
+		"etag": "\"2975c-lbu2kZK7bOo4/fEgRUQT/UHBo98\"",
+		"mtime": "2026-12-26T13:55:47.716Z",
+		"size": 169820,
+		"path": "../public/brand/worlds/quasimorph.webp"
+	},
+	"/brand/slides/rangers.webp": {
+		"type": "image/webp",
+		"etag": "\"2f2d2-00XTR0EzGp4p5A0AuL2PPQZA/bo\"",
+		"mtime": "2026-12-26T13:55:47.676Z",
+		"size": 193234,
+		"path": "../public/brand/slides/rangers.webp"
 	},
 	"/chronicle/tome/ny-m1.webp": {
 		"type": "image/webp",
 		"etag": "\"49b3a-SsdYEDp0RsFWmiS6hzXa3ZK7iKA\"",
-		"mtime": "2026-12-23T16:18:03.931Z",
+		"mtime": "2026-12-26T13:55:47.612Z",
 		"size": 301882,
 		"path": "../public/chronicle/tome/ny-m1.webp"
-	},
-	"/chronicle/tome/ny-m13.webp": {
-		"type": "image/webp",
-		"etag": "\"4d7aa-bWCdXUb6b0cke5OqXsd50fVDvog\"",
-		"mtime": "2026-12-23T16:18:04.351Z",
-		"size": 317354,
-		"path": "../public/chronicle/tome/ny-m13.webp"
 	},
 	"/chronicle/tome/ny-m3.webp": {
 		"type": "image/webp",
 		"etag": "\"6372a-zzBYPb1hV8qXx5SS+XNHDy0IJtk\"",
-		"mtime": "2026-12-23T16:18:04.355Z",
+		"mtime": "2026-12-26T13:55:48.164Z",
 		"size": 407338,
 		"path": "../public/chronicle/tome/ny-m3.webp"
+	},
+	"/chronicle/tome/ny-m13.webp": {
+		"type": "image/webp",
+		"etag": "\"4d7aa-bWCdXUb6b0cke5OqXsd50fVDvog\"",
+		"mtime": "2026-12-26T13:55:48.160Z",
+		"size": 317354,
+		"path": "../public/chronicle/tome/ny-m13.webp"
 	},
 	"/chronicle/tome/ny-m6.webp": {
 		"type": "image/webp",
 		"etag": "\"5935c-tSnYMpLbfAwpoekILitoOVvukyg\"",
-		"mtime": "2026-12-23T16:18:04.355Z",
+		"mtime": "2026-12-26T13:55:48.156Z",
 		"size": 365404,
 		"path": "../public/chronicle/tome/ny-m6.webp"
 	},
 	"/chronicle/tome/t2-01.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"36f43-h4uH715NTy3gx6eKZ2H313RTeb8\"",
-		"mtime": "2026-12-23T16:18:04.359Z",
+		"mtime": "2026-12-26T13:55:48.164Z",
 		"size": 225091,
 		"path": "../public/chronicle/tome/t2-01.jpg"
+	},
+	"/chronicle/party/lucy-face.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"11637-qX1jvoxlQ3qP6ls6Xau9GHJE2bM\"",
+		"mtime": "2026-12-26T13:55:47.612Z",
+		"size": 71223,
+		"path": "../public/chronicle/party/lucy-face.jpg"
+	},
+	"/chronicle/party/lucy-ref.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"281da-TG5kKr0mv+NxHXAb+Kywl59EXvA\"",
+		"mtime": "2026-12-26T13:55:48.124Z",
+		"size": 164314,
+		"path": "../public/chronicle/party/lucy-ref.jpg"
+	},
+	"/chronicle/party/lucy.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"11637-qX1jvoxlQ3qP6ls6Xau9GHJE2bM\"",
+		"mtime": "2026-12-26T13:55:48.124Z",
+		"size": 71223,
+		"path": "../public/chronicle/party/lucy.jpg"
 	},
 	"/chronicle/music/sleeves/rangers.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"40b35-1y+XKyE+Xba+Bi+9dBrFPD03GYY\"",
-		"mtime": "2026-12-23T16:18:03.935Z",
+		"mtime": "2026-12-26T13:55:47.620Z",
 		"size": 265013,
 		"path": "../public/chronicle/music/sleeves/rangers.jpg"
 	},
 	"/__grok/install/assets/homescreen/glass-puzzle.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"713-AP2wG8KChAGjse1Fn+f/+vDN+sQ\"",
-		"mtime": "2026-12-23T16:18:04.363Z",
+		"mtime": "2026-12-26T13:55:48.164Z",
 		"size": 1811,
 		"path": "../public/__grok/install/assets/homescreen/glass-puzzle.svg"
 	},
 	"/__grok/install/assets/homescreen/glass-share.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"954-jb3ATcKjqgMOYrA/4w1v21j0Jvg\"",
-		"mtime": "2026-12-23T16:18:04.367Z",
+		"mtime": "2026-12-26T13:55:48.164Z",
 		"size": 2388,
 		"path": "../public/__grok/install/assets/homescreen/glass-share.svg"
 	},
 	"/__grok/install/assets/homescreen/logo-grok.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"423-5mXO+yh9KW40jM3to5JlWPhxNK8\"",
-		"mtime": "2026-12-23T16:18:04.367Z",
+		"mtime": "2026-12-26T13:55:48.164Z",
 		"size": 1059,
 		"path": "../public/__grok/install/assets/homescreen/logo-grok.svg"
 	},
 	"/__grok/install/assets/homescreen/ob-ipad.png": {
 		"type": "image/png",
 		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
-		"mtime": "2026-12-23T16:18:04.383Z",
+		"mtime": "2026-12-26T13:55:48.172Z",
 		"size": 101843,
 		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
-	},
-	"/__grok/install/assets/homescreen/ob-phone.png": {
-		"type": "image/png",
-		"etag": "\"194bc-oZradWHIHO68q2glHU0Gk5ttpWA\"",
-		"mtime": "2026-12-23T16:18:04.383Z",
-		"size": 103612,
-		"path": "../public/__grok/install/assets/homescreen/ob-phone.png"
 	},
 	"/__grok/install/assets/homescreen/plus.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"961-sSBPunx/13vbMNAlPxb7UeO3l3A\"",
-		"mtime": "2026-12-23T16:18:04.391Z",
+		"mtime": "2026-12-26T13:55:48.164Z",
 		"size": 2401,
 		"path": "../public/__grok/install/assets/homescreen/plus.svg"
 	},
-	"/chronicle/music/nito.mp3": {
-		"type": "audio/mpeg",
-		"etag": "\"3323a6-W6Onh2MgHqNIHp1Rc807tWmK6ek\"",
-		"mtime": "2026-12-23T16:18:04.063Z",
-		"size": 3351462,
-		"path": "../public/chronicle/music/nito.mp3"
+	"/__grok/install/assets/homescreen/ob-phone.png": {
+		"type": "image/png",
+		"etag": "\"194bc-oZradWHIHO68q2glHU0Gk5ttpWA\"",
+		"mtime": "2026-12-26T13:55:48.172Z",
+		"size": 103612,
+		"path": "../public/__grok/install/assets/homescreen/ob-phone.png"
 	},
 	"/chronicle/music/sdelay.mp3": {
 		"type": "audio/mpeg",
 		"etag": "\"33a57b-uSh5zifKI30AezREEdWmfX1QT3Q\"",
-		"mtime": "2026-12-23T16:18:04.347Z",
+		"mtime": "2026-12-26T13:55:48.092Z",
 		"size": 3384699,
 		"path": "../public/chronicle/music/sdelay.mp3"
 	},
-	"/chronicle/music/kryshi.mp3": {
+	"/chronicle/music/nito.mp3": {
 		"type": "audio/mpeg",
-		"etag": "\"492709-XSYtuTeKd9lbsHr9rtstyg+ZKNA\"",
-		"mtime": "2026-12-23T16:18:04.163Z",
-		"size": 4794121,
-		"path": "../public/chronicle/music/kryshi.mp3"
-	},
-	"/chronicle/music/stalo.mp3": {
-		"type": "audio/mpeg",
-		"etag": "\"4f2582-vVVwGg1hrixx7y2yKVi5s8QC3FY\"",
-		"mtime": "2026-12-23T16:18:04.431Z",
-		"size": 5186946,
-		"path": "../public/chronicle/music/stalo.mp3"
+		"etag": "\"3323a6-W6Onh2MgHqNIHp1Rc807tWmK6ek\"",
+		"mtime": "2026-12-26T13:55:47.876Z",
+		"size": 3351462,
+		"path": "../public/chronicle/music/nito.mp3"
 	},
 	"/chronicle/music/schit.mp3": {
 		"type": "audio/mpeg",
 		"etag": "\"4e9e35-i1mUrC8c3Y/E5mOi4scq29hLcK4\"",
-		"mtime": "2026-12-23T16:18:04.335Z",
+		"mtime": "2026-12-26T13:55:48.004Z",
 		"size": 5152309,
 		"path": "../public/chronicle/music/schit.mp3"
+	},
+	"/chronicle/music/kryshi.mp3": {
+		"type": "audio/mpeg",
+		"etag": "\"492709-XSYtuTeKd9lbsHr9rtstyg+ZKNA\"",
+		"mtime": "2026-12-26T13:55:47.800Z",
+		"size": 4794121,
+		"path": "../public/chronicle/music/kryshi.mp3"
 	},
 	"/chronicle/music/oblaka.mp3": {
 		"type": "audio/mpeg",
 		"etag": "\"4adb13-2BmUyCtbaONGvbwE19IXIZwyjFM\"",
-		"mtime": "2026-12-23T16:18:04.267Z",
+		"mtime": "2026-12-26T13:55:48.004Z",
 		"size": 4905747,
 		"path": "../public/chronicle/music/oblaka.mp3"
+	},
+	"/chronicle/music/stalo.mp3": {
+		"type": "audio/mpeg",
+		"etag": "\"4f2582-vVVwGg1hrixx7y2yKVi5s8QC3FY\"",
+		"mtime": "2026-12-26T13:55:48.160Z",
+		"size": 5186946,
+		"path": "../public/chronicle/music/stalo.mp3"
 	},
 	"/chronicle/music/derzhitsya.mp3": {
 		"type": "audio/mpeg",
 		"etag": "\"61f7f5-7pVLyKHWSwmA468gJPUUdKRf08A\"",
-		"mtime": "2026-12-23T16:18:03.991Z",
+		"mtime": "2026-12-26T13:55:47.656Z",
 		"size": 6420469,
 		"path": "../public/chronicle/music/derzhitsya.mp3"
 	},
 	"/brand/slides/nito.mp4": {
 		"type": "video/mp4",
 		"etag": "\"a4655e-SUeFxHShD5KDcNPv3MEfiKIDNCg\"",
-		"mtime": "2026-12-23T16:18:04.207Z",
+		"mtime": "2026-12-26T13:55:47.844Z",
 		"size": 10773854,
 		"path": "../public/brand/slides/nito.mp4"
-	},
-	"/brand/slides/nito2.mp4": {
-		"type": "video/mp4",
-		"etag": "\"12dcf11-yg2F1l/Ln17a0KnLUgABhU7MCv0\"",
-		"mtime": "2026-12-23T16:18:04.359Z",
-		"size": 19779345,
-		"path": "../public/brand/slides/nito2.mp4"
 	},
 	"/brand/slides/nito3.mp4": {
 		"type": "video/mp4",
 		"etag": "\"12cce53-m6JWGRCxVKdmhxL/mhtSDR/1RQs\"",
-		"mtime": "2026-12-23T16:18:04.403Z",
+		"mtime": "2026-12-26T13:55:48.084Z",
 		"size": 19713619,
 		"path": "../public/brand/slides/nito3.mp4"
+	},
+	"/brand/slides/nito2.mp4": {
+		"type": "video/mp4",
+		"etag": "\"12dcf11-yg2F1l/Ln17a0KnLUgABhU7MCv0\"",
+		"mtime": "2026-12-26T13:55:48.072Z",
+		"size": 19779345,
+		"path": "../public/brand/slides/nito2.mp4"
 	}
 };
 //#endregion

@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as guides, r as guideCardTitle, s as lessonThumb, t as GUIDE_PUBLISHED } from "./pages-FTf6vXoA.mjs";
 import { Y as require_react, x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { _ as openSite } from "./chronicle-Ck_YDumU.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/guides-view-sb7fmreU.js
+import { a as guides, r as guideCardTitle, s as lessonThumb, t as GUIDE_PUBLISHED } from "./pages-Dy_DiQij.mjs";
+import { _ as openSite } from "./chronicle-BaBRY71Z.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/guides-view-HaQqxKDW.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var shelves = [

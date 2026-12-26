@@ -2,7 +2,7 @@ import worldsJson from "./worlds.json" with { type: "json" };
 import { guides, GUIDE_PUBLISHED } from "./guides.ts";
 
 export const ORIGIN = "https://ghostpot.ru";
-export const SITEMAP_UPDATED = "2026-12-21";
+export const SITEMAP_UPDATED = "2026-12-26";
 
 type World = { name: string; text?: string };
 
@@ -67,7 +67,11 @@ const WORLD_SEO: Record<string, { title: string; description: string }> = {
   },
   "Нью-Йорк": {
     title: "TMNT Shredder's Revenge: Люси одна против Фут — Ghostpot",
-    description: "Teenage Mutant Ninja Turtles: Shredder's Revenge. Люси в жёлтом комбинезоне зачищает Нью-Йорк одна. Книга «Месть Шреддера» дописана: шестнадцать миссий и эпилог у Статуи Тирании.",
+    description: "Teenage Mutant Ninja Turtles: Shredder's Revenge. Заезд закрыт: Люси в жёлтом комбинезоне зачистила Нью-Йорк одна. Книга «Месть Шреддера» дописана до Статуи Тирании.",
+  },
+  "Квазиморф": {
+    title: "Quasimorph: Люси берёт контракт ЧВК — Ghostpot",
+    description: "Quasimorph. После Нью-Йорка Люси просыпается бойцом частной военной компании: пошаговые вылазки, свой корабль и мрачное будущее, из которого надо успеть выйти.",
   },
 };
 
@@ -87,6 +91,7 @@ export const WORLD_SLUGS: Record<string, string> = {
   "Азерот": "azeroth",
   "PROJECT ZOMBOID": "project-zomboid",
   "Нью-Йорк": "new-york",
+  "Квазиморф": "quasimorph",
 };
 
 export type SiteView = { name: string; id?: string };
@@ -101,8 +106,8 @@ export type SeoPage = {
 const SECTIONS: SeoPage[] = [
   {
     path: "worlds",
-    title: "Игры Люси: Gothic, WoW, Fallout, Kenshi, TMNT — Ghostpot",
-    description: "Пятнадцать прохождений одной героини. Gothic, Bannerlord, World of Warcraft, Kenshi, Fallout, Project Zomboid и TMNT: Shredder's Revenge. У каждого мира свои записи.",
+    title: "Игры Люси: Gothic, WoW, TMNT, Quasimorph — Ghostpot",
+    description: "Шестнадцать прохождений одной героини. Gothic, World of Warcraft, Kenshi, Fallout, Project Zomboid, закрытый TMNT и новый заезд Quasimorph. У каждого мира свои записи.",
     view: { name: "worlds" },
   },
   {
@@ -120,7 +125,7 @@ const SECTIONS: SeoPage[] = [
   {
     path: "gallery",
     title: "Кадры прохождений Люси: от Gothic до TMNT — Ghostpot",
-    description: "Портреты и скрины миров Люси: колония Gothic, пустошь Fallout, песок Kenshi, жёлтый Нью-Йорк из TMNT и иллюстрации к главам книги.",
+    description: "Портреты и скрины миров Люси: колония Gothic, пустошь Fallout, песок Kenshi, жёлтый Нью-Йорк и тёмный корабль Quasimorph.",
     view: { name: "gallery" },
   },
   {
@@ -132,13 +137,13 @@ const SECTIONS: SeoPage[] = [
   {
     path: "lucy",
     title: "Люси — одна на Gothic, WoW, Fallout и Kenshi — Ghostpot",
-    description: "Рысьеухая Люси, 25 лет. Один характер на десятки игр: Gothic, World of Warcraft, Fallout, Kenshi, Project Zomboid и Черепашки. Шрам, сарказм и паспорт героя.",
+    description: "Рысьеухая Люси, 25 лет. Один характер на десятки игр: Gothic, World of Warcraft, Fallout, Kenshi, закрытый Нью-Йорк и контракт ЧВК в Quasimorph.",
     view: { name: "lucy" },
   },
   {
     path: "streams",
-    title: "Записи прохождений: Gothic, WoW, Zomboid, TMNT — Ghostpot",
-    description: "Ночные эфиры Люси на YouTube, RuTube и VK. Свежие серии TMNT: Shredder's Revenge, хардкор WoW, Project Zomboid без сейва и пройденные миры от Gothic до Fallout.",
+    title: "Записи прохождений: Quasimorph, WoW, TMNT — Ghostpot",
+    description: "Ночные эфиры Люси на YouTube, RuTube и VK. Сейчас в эфире Quasimorph: контракт ЧВК, вылазки и корабль. Рядом закрытый TMNT, хардкор WoW и Project Zomboid без сейва.",
     view: { name: "streams" },
   },
   {

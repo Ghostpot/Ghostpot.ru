@@ -28,6 +28,7 @@ const RULES = [
   ["NOLF", /nolf|no one lives forever/i],
   ["Space Rangers", /space rangers|космическ\S*\s+рейнджер|доминатор/i],
   ["PROJECT ZOMBOID", /project zomboid|zomboid|spiffo/i],
+  ["Квазиморф", /quasimorph|квазиморф/i],
   ["Нью-Йорк", /tmnt|shredder|teenage mutant|ninja turtles|шреддер|черепашк|нью-йорк|клан фут/i],
   ["Азерот", /азерот|\bwow\b|warcraft|sirus|нордскол|запредель|книга\s*[1-5]/i],
 ];
