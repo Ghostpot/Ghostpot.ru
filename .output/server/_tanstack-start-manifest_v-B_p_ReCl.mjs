@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-BBQbq4QK.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-B_p_ReCl.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspace/src/routes/__root.tsx",
@@ -8,49 +8,49 @@ var tsrStartManifest = () => ({ routes: {
 			"/guides/$slug",
 			"/guides/"
 		],
-		preloads: ["/assets/index-Dy0KGzfT.js", "/assets/pages-jwofnFJd.js"],
+		preloads: ["/assets/index-Cc9ybZNR.js", "/assets/pages-BIjgJ6UK.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-Dy0KGzfT.js"
+			src: "/assets/index-Cc9ybZNR.js"
 		} }]
 	},
 	"/": {
 		filePath: "/workspace/src/routes/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/routes-Drc91jyz.js",
-			"/assets/chronicle-B0omA3gn.js",
-			"/assets/chronicle-page-Di9YR9HM.js"
+			"/assets/routes-BD5WbXhO.js",
+			"/assets/chronicle-BFAe3hWP.js",
+			"/assets/chronicle-page-1RclpF3c.js"
 		]
 	},
 	"/$": {
 		filePath: "/workspace/src/routes/$.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_-D377sYO3.js",
-			"/assets/chronicle-page-Di9YR9HM.js",
-			"/assets/_-JFxBavRS.js",
-			"/assets/chronicle-B0omA3gn.js"
+			"/assets/_-DRgL9MoB.js",
+			"/assets/chronicle-BFAe3hWP.js",
+			"/assets/_-EFsGl9Je.js",
+			"/assets/chronicle-page-1RclpF3c.js"
 		]
 	},
 	"/guides/$slug": {
 		filePath: "/workspace/src/routes/guides/$slug.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/_slug-4svipRLP.js",
-			"/assets/chronicle-B0omA3gn.js",
-			"/assets/guides-view-CBcF6Tk9.js",
-			"/assets/_slug-eg6g4--O.js"
+			"/assets/_slug-CZJ3h19m.js",
+			"/assets/chronicle-BFAe3hWP.js",
+			"/assets/guides-view-BEQfWKAE.js",
+			"/assets/_slug-DMU9ieQV.js"
 		]
 	},
 	"/guides/": {
 		filePath: "/workspace/src/routes/guides/index.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/guides-S3VcuR2M.js",
-			"/assets/chronicle-B0omA3gn.js",
-			"/assets/guides-view-CBcF6Tk9.js"
+			"/assets/guides-CTm7gMnm.js",
+			"/assets/chronicle-BFAe3hWP.js",
+			"/assets/guides-view-BEQfWKAE.js"
 		]
 	}
 } });

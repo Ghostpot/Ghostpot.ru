@@ -71,7 +71,7 @@ const WORLD_SEO: Record<string, { title: string; description: string }> = {
   },
   "Квазиморф": {
     title: "Quasimorph: Люси берёт контракт ЧВК — Ghostpot",
-    description: "Quasimorph. После Нью-Йорка Люси просыпается бойцом частной военной компании: пошаговые вылазки, свой корабль и мрачное будущее, из которого надо успеть выйти.",
+    description: "Quasimorph. Люси — клон 4471 на корабле «Магнум»: жёлтый комбинезон, саботаж на «Гелиос-7» и правило, что смерть здесь всего лишь строчка в отчёте. Первая часть хроники уже на полке.",
   },
 };
 
@@ -113,7 +113,7 @@ const SECTIONS: SeoPage[] = [
   {
     path: "book",
     title: "Книги Люси: WoW-хардкор и TMNT — Ghostpot",
-    description: "Три тома по World of Warcraft и законченная книга «Месть Шреддера» по TMNT: Shredder's Revenge — от жёлтого комбинезона до Статуи Тирании. Первые тома Азерота с озвучкой.",
+    description: "Три тома по World of Warcraft, «Месть Шреддера» по TMNT и начатые «Хроники Люси» по Quasimorph. Первые тома Азерота с озвучкой.",
     view: { name: "book" },
   },
   {
