@@ -75,7 +75,7 @@ const WORLD_SEO: Record<string, { title: string; description: string }> = {
   },
   "Дабл Драгон": {
     title: "Double Dragon Gaiden: короли помойки — Люси — Ghostpot",
-    description: "Double Dragon Gaiden: Rise of the Dragons. Заезд закрыт: четыре царя руин Нью-Йорка 199X и мраморная ратуша. Книга «Короли помойки» и песня этого конца.",
+    description: "Double Dragon Gaiden: Rise of the Dragons. Заезд закрыт. Книга «Короли помойки»: Люси в теле Мариан проходит Крепость Убийц, клан Окада, Royals, свалку Triangle и ратушу.",
   },
 };
 
