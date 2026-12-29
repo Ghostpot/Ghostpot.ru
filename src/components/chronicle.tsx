@@ -266,7 +266,17 @@ var SLIDES = [{
   src: "/brand/worlds/double-dragon.webp",
   world: "Дабл Драгон",
   film: "Double Dragon Gaiden",
-  line: "Четыре царя помойки. Ратуша. История закрыта."
+  line: "Руины, пистолет и кот. Конец улицы."
+}, {
+  src: "/brand/worlds/double-dragon-casino.webp",
+  world: "Дабл Драгон",
+  film: "Double Dragon Gaiden",
+  line: "Веер, сталь и фишки. Игорный дом."
+}, {
+  src: "/brand/worlds/double-dragon-hall.webp",
+  world: "Дабл Драгон",
+  film: "Double Dragon Gaiden",
+  line: "Знак дракона у мраморной ратуши."
 }, {
   src: "/brand/worlds/new-york.webp",
   world: "Нью-Йорк",
