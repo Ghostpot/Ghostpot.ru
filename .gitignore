@@ -3,3 +3,10 @@ node_modules/
 .github_repo
 .env
 .env.*
+
+# Исходники загрузок и локальные свалки. На сайте этого нет:
+# живые фото, музыка и видео лежат в public/ и на сервере в /opt/ghostpot.
+attachments/
+artifacts/
+screenshots/
+.vercel/
