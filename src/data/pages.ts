@@ -2,7 +2,7 @@ import worldsJson from "./worlds.json" with { type: "json" };
 import { guides, GUIDE_PUBLISHED } from "./guides.ts";
 
 export const ORIGIN = "https://ghostpot.ru";
-export const SITEMAP_UPDATED = "2026-12-26";
+export const SITEMAP_UPDATED = "2026-12-29";
 
 type World = { name: string; text?: string };
 
@@ -73,6 +73,10 @@ const WORLD_SEO: Record<string, { title: string; description: string }> = {
     title: "Quasimorph: Люси берёт контракт ЧВК — Ghostpot",
     description: "Quasimorph. Люси — клон 4471 на корабле «Магнум»: жёлтый комбинезон, саботаж на «Гелиос-7» и правило, что смерть здесь всего лишь строчка в отчёте. Первая часть хроники уже на полке.",
   },
+  "Дабл Драгон": {
+    title: "Double Dragon Gaiden: короли помойки — Люси — Ghostpot",
+    description: "Double Dragon Gaiden: Rise of the Dragons. Заезд закрыт: четыре царя руин Нью-Йорка 199X и мраморная ратуша. Книга «Короли помойки» и песня этого конца.",
+  },
 };
 
 export const WORLD_SLUGS: Record<string, string> = {
@@ -92,6 +96,7 @@ export const WORLD_SLUGS: Record<string, string> = {
   "PROJECT ZOMBOID": "project-zomboid",
   "Нью-Йорк": "new-york",
   "Квазиморф": "quasimorph",
+  "Дабл Драгон": "double-dragon",
 };
 
 export type SiteView = { name: string; id?: string };
@@ -107,13 +112,13 @@ const SECTIONS: SeoPage[] = [
   {
     path: "worlds",
     title: "Игры Люси: Gothic, WoW, TMNT, Quasimorph — Ghostpot",
-    description: "Шестнадцать прохождений одной героини. Gothic, World of Warcraft, Kenshi, Fallout, Project Zomboid, закрытый TMNT и новый заезд Quasimorph. У каждого мира свои записи.",
+    description: "Семнадцать прохождений одной героини. Gothic, World of Warcraft, Kenshi, Fallout, Project Zomboid, закрытые TMNT и Double Dragon, и текущий заезд Quasimorph.",
     view: { name: "worlds" },
   },
   {
     path: "book",
-    title: "Книги Люси: WoW-хардкор и TMNT — Ghostpot",
-    description: "Три тома по World of Warcraft, «Месть Шреддера» по TMNT и начатые «Хроники Люси» по Quasimorph. Первые тома Азерота с озвучкой.",
+    title: "Книги Люси: WoW, TMNT и Короли помойки — Ghostpot",
+    description: "Три тома по World of Warcraft, «Месть Шреддера» по TMNT, «Короли помойки» по Double Dragon и начатые «Хроники Люси» по Quasimorph.",
     view: { name: "book" },
   },
   {
